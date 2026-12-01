@@ -5,7 +5,7 @@
 
 - **网关**：`https://api.elecredit.com`（POST + JSON body）
 - **认证**：HTTP Header 签名 `MD5(sn + ts + body + appKey)`，凭据 App ID + App Key 从 [https://api.elecredit.com/admin] 获取
-- **架构**：契约驱动 + 代码生成（`contract/sdk.json` → `tools/gen_code.py` → 7 语言产物），CI `--check` 门禁
+- **架构**：契约驱动 + 代码生成（`openapi/openapi.yaml` 的 `x-` 扩展 → `contract/sdk.json` → `tools/gen_code.py` → 7 语言产物），CI 双重 `--check` 门禁
 
 > **要调用已部署的「elecredit 能力服务」**（只需一个调用方 Token）请看
 > [`docs/INTEGRATION.md`](docs/INTEGRATION.md)：服务地址、Token 申请、Apifox 导入、
@@ -19,7 +19,7 @@
 | 能力 | 状态 | 说明 |
 |---|---|---|
 | 10 端点 + 签名协议 | ✅ 可用 | 签名 MD5(sn+ts+body+appKey)，Header 传输；真实响应验证 |
-| 契约驱动生成 | ✅ 可用 | `contract/sdk.json` → 7 语言端点/错误/司法枚举产物；CI `--check` 门禁 |
+| 契约驱动生成 | ✅ 可用 | `openapi/openapi.yaml`（含 `x-` 扩展）→ `sdk.json` → 7 语言端点/错误/司法枚举产物；CI 双重 `--check` 门禁 |
 | 错误契约（19 条） | ✅ 可用 | category / exitCode(1-4) / retryable 三元组，跨语言一致 |
 | 能力服务 / MCP / Skill | ✅ 可用 | 独立 HTTP 服务 + AI 接入层；凭据只在服务端 |
 | 历史两步验证 | ⚠️ 已知 | 旧库曾发布不可用版本（`0.0.1`/`0.0.2`），可用版本从 `0.0.3` 起；详见 [`docs/publishing.md`](docs/publishing.md) |
@@ -82,9 +82,11 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 ```
 .
 ├── contract/
-│   ├── sdk.json             10 端点 / 19 错误 / 12 司法 type 唯一真源
-│   ├── vectors.json         跨语言行为向量
-│   └── capabilities.json    能力注册表
+│   ├── sdk.json             生成物（由 openapi/openapi.yaml 的 x- 扩展生成）
+│   ├── vectors.json         跨语言行为向量（错误 / 端点 / 司法 type）
+│   ├── verify.py            契约一致性门禁
+│   └── generated.json       生成物 sha256 manifest
+├── tools/gen_sdk_contract.sh OpenAPI → sdk.json（--check 门禁）
 ├── tools/gen_code.py        生成 11 份产物（--check 门禁）
 ├── sdks/                    7 种语言 SDK + CLI（无 C++）
 ├── service/ mcp/ skills/    能力服务 / AI 接入 / Agent Skill
@@ -100,7 +102,7 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 | 在线文档站 | [Data Docs](https://h1s97x.github.io/data-docs/)（三项目统一站；各主仓 `docs/` 为事实源） |
 | REST API 契约（10 端点） | [`docs/api/elecredit/README.md`](docs/api/elecredit/README.md) |
 | 架构：契约驱动 + 代码生成 | [`docs/architecture.md`](docs/architecture.md) |
-| 契约驱动生成 | [`contract/sdk.json`](contract/sdk.json) · [`tools/gen_code.py`](tools/gen_code.py) |
+| 契约驱动生成 | [`openapi/openapi.yaml`](openapi/openapi.yaml) · [`tools/gen_sdk_contract.sh`](tools/gen_sdk_contract.sh) · [`tools/gen_code.py`](tools/gen_code.py) |
 | 签名算法 / 错误码 | [`docs/signature.md`](docs/signature.md) · [错误码](#错误码) |
 | 排障 | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
 | 发版与 tag 约定 | [`docs/publishing.md`](docs/publishing.md) |

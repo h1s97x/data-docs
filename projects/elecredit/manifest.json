@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "elecredit@fa9eb69",
+  "source": "elecredit@42eb70f",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "9b94d2a4ac677d8f726873b4cd180f4cd09296a80f5e9bd87f8f3006aa510408",
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "799c796b04cbb18653499ee44c09f350f5ffccc6dea8fba286a082743b80ce7d",
-      "bytes": 6721
+      "sha256": "f2b274eea0205d7a37cdac8dd2b1adc24415315ba1250fa56ed2435bf064737f",
+      "bytes": 7071
     },
     {
       "path": "docs/README.md",
@@ -23,8 +23,8 @@
     },
     {
       "path": "docs/architecture.md",
-      "sha256": "faffe46f3e1fd8318ec3b540960efe6e2d49c1143b9c4c6bd3a81c43050567f8",
-      "bytes": 2407
+      "sha256": "7809adcd60aa212e64dc9fb555dde0179ab9d7e2e9fe7166509812be981cf616",
+      "bytes": 2890
     },
     {
       "path": "docs/INTEGRATION.md",
@@ -98,8 +98,8 @@
     },
     {
       "path": "openapi/openapi.yaml",
-      "sha256": "7868fdae3af4c73dd1a5268501703a147c23c716685582216fb2c6ee74eb807d",
-      "bytes": 36028
+      "sha256": "82993e7c57524c9ad7230e185113e85b36c7df3a062e6637283d23106c94b358",
+      "bytes": 50547
     },
     {
       "path": "openapi/service.yaml",
@@ -108,13 +108,13 @@
     },
     {
       "path": "openapi/README.md",
-      "sha256": "b256284a98462bc5aa7c59facc6ccb1e201b907ffdc8d734beb387b13305cc82",
-      "bytes": 3113
+      "sha256": "4334a285e76df9d7f9da6a99853a332d6260aaa11d9e599969e5bdd2e97bed4b",
+      "bytes": 3338
     },
     {
       "path": "contract/sdk.json",
-      "sha256": "d2849147db8fb8f19a9ca79f985d42cb163fcf10c63ab7c60391820d6a4eef3c",
-      "bytes": 5533
+      "sha256": "696a138243e1192139b88addbffb66bd4ca2c1ae82c5c566aa1c878fc5288c3f",
+      "bytes": 6538
     },
     {
       "path": "contract/generated.json",

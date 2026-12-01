@@ -6,7 +6,8 @@
 
 ## 1. 把它当成你的资产
 
-- 所有接口定义、参数、响应字段只在这一个文件里维护。
+- 所有接口定义、参数、响应字段只在这一个文件里维护；SDK 专用规则放在 `info.x-sdk-schema`、`info.x-sdk-errors`、`info.x-judicial` 扩展中。
+- `contract/sdk.json` 由 `bash tools/gen_sdk_contract.sh` 从本文件生成，不要手改；CI 用 `--check` 拦截漂移。
 - 改完跑 Spectral 校验（仓库根 `.cnb.yml` 的 `ci-openapi-contract` / `.spectral.yml`），契约漂移会被 CI 卡住；本地等价命令 `npx -y @stoplight/spectral-cli@6 lint openapi/openapi.yaml`。
 - **Apifox 用法**：从 `openapi/openapi.yaml` **导入 / 同步**（Apifox 支持从 OpenAPI 文件导入与同步）。
   不要把接口定义写在 Apifox 里再回头导出——那样 Apifox 就成了真源，违背本目录初衷。
