@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "altdatahub@2a53995",
+  "source": "altdatahub@e1cf752",
   "generatedBy": "tools/verify.py export",
   "catalog": {
     "products": 51,
@@ -10,15 +10,15 @@
     "requestParams": 2
   },
   "vectorsVersion": 3,
-  "generatorSha256": "eadfd2d9dc7fc6ae36fa9b41552ab676e7d3a34e042e9f485a2fd695b2df2db9",
+  "generatorSha256": "a69ed5c49c78e2e03b4dc21320d48c9f1b37d545f7f9ccfd5d35604ea5702961",
   "redactions": [
     "\\b80\\.37\\.0\\.103\\b -> <EDS_HOST>"
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "6cb65b47a7551da4fb9a1c43369f51a45c5ce8b8f123dadbbb71d4d4d75988db",
-      "bytes": 18259
+      "sha256": "6ea3018244e429a8182d5a9586eabe2d0a69c2cfb8fac8d446d5471cb2e476f5",
+      "bytes": 18430
     },
     {
       "path": "CHANGELOG.md",
@@ -52,8 +52,8 @@
     },
     {
       "path": "contract/capabilities.json",
-      "sha256": "4fcc55dc906b9c61fc9e41156e881bdcdec7cec0d46583fed51d3c9cdc3e085c",
-      "bytes": 5494
+      "sha256": "0897d2036a99fa47b04da8616d8ad1c2b4782d87692938c9bd72c12ab25ff16d",
+      "bytes": 5934
     },
     {
       "path": "service/README.md",

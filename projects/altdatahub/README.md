@@ -285,7 +285,9 @@ service/                 能力服务：通用查询 + 离线目录 + Token 注�
   sdks/python/tests/      零联网 unittest
 mcp/                     MCP stdio + Streamable HTTP 双 transport（纯标准库）
 skills/altdatahub-service/   Agent Skill：SKILL.md + 查询脚本 + 目录参考
+openapi/openapi.yaml     产品数据契约（生成物，含 x-capabilities 扩展）
 openapi/service.yaml     调用方视角的能力级契约（与 openapi.yaml 的 51 个逻辑接口不同）
+tools/gen_capabilities.sh  OpenAPI→contract/capabilities.json（--check 门禁）
 .env.example             服务端环境变量模板
 ```
 
