@@ -3,12 +3,14 @@
 ## 分层
 
 ```
-contract/sdk.json          ← 机器可读契约唯一真源（端点 / 模型 / 错误分类）
-contract/vectors.json      ← 跨语言行为向量（签名 / 验签 / 信封）
-contract/capabilities.json ← 能力注册表（service / MCP / Skill）
+openapi/openapi.yaml        ← 唯一手工真源（HTTP 契约 + x- SDK 元数据 + 能力注册表）
         │
-        ▼
-tools/gen_code.py          ← 校验契约 → 渲染 11 份产物 → 生成 manifest
+        ├─ tools/gen_sdk_contract.sh → contract/sdk.json（生成物，调用 .mjs）
+        │                                   │
+        │                                   └─ tools/gen_code.py → 11 份产物 + manifest
+        ├─ tools/gen_sdk_contract.sh → contract/capabilities.json（生成物，调用 .mjs）
+        ├─ contract/vectors.json      ← 跨语言行为向量（签名 / 验签 / 信封）
+        └─ Redoc / Prism / Spectral   ← 直接消费 OpenAPI
         │
         ▼
 sdks/[lang]/                8 种语言 SDK（生成模型/端点/错误表 + 手写协议逻辑）
@@ -17,13 +19,14 @@ service/ mcp/ skills/       能力服务 / AI 接入 / Agent Skill
 
 ## 为什么这样设计
 
-参考 `altdatahub` / `elecredit` 的成熟模式：**能生成的绝不手写**。
+OpenAPI 是业内标准，Redoc / Prism / Spectral / Apifox 都直接支持；把 SDK 专用规则放进 `x-` 扩展后，它就能同时承担「对外契约」和「生成器输入」两个角色，不再有 `sdk.json` 与 OpenAPI 双份手写真源。
 
 - 端点路径、模型字段、错误分类在 8 种语言里各写一份必然漂移；
-- 改一处契约 → 重跑生成器 → 所有语言同步；
-- CI 的 `gen_code.py --check` 把「生成物与契约不一致」变成硬门禁，手改生成物必红。
+- 改 OpenAPI → 重跑 `gen_sdk_contract.sh` → `gen_code.py` → 所有语言同步；
+- CI 的 `gen_sdk_contract.sh --check` 与 `gen_code.py --check` 把「生成物与契约不一致」变成硬门禁，手改生成物必红；
+- `contract/vectors.json` 继续独立存在，用来约束手写协议层行为，OpenAPI 里用 `x-vector-group` 引用。
 
-## 契约内容（`contract/sdk.json`）
+## 契约内容（OpenAPI `x-` 扩展 → `contract/sdk.json`）
 
 | 段 | 内容 | 生成物 |
 |---|---|---|
@@ -48,10 +51,11 @@ C++ 不生成产物：header-only 薄封装复用生成的 C 库（同 altdatahu
 
 ## 改契约的流程
 
-1. 编辑 `contract/sdk.json`
-2. `python tools/gen_code.py`（重生成 11 份）
-3. 跑全语言回归 + `python tools/gen_code.py --check`
-4. 提交时契约与生成物必须在同一批
+1. 编辑 `openapi/openapi.yaml`（含 `x-sdk-*` / `x-capabilities` 扩展）
+2. `bash tools/gen_sdk_contract.sh`（重生成 `sdk.json` / `capabilities.json`）
+3. `python tools/gen_code.py`（重生成 11 份）
+4. 跑全语言回归 + `bash tools/gen_sdk_contract.sh --check` + `python tools/gen_code.py --check`
+5. 提交时契约与生成物必须在同一批
 
 ## 手写层边界
 

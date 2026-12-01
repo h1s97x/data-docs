@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "能力、路由、MCP tool、Skill 命令与降级口径的唯一真源。错误分类不在此复制，运行时从 service/capabilities.py 的 CATEGORY_HINT 读取；MCP tools.json 与文档表格由 contract/verify.py sync 生成，勿手改。",
+  "note": "能力、路由、MCP tool、Skill 命令与降级口径的唯一真源。本段由 openapi/openapi.yaml 生成，勿手改。",
   "gatewayNote": "xyj-api 网关提供 3 个端点（上下游查询 / 报告申请 / 报告查询），全部 POST + SHA1withRSA 请求签名。响应验签只覆盖 data（见 docs/protocol.md §3.1）；业务失败不抛异常，由信封 code/success 判定。空 data 不代表服务不可达，不得伪造数据。",
   "degradeReasons": {
     "configuration": "服务端未配置 XYJ_* 网关凭据",
@@ -30,7 +30,11 @@
       "scope": "capabilities",
       "mcpTool": "xyj_capabilities",
       "mcpDescription": "列出本服务的全部能力与对应端点（离线，无需网关凭据）",
-      "mcpInputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+      "mcpInputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
       "skillCommand": "--capability capabilities",
       "summary": "列出能力清单与端点元数据",
       "gatewayLabel": "不需要"
@@ -50,12 +54,32 @@
       "mcpInputSchema": {
         "type": "object",
         "properties": {
-          "company_name": { "type": "string", "description": "企业名称" },
-          "nsrsbh": { "type": "string", "description": "纳税人识别号" },
-          "data_key": { "type": "string", "description": "数据查询 key" },
-          "query_type": { "type": "string", "enum": ["1", "2"], "description": "1 裂变（默认）/ 2 标签" }
+          "company_name": {
+            "type": "string",
+            "description": "企业名称"
+          },
+          "nsrsbh": {
+            "type": "string",
+            "description": "纳税人识别号"
+          },
+          "data_key": {
+            "type": "string",
+            "description": "数据查询 key"
+          },
+          "query_type": {
+            "type": "string",
+            "enum": [
+              "1",
+              "2"
+            ],
+            "description": "1 裂变（默认）/ 2 标签"
+          }
         },
-        "required": ["company_name", "nsrsbh", "data_key"],
+        "required": [
+          "company_name",
+          "nsrsbh",
+          "data_key"
+        ],
         "additionalProperties": false
       },
       "skillCommand": "--capability upstream",
@@ -77,11 +101,24 @@
       "mcpInputSchema": {
         "type": "object",
         "properties": {
-          "nsrmc": { "type": "string", "description": "企业名称" },
-          "nsrsbh": { "type": "string", "description": "统一社会信用代码" },
-          "report_key": { "type": "string", "description": "报告产品 key" }
+          "nsrmc": {
+            "type": "string",
+            "description": "企业名称"
+          },
+          "nsrsbh": {
+            "type": "string",
+            "description": "统一社会信用代码"
+          },
+          "report_key": {
+            "type": "string",
+            "description": "报告产品 key"
+          }
         },
-        "required": ["nsrmc", "nsrsbh", "report_key"],
+        "required": [
+          "nsrmc",
+          "nsrsbh",
+          "report_key"
+        ],
         "additionalProperties": false
       },
       "skillCommand": "--capability report_apply",
@@ -103,9 +140,14 @@
       "mcpInputSchema": {
         "type": "object",
         "properties": {
-          "task_no": { "type": "string", "description": "报告申请返回的 taskNo" }
+          "task_no": {
+            "type": "string",
+            "description": "报告申请返回的 taskNo"
+          }
         },
-        "required": ["task_no"],
+        "required": [
+          "task_no"
+        ],
         "additionalProperties": false
       },
       "skillCommand": "--capability report_query",
@@ -124,7 +166,11 @@
       "scope": null,
       "mcpTool": "xyj_ping",
       "mcpDescription": "检查能力服务是否可达（不鉴权，不代表网关凭据可用）",
-      "mcpInputSchema": { "type": "object", "properties": {}, "additionalProperties": false },
+      "mcpInputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
       "skillCommand": "--capability ping",
       "summary": "健康检查（不鉴权）",
       "gatewayLabel": "不需要"

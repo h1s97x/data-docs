@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "xyj-api@8be3fd9",
+  "source": "xyj-api@a310c31",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "cb504a7ad95718ad3cbbddd3be0f575d42b815dad8c77872274fbbb34cc18fd8",
@@ -13,13 +13,13 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "e9f112d105c0e2206ae67f0c39020aaf0022c6fd14cf5bd1345aff3dea66d87a",
-      "bytes": 5857
+      "sha256": "f6549268d429d06b2e3a03b409356727110685b49d29d216b43913e8096eec29",
+      "bytes": 6110
     },
     {
       "path": "docs/architecture.md",
-      "sha256": "eb0da03b2172798708f39d92be50afa30cc012582ed0713adc0e8756263581ce",
-      "bytes": 2843
+      "sha256": "57cfca450236317ff8303f1cc7db5e40119e318c08d6b6746de05eb784e8c47b",
+      "bytes": 3656
     },
     {
       "path": "docs/INTEGRATION.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/wiki/08-known-issues.md",
-      "sha256": "7f82b85ba013e805cbfac81aaef87106022f52d6eb7cc4944ad9fa72cee5f896",
-      "bytes": 2696
+      "sha256": "8dbbdbd4ab987b68adc91d40f27166272f75b00754903bf26ee31a68469c108e",
+      "bytes": 2738
     },
     {
       "path": "openapi/openapi.yaml",
-      "sha256": "2e2c5d51aab3b560f5fdc65098842a7cd0d1dadacd72ef3471615f2863e4d03c",
-      "bytes": 5614
+      "sha256": "e27ae4b442171c0f5b22fb4ec99c0628e5eff655cdbd257334a9875f1fea95d0",
+      "bytes": 14142
     },
     {
       "path": "openapi/service.yaml",
@@ -73,13 +73,13 @@
     },
     {
       "path": "openapi/README.md",
-      "sha256": "c283b914c06410867023742447be5b3b1356e026a414973e6bdd688a81dce2e0",
-      "bytes": 769
+      "sha256": "88fef4058dea9473ce3f6c35f183c14ee28e59ea0cadcc5b8c1d140b308ff584",
+      "bytes": 1111
     },
     {
       "path": "contract/sdk.json",
-      "sha256": "6f72762060ad1e31e10901b12bdba00a0f7f04f9acab217bf74f08719f94fc76",
-      "bytes": 4614
+      "sha256": "cc3bf1a1915eb78d7492e6bf071b29534db62d3ea93c46541a2ac0cc2cd16f67",
+      "bytes": 5357
     },
     {
       "path": "contract/generated.json",
@@ -88,8 +88,8 @@
     },
     {
       "path": "contract/capabilities.json",
-      "sha256": "be8d01c56eb80dfc9ea1d29c9d0a70439bb50c7dd5baa533d79b0a4e534328af",
-      "bytes": 5548
+      "sha256": "790c19953c98212ff7759e63e32cc6d9c34ad127ac3d603af475b5df9afcdda6",
+      "bytes": 5913
     },
     {
       "path": "sdks/README.md",

@@ -10,7 +10,7 @@
 |---|---|---|
 | 协议 SDK（签名 / 信封 / 验签 / 3 端点） | ✅ 可用 | 签名有黄金样本回归；验签范围由真实响应实测反推 |
 | 响应验签范围 | ⚠️ 样本局限 | 实测 `data` 恒为空数组；非空 `data` 的规范化口径待复核（`xyj verify-probe`） |
-| 契约驱动生成 | ✅ 可用 | `contract/sdk.json` → `tools/gen_code.py` → 11 份产物；CI `--check` 门禁 |
+| 契约驱动生成 | ✅ 可用 | `openapi/openapi.yaml`（含 `x-` 扩展）→ `sdk.json` → `tools/gen_code.py` → 11 份产物；双重 `--check` 门禁 |
 | 能力服务 `service/` | ✅ 可用 | Token/ACL/限流/缓存/降级；凭据只在服务端；离线单测覆盖 |
 | MCP Server `mcp/` | ✅ 可用 | stdio + Streamable HTTP 双 transport，工具定义从能力注册表派生 |
 | Agent Skill `skills/` | ✅ 可用 | 零依赖脚本，凭据只从环境变量读取 |
@@ -63,11 +63,13 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
 
 ```
 .
+├── openapi/openapi.yaml     唯一手工真源：HTTP 契约 + x- SDK 元数据 + 能力注册表
 ├── contract/
-│   ├── sdk.json             SDK 机器可读契约（端点/模型/错误）唯一真源
-│   ├── capabilities.json    能力注册表（service/MCP/Skill 唯一真源）
+│   ├── sdk.json             生成物（由 OpenAPI 生成，gen_code.py 的输入）
+│   ├── capabilities.json    生成物（由 OpenAPI 生成，service/MCP/Skill 注册表）
 │   ├── vectors.json         跨语言签名/验签/信封四组向量
 │   └── generated.json       生成物 sha256 manifest
+├── tools/gen_sdk_contract.sh OpenAPI → sdk.json / capabilities.json（--check 门禁）
 ├── tools/gen_code.py        从 contract/sdk.json 生成 11 份产物（--check 门禁）
 ├── sdks/                    8 种语言 SDK（python / typescript / java / go / csharp / rust / c / cpp）
 ├── service/                 能力服务（默认 127.0.0.1:8804）

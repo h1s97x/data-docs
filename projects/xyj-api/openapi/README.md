@@ -9,7 +9,8 @@
 
 规则：
 
-- 能力清单的机器真源是 `contract/capabilities.json`；`service.yaml` 是它的 HTTP 投影，
-  `contract/verify.py` 会检查每个能力路径都在 `service.yaml` 中出现；
-- OpenAPI 文件是**资产**：导入 Apifox / Redoc 只作为视图，不要从 GUI 反向导出覆盖；
-- 修改契约后运行 `python contract/verify.py all`，CI 同款门禁。
+- `openapi.yaml` 是**唯一手工真源**：HTTP 契约写在标准字段里，SDK 专用规则写在 `x-sdk-schema`、`x-sdk-errors`、`x-capabilities` 扩展里；
+- `contract/sdk.json` 与 `contract/capabilities.json` 由 `bash tools/gen_sdk_contract.sh` 从 `openapi.yaml` 生成，不要手改；CI 用 `--check` 拦截漂移；
+- `service.yaml` 是能力注册表在调用方视角的 HTTP 投影，`contract/verify.py` 结构化校验路径、方法与必填参数；
+- Apifox / Redoc / Prism 直接读 OpenAPI，但不要从 GUI 反向导出覆盖源文件；
+- 修改契约后依次运行 `bash tools/gen_sdk_contract.sh`、`python tools/gen_code.py`、`python contract/verify.py all`，CI 同款门禁。

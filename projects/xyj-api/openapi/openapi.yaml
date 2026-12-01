@@ -13,6 +13,173 @@ info:
     signing: SHA1withRSA (PKCS#1 v1.5), Base64, canonical k=v sorted by lowercase key
     responseVerifyScope: data-only
     errorPolicy: business-failure-in-envelope
+  x-vector-group: envelope_v1
+  x-sdk-schema:
+    version: 1
+    fieldTypes: [string]
+    languageTypes:
+      python: {string: "str | None"}
+      typescript: {string: "string | null"}
+      java: {string: String}
+      go: {string: "*string"}
+      csharp: {string: "string?"}
+      rust: {string: Option[String]}
+      c: {string: "const char *"}
+    modelKeys: [cnName, description, fields]
+    fieldKeys: [name, cnName, type]
+    endpointKeys: [path, cnName, model, collection]
+    errorKeys: [className, category, retryable, hint, exitCode]
+    modelNamePattern: "^[A-Z][A-Za-z0-9]*$"
+    fieldNamePattern: "^[a-z][A-Za-z0-9_]*$"
+  x-sdk-errors:
+    - className: XyjError
+      category: internal
+      retryable: false
+      hint: 查看服务端日志
+      exitCode: 3
+    - className: ConfigError
+      category: configuration
+      retryable: false
+      hint: 补 XYJ_BASE_URL / XYJ_ORG_CODE / XYJ_ORG_NAME / XYJ_PRIVATE_KEY
+      exitCode: 2
+    - className: SignatureError
+      category: signature
+      retryable: false
+      hint: 检查私钥是否为 Base64 PKCS#8 或完整 PEM
+      exitCode: 2
+    - className: ResponseVerifyError
+      category: verify
+      retryable: false
+      hint: 检查 XYJ_PUBLIC_KEY 是否与网关私钥配对；验签只覆盖 data
+      exitCode: 4
+    - className: UpstreamError
+      category: upstream
+      retryable: true
+      hint: 网络/网关故障，按退避重试；HTTP 4xx 通常不重试
+      exitCode: 5
+    - className: ValidationError
+      category: validation
+      retryable: false
+      hint: 核对请求参数后再提交
+      exitCode: 2
+    - className: SpecPendingError
+      category: configuration
+      retryable: false
+      hint: 使用 XyjClient.from_env() 或显式注入 transport
+      exitCode: 2
+  x-capabilities:
+    version: 1
+    note: 能力、路由、MCP tool、Skill 命令与降级口径的唯一真源。本段由 openapi/openapi.yaml 生成，勿手改。
+    gatewayNote: xyj-api 网关提供 3 个端点（上下游查询 / 报告申请 / 报告查询），全部 POST + SHA1withRSA 请求签名。响应验签只覆盖 data（见 docs/protocol.md §3.1）；业务失败不抛异常，由信封 code/success 判定。空 data 不代表服务不可达，不得伪造数据。
+    degradeReasons:
+      configuration: 服务端未配置 XYJ_* 网关凭据
+      validation: 请求参数不合法
+      contract: 响应信封未按预期解析或验签失败
+      transport: 网关网络/传输失败
+      pending: 能力尚未实现
+    categoryHint:
+      configuration: 服务端补 XYJ_BASE_URL / XYJ_ORG_CODE / XYJ_ORG_NAME / XYJ_PRIVATE_KEY
+      validation: 核对企业名/税号/data_key 与查询类型后再提交
+      contract: 核对网关信封结构与验签公钥配置
+      upstream: 按 retryable 指示退避重试；余额/额度问题需联系上游
+      auth: 检查调用方 Token 是否有效、scope 是否足够
+      internal: 查看服务端日志
+    capabilities:
+      - id: capabilities
+        method: GET
+        path: /v1/capabilities
+        pathTemplate: /v1/capabilities
+        handler: capabilities
+        argKind: none
+        requiresGateway: false
+        auth: true
+        scope: capabilities
+        mcpTool: xyj_capabilities
+        mcpDescription: 列出本服务的全部能力与对应端点（离线，无需网关凭据）
+        mcpInputSchema: {type: object, properties: {}, additionalProperties: false}
+        skillCommand: "--capability capabilities"
+        summary: 列出能力清单与端点元数据
+        gatewayLabel: 不需要
+      - id: upstream
+        method: POST
+        path: /v1/query/upstream
+        pathTemplate: /v1/query/upstream
+        handler: upstream
+        argKind: query_body
+        requiresGateway: true
+        auth: true
+        scope: upstream
+        mcpTool: xyj_upstream
+        mcpDescription: 企业上下游查询（发票流水口径）；返回按方向切分的上/下游记录
+        mcpInputSchema:
+          type: object
+          properties:
+            company_name: {type: string, description: 企业名称}
+            nsrsbh: {type: string, description: 纳税人识别号}
+            data_key: {type: string, description: 数据查询 key}
+            query_type: {type: string, enum: ["1", "2"], description: "1 裂变（默认）/ 2 标签"}
+          required: [company_name, nsrsbh, data_key]
+          additionalProperties: false
+        skillCommand: "--capability upstream"
+        summary: 企业上下游查询（发票流水）
+        gatewayLabel: 需要 XYJ_*
+      - id: report_apply
+        method: POST
+        path: /v1/query/report-apply
+        pathTemplate: /v1/query/report-apply
+        handler: report_apply
+        argKind: query_body
+        requiresGateway: true
+        auth: true
+        scope: report_apply
+        mcpTool: xyj_report_apply
+        mcpDescription: 申请报告；成功时返回 taskNo 供后续查询使用
+        mcpInputSchema:
+          type: object
+          properties:
+            nsrmc: {type: string, description: 企业名称}
+            nsrsbh: {type: string, description: 统一社会信用代码}
+            report_key: {type: string, description: 报告产品 key}
+          required: [nsrmc, nsrsbh, report_key]
+          additionalProperties: false
+        skillCommand: "--capability report_apply"
+        summary: 申请报告，返回 taskNo
+        gatewayLabel: 需要 XYJ_*
+      - id: report_query
+        method: POST
+        path: /v1/query/report-query
+        pathTemplate: /v1/query/report-query
+        handler: report_query
+        argKind: query_body
+        requiresGateway: true
+        auth: true
+        scope: report_query
+        mcpTool: xyj_report_query
+        mcpDescription: 按 taskNo 查询已申请的报告（轮询由调用方编排）
+        mcpInputSchema:
+          type: object
+          properties:
+            task_no: {type: string, description: 报告申请返回的 taskNo}
+          required: [task_no]
+          additionalProperties: false
+        skillCommand: "--capability report_query"
+        summary: 按 taskNo 查询报告
+        gatewayLabel: 需要 XYJ_*
+      - id: ping
+        method: GET
+        path: /v1/ping
+        pathTemplate: /v1/ping
+        handler: null
+        argKind: none
+        requiresGateway: false
+        auth: false
+        scope: null
+        mcpTool: xyj_ping
+        mcpDescription: 检查能力服务是否可达（不鉴权，不代表网关凭据可用）
+        mcpInputSchema: {type: object, properties: {}, additionalProperties: false}
+        skillCommand: "--capability ping"
+        summary: 健康检查（不鉴权）
+        gatewayLabel: 不需要
 servers:
   - url: http://gw.example.com
     description: 占位；实际地址由 XYJ_BASE_URL / 部署配置给出
@@ -27,6 +194,10 @@ paths:
       tags: [上下游]
       operationId: queryGeneralData
       summary: 企业上下游查询（发票流水口径）
+      x-endpoint-key: upstream_downstream
+      x-cnName: 企业上下游查询（发票流水口径）
+      x-model: UpstreamRow
+      x-collection: true
       requestBody:
         required: true
         content:
@@ -58,6 +229,10 @@ paths:
       tags: [报告]
       operationId: applyReport
       summary: 申请报告；成功时 data.taskNo 用于后续查询
+      x-endpoint-key: report_apply
+      x-cnName: 报告申请
+      x-model: ReportTask
+      x-collection: false
       requestBody:
         required: true
         content:
@@ -76,6 +251,10 @@ paths:
       tags: [报告]
       operationId: queryReportInfo
       summary: 按 taskNo 查询报告
+      x-endpoint-key: report_query
+      x-cnName: 报告查询
+      x-model: ReportTask
+      x-collection: false
       requestBody:
         required: true
         content:
@@ -144,6 +323,33 @@ components:
           properties:
             taskNo: {type: string}
             params: {type: string, description: "字符串，内容为 JSON {\"queryJson\": true}"}
+    UpstreamRow:
+      type: object
+      x-model: true
+      x-cnName: 企业上下游流水记录
+      description: 发票上下游查询的单条记录；字段来自网关原始 JSON，缺失降级为空串。
+      properties:
+        hxqyNsrsbh: {type: string, x-cnName: 核心企业纳税人识别号}
+        hxqyName: {type: string, x-cnName: 核心企业名称}
+        hxqyjyje12m: {type: string, x-cnName: 近12个月交易金额}
+        hymxMc: {type: string, x-cnName: 行业门类名称}
+        oneSwSqsj: {type: string, x-cnName: 对手方税务登记时间}
+        oneCityName: {type: string, x-cnName: 对手方城市}
+        oneFpSqsj: {type: string, x-cnName: 对手方发票时间}
+        oneName: {type: string, x-cnName: 对手方名称}
+        oneProvName: {type: string, x-cnName: 对手方省份}
+        hxqyjyzb12m: {type: string, x-cnName: 近12个月交易占比}
+        hymxDm: {type: string, x-cnName: 行业门类代码}
+        jyfx: {type: string, x-cnName: 交易方向（上游/下游）}
+        oneNsrsbh: {type: string, x-cnName: 对手方纳税人识别号}
+        clnx: {type: string, x-cnName: 成立年限}
+    ReportTask:
+      type: object
+      x-model: true
+      x-cnName: 报告申请任务
+      description: 报告申请成功后返回的 taskNo，供查询报告使用。
+      properties:
+        taskNo: {type: string, x-cnName: 任务编号}
     Envelope:
       type: object
       description: 统一响应信封；成功判定 success is True 或 code ∈ {200, 0000}
