@@ -6,6 +6,19 @@
 
 ## [Unreleased]
 
+### 云产品化规范收尾（2026-12-08）
+
+- 新增 `docs/roadmap.md`，并在 `AGENTS.md` / `README.md` / `docs/architecture.md` / `todo.md` 加入口；
+  P0–P2 已完成的状态同步到文档，不再写“当前 P0”。
+- 控制台改为从 `/v1/ping` 的 `gateway_contract_status` 读取状态，移除“仅 S0101 已验证”旧口径。
+- 能力服务增加本地治理：Token 配额、`caller + capability` 限流、`Retry-After`、
+  `/v1/usage` / `/v1/metrics`、有界重试与按能力熔断；重试不改变报文与错误码语义，
+  不触发向量升版。
+- `verify.py` 增加门户快照导出（能力、示例、向量、版本、manifest），只输出脱敏数据。
+- 新增平台共享治理契约 `service-template/contracts/governance.yaml`，本仓用
+  `contract/governance.json` 镜像并在 `verify.py all` 中校验；elecredit / xyj-api 同步接入。
+- 同步修正测试期望：门户能力清单与能力注册表测试覆盖新增的 `usage` / `metrics`。
+
 ### 外网 direct 契约骨架（2026-11-17）
 
 - 服务层新增 `service/direct_adapter.py`：`EDS_MODE=direct` 只校验 `EDS_DIRECT_*`

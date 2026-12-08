@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "altdatahub@98928c2",
+  "source": "altdatahub@655a9cf",
   "generatedBy": "tools/verify.py export",
   "catalog": {
     "products": 51,
@@ -25,8 +25,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "56a33778b9350db50416ba4e25e511722eebe8cec73b3f3f6cb1c3d89014af01",
-      "bytes": 16956
+      "sha256": "85499360b2a2a47b29cf79dc33771ae0066fdb5b1514dd3aef42d2e85cb7d41c",
+      "bytes": 17965
     },
     {
       "path": "LICENSE",
@@ -130,7 +130,7 @@
     },
     {
       "path": "portal/version.json",
-      "sha256": "4133b5f6ddf044190038a888d84b212632509f721b48323194558d1efa5c3fd5",
+      "sha256": "bfc063488a9fe99f17f70ea2cc4a0dcd4175ee0ae81f141fd382488c4bb9617f",
       "bytes": 148
     }
   ]
