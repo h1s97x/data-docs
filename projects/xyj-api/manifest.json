@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "xyj-api@a310c31",
+  "source": "xyj-api@fc13f5a",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "cb504a7ad95718ad3cbbddd3be0f575d42b815dad8c77872274fbbb34cc18fd8",
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "f6549268d429d06b2e3a03b409356727110685b49d29d216b43913e8096eec29",
-      "bytes": 6110
+      "sha256": "e8fa8a611c92c33a474f2afb8291438fb6ad9ca7e21be25b0d01433e75485bfe",
+      "bytes": 6211
     },
     {
       "path": "docs/architecture.md",

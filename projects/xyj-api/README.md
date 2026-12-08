@@ -100,6 +100,7 @@ python -m pip install -e "./sdks/python[dev]"
 (cd sdks/python && python -m ruff check xyj_api/ tests/ && python -m pytest tests/ -q)
 python tools/gen_code.py --check       # 生成物必须与契约一致（CI 也跑）
 python contract/verify.py all
+python contract/verify.py export   # 脱敏门户数据 → contract/snapshot/portal/（不入库）
 python -m unittest discover -s service/tests -q
 python -m unittest discover -s mcp/tests -q
 python -m unittest discover -s skills/xyj-service/tests -q
