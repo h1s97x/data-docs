@@ -13,6 +13,7 @@
    注意区分两条路线：MCP/Skill 面向已部署能力服务（调用方 Token），
    独立 `elecredit-skill` 面向服务商 REST 直连（App ID/Key 签名）。
 4. 维护 / 排障：`docs/wiki/README.md` — 架构、逐模块说明、依赖、runbook、问题登记册（`docs/wiki/08` 是待办的事实源）。
+5. `docs/roadmap.md` — 规范化路线图、平台/项目边界与已完成阶段。
 
 ## 项目边界
 
@@ -28,7 +29,7 @@
 | C SDK | `sdks/c/` | C11 | libcurl + OpenSSL：10 端点方法 + 错误契约 + `elecredit-c` CLI（10 子命令） |
 | Rust SDK | `sdks/rust/` | Rust 1.85 | libcurl + serde_json：10 端点方法 + 错误契约 + `elecredit-rs` CLI（10 子命令） |
 | C# SDK | `sdks/csharp/` | .NET 8 | 零 NuGet：10 端点方法 + 错误契约 + `elecredit-cs` CLI（10 子命令） |
-| **能力服务** | `service/` | Python 3.12 标准库 | 可独立部署的 HTTP 服务：7 能力 + `full` 聚合；对外契约 `openapi/service.yaml`，部署见 `service/README.md`。主仓只发能力名 + 企业名，不接触签名/产品码/凭据 |
+| **能力服务** | `service/` | Python 3.12 标准库 | 可独立部署的 HTTP 服务：11 能力 + `full` 聚合；对外契约 `openapi/service.yaml`，部署见 `service/README.md`。主仓只发能力名 + 企业名，不接触签名/产品码/凭据 |
 | **MCP Server** | `mcp/` | Python 3.12 标准库 | 9 个 MCP tools；两种 transport 共用 `handle_request()`：`server.py` = stdio，`http_server.py` = Streamable HTTP 单端点 `/mcp`（可选容器 `mcp/Dockerfile`）。配置见 `mcp/README.md` |
 | **能力服务 Skill** | `skills/elecredit-service/` | Markdown + 标准库脚本 | 面向已部署服务的 Agent Skill：先 `normalize` 补全全称再查询、错误分类、大结果落盘。与 `plugins/skills/elecredit-skill`（直连服务商、需 App Key 签名）**定位不同，不要混用** |
 

@@ -102,6 +102,7 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 | 在线文档站 | [Data Docs](https://h1s97x.github.io/data-docs/)（三项目统一站；各主仓 `docs/` 为事实源） |
 | REST API 契约（10 端点） | [`docs/api/elecredit/README.md`](docs/api/elecredit/README.md) |
 | 架构：契约驱动 + 代码生成 | [`docs/architecture.md`](docs/architecture.md) |
+| 规范化路线图与平台边界 | [`docs/roadmap.md`](docs/roadmap.md) |
 | 契约驱动生成 | [`openapi/openapi.yaml`](openapi/openapi.yaml) · [`tools/gen_sdk_contract.sh`](tools/gen_sdk_contract.sh) · [`tools/gen_code.py`](tools/gen_code.py) |
 | 签名算法 / 错误码 | [`docs/signature.md`](docs/signature.md) · [错误码](#错误码) |
 | 排障 | [`docs/troubleshooting.md`](docs/troubleshooting.md) |
