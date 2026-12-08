@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "altdatahub@fddfe00",
+  "source": "altdatahub@98928c2",
   "generatedBy": "tools/verify.py export",
   "catalog": {
     "products": 51,
@@ -130,7 +130,7 @@
     },
     {
       "path": "portal/version.json",
-      "sha256": "127a12eb65debd3de272552090dfffebb4c41782924d8583df493e41746dcde6",
+      "sha256": "4133b5f6ddf044190038a888d84b212632509f721b48323194558d1efa5c3fd5",
       "bytes": 148
     }
   ]
