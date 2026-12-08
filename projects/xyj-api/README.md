@@ -88,6 +88,8 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
 | 协议契约（签名 / 信封 / 端点 / 错误语义） | [`docs/protocol.md`](docs/protocol.md) |
 | 调用方接入指南 | [`docs/INTEGRATION.md`](docs/INTEGRATION.md) |
 | 架构：契约驱动 + 代码生成 | [`docs/architecture.md`](docs/architecture.md) |
+| Agent 入口 / 规范化路线图 | [`AGENTS.md`](AGENTS.md) · [`docs/roadmap.md`](docs/roadmap.md) |
+| 变更记录 | [`CHANGELOG.md`](CHANGELOG.md) |
 | 发版与 tag 约定 | [`docs/publishing.md`](docs/publishing.md) |
 | 工程 wiki（架构 / runbook / 问题登记册） | [`docs/wiki/README.md`](docs/wiki/README.md) |
 | 多语言 SDK 矩阵 | [`sdks/README.md`](sdks/README.md) |
