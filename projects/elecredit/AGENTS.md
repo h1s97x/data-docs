@@ -22,6 +22,7 @@
 | Python SDK + CLI | `sdks/python/elecredit/` | Python 3.10+ | 10 端点便捷方法 + Typer CLI（10 个子命令；SDK 只用标准库也能跑，CLI 需 `typer`） |
 | Agent Skill | `plugins/skills/elecredit-skill/`（本地克隆，不入库） | Markdown | 路由决策 + 签名黄金样本 + 错误分类（独立 skill 仓库，专家仓通过 submodule 引用） |
 | REST API 契约 | `openapi/openapi.yaml`（机器真源）· `docs/api/elecredit/*.md`（人读，被契约测试守护） | OpenAPI + Markdown | 10 端点参数/响应字段 |
+| 能力注册表 | `contract/capabilities.json` | JSON | 能力名→SDK 方法/计费产品码/入参映射的唯一真源；`service/capabilities.py` 启动时读取，勿在服务代码里复制 |
 | Java SDK | `sdks/java/` | Java 17 | 10 端点便捷方法 + 错误契约 + `elecredit-java` CLI（10 子命令） |
 | Go SDK | `sdks/go/` | Go 1.22 | 标准库零依赖 + 10 端点方法 + 错误契约 + `elecredit-go` CLI（10 子命令） |
 | C SDK | `sdks/c/` | C11 | libcurl + OpenSSL：10 端点方法 + 错误契约 + `elecredit-c` CLI（10 子命令） |

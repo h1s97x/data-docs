@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "elecredit@42eb70f",
+  "source": "elecredit@3e0a810",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "9b94d2a4ac677d8f726873b4cd180f4cd09296a80f5e9bd87f8f3006aa510408",
@@ -148,8 +148,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "602f42cb61faca905bb184c550c066786a3d20af67add64f422e4b9d1cfa3b2f",
-      "bytes": 7974
+      "sha256": "f577e4089151527c5f0179a149bb93641bcb5893205693c451281dff6d38b996",
+      "bytes": 8175
     }
   ]
 }
