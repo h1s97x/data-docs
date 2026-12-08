@@ -8,7 +8,8 @@
     "validation": "请求参数不合法",
     "contract": "响应信封未按预期解析",
     "transport": "网关网络/传输失败",
-    "pending": "传输契约待接入"
+    "pending": "传输契约待接入",
+    "breaker": "上游熔断中"
   },
   "policyRows": [
     {
@@ -45,7 +46,13 @@
       "label": "HTTP 429",
       "category": "限流",
       "retryable": "是",
-      "hint": "稍后重试"
+      "hint": "按 Retry-After 稍后重试"
+    },
+    {
+      "label": "degrade_reason=上游熔断中",
+      "category": "上游",
+      "retryable": "否",
+      "hint": "等待冷却后再试，不要把熔断当成查无记录"
     }
   ],
   "capabilities": [
@@ -157,6 +164,48 @@
       "skillCommand": "--capability query",
       "summary": "按 productCode 查询数据",
       "gatewayLabel": "需要 EDS_*"
+    },
+    {
+      "id": "usage",
+      "method": "GET",
+      "path": "/v1/usage",
+      "pathTemplate": "/v1/usage",
+      "handler": "usage_report",
+      "argKind": "none",
+      "requiresGateway": false,
+      "auth": true,
+      "scope": "usage",
+      "mcpTool": null,
+      "mcpDescription": null,
+      "mcpInputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "skillCommand": null,
+      "summary": "本地用量视图（管理端点，不暴露给 MCP/Skill）",
+      "gatewayLabel": "不需要"
+    },
+    {
+      "id": "metrics",
+      "method": "GET",
+      "path": "/v1/metrics",
+      "pathTemplate": "/v1/metrics",
+      "handler": "metrics_report",
+      "argKind": "none",
+      "requiresGateway": false,
+      "auth": true,
+      "scope": "metrics",
+      "mcpTool": null,
+      "mcpDescription": null,
+      "mcpInputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "skillCommand": null,
+      "summary": "本地指标输出（管理端点，不暴露给 MCP/Skill）",
+      "gatewayLabel": "不需要"
     },
     {
       "id": "ping",

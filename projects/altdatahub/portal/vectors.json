@@ -1,0 +1,210 @@
+{
+  "version": 3,
+  "note": "语言无关的契约向量。各语言 SDK 的测试读同一份文件跑断言 —— 行为漂移在这里红，而不是靠人照着同一份文档各写一遍。改这个文件等于改契约，必须同时跑通所有语言。",
+  "meta": {
+    "authority": "本文件是跨语言行为的唯一权威；Python 实现为参考实现。任何语言与向量分歧，以向量为准；改行为先改本文件，并让全部消费者通过。新增语言必须加入 consumers。",
+    "declaration": "每个 consumer 必须含 PARITY_VECTOR_VERSION: <version> 与 PARITY_COVERAGE: all 两行标记；新增或删除 case 必须升 version 并让全部 consumer 更新标记。",
+    "consumers": [
+      "sdks/python/tests/test_contract_vectors.py",
+      "sdks/typescript/tests/contract.test.ts",
+      "sdks/java/src/test/java/com/altdatahub/ContractVectorsTest.java",
+      "sdks/go/contract_test.go",
+      "sdks/csharp/tests/Altdatahub.Tests/ContractVectorTests.cs",
+      "sdks/rust/tests/contract_vectors.rs",
+      "sdks/c/tests/test_contract_vectors.c"
+    ]
+  },
+  "config": {
+    "baseUrl": "http://gw.test/edsservice/api/gateway",
+    "account": "TEST-ACCOUNT",
+    "operateUserId": "demo",
+    "operateUserName": "张三",
+    "scene": "EDS",
+    "orgId": "1000",
+    "orgIdName": "测试机构",
+    "validDay": 0,
+    "serviceCodePattern": "izxzx{product_code}"
+  },
+  "payload": [
+    {
+      "id": "payload-01",
+      "name": "S0101：8 个公共参数 + 业务参数同层平铺",
+      "productCode": "S0101",
+      "params": { "entName": "贵州茅台", "page": "1" },
+      "expect": {
+        "eds_transcode": "izxzxS0101",
+        "eds_operateuserid": "demo",
+        "eds_operateusername": "张三",
+        "eds_account": "TEST-ACCOUNT",
+        "eds_scene": "EDS",
+        "eds_orgid": "1000",
+        "eds_orgidname": "测试机构",
+        "eds_validday": 0,
+        "entName": "贵州茅台",
+        "page": "1"
+      }
+    },
+    {
+      "id": "payload-02",
+      "name": "S1201：产品级查询参数 productParameter 原样透传",
+      "productCode": "S1201",
+      "params": { "entName": "贵州茅台", "productParameter": "2024" },
+      "expect": {
+        "eds_transcode": "izxzxS1201",
+        "eds_operateuserid": "demo",
+        "eds_operateusername": "张三",
+        "eds_account": "TEST-ACCOUNT",
+        "eds_scene": "EDS",
+        "eds_orgid": "1000",
+        "eds_orgidname": "测试机构",
+        "eds_validday": 0,
+        "entName": "贵州茅台",
+        "productParameter": "2024"
+      }
+    },
+    {
+      "id": "payload-03",
+      "name": "validDay 覆盖生效，eds_validday 仍是数字",
+      "config": { "validDay": 7 },
+      "productCode": "S0507",
+      "params": {},
+      "expect": {
+        "eds_transcode": "izxzxS0507",
+        "eds_operateuserid": "demo",
+        "eds_operateusername": "张三",
+        "eds_account": "TEST-ACCOUNT",
+        "eds_scene": "EDS",
+        "eds_orgid": "1000",
+        "eds_orgidname": "测试机构",
+        "eds_validday": 7
+      }
+    },
+    {
+      "id": "payload-04",
+      "name": "业务参数以 eds_ 开头必须被拒绝（否则会顶掉凭据）",
+      "productCode": "S0101",
+      "params": { "eds_account": "hijack" },
+      "expectError": "eds_ 开头"
+    }
+  ],
+  "errors": [
+    {
+      "id": "error-01",
+      "name": "1000 参数无效 → validation / 不重试",
+      "payload": { "code": "1000", "message": "请求参数无效，请重新确认！" },
+      "expect": { "code": "1000", "category": "validation", "retryable": false }
+    },
+    {
+      "id": "error-02",
+      "name": "2000 数据量超阈值 → validation / 不重试",
+      "payload": { "code": "2000", "message": "数据量返回超出阈值，请使用分页参数查询！" },
+      "expect": { "code": "2000", "category": "validation", "retryable": false }
+    },
+    {
+      "id": "error-03",
+      "name": "3000 无权限 → authentication / 不重试",
+      "payload": { "code": "3000", "message": "该账户无查询此接口权限！" },
+      "expect": { "code": "3000", "category": "authentication", "retryable": false }
+    },
+    {
+      "id": "error-04",
+      "name": "9999 系统错误 → upstream / 可重试",
+      "payload": { "code": "9999", "message": "系统错误！" },
+      "expect": { "code": "9999", "category": "upstream", "retryable": true }
+    },
+    {
+      "id": "error-05",
+      "name": "业务数据里的 xxxCode 不算错误（值判定）",
+      "payload": { "entType": "有限责任公司", "industryCode": "L72" },
+      "expect": null
+    },
+    {
+      "id": "error-06",
+      "name": "data 为空数组不算错误（码表里没有「查无数据」）",
+      "payload": { "data": [] },
+      "expect": null
+    },
+    {
+      "id": "error-07",
+      "name": "大写码值也算（按字符串比较而非大小写敏感）",
+      "payload": { "returnCode": "3000" },
+      "expect": { "code": "3000", "category": "authentication", "retryable": false }
+    },
+    {
+      "id": "error-08",
+      "name": "码值只出现在描述文本里不算错误（防误判）",
+      "payload": { "message": "错误码 1000 见参数说明", "data": [] },
+      "expect": null
+    },
+    {
+      "id": "error-09",
+      "name": "未知码值不算业务错误（只认码表里的 4 个）",
+      "payload": { "code": "4000" },
+      "expect": null
+    },
+    {
+      "id": "error-10",
+      "name": "真实错误响应转写：code 3000 + msg + data 空串",
+      "payload": { "msg": "无查询权限", "code": "3000", "data": "" },
+      "expect": { "code": "3000", "category": "authentication", "retryable": false }
+    },
+    {
+      "id": "error-11",
+      "name": "成功码 0000 不在错误码表内",
+      "payload": { "msg": "查询成功，共返回1条数据", "code": "0000", "data": [] },
+      "expect": null
+    }
+  ],
+  "extract": [
+    { "id": "extract-01", "name": "data", "payload": { "data": [{ "a": 1 }] }, "expect": [{ "a": 1 }] },
+    {
+      "id": "extract-02",
+      "name": "resultData.data",
+      "payload": { "resultData": { "data": [{ "a": 1 }] } },
+      "expect": [{ "a": 1 }]
+    },
+    { "id": "extract-03", "name": "resultData 直接是数组", "payload": { "resultData": [{ "a": 1 }] }, "expect": [{ "a": 1 }] },
+    { "id": "extract-04", "name": "data.list", "payload": { "data": { "list": [{ "a": 1 }] } }, "expect": [{ "a": 1 }] },
+    { "id": "extract-05", "name": "rows", "payload": { "rows": [{ "a": 1 }] }, "expect": [{ "a": 1 }] },
+    { "id": "extract-06", "name": "顶层直接是数组", "payload": [{ "a": 1 }], "expect": [{ "a": 1 }] },
+    { "id": "extract-07", "name": "空数组是正常结果", "payload": { "data": [] }, "expect": [] },
+    {
+      "id": "extract-08",
+      "name": "找不到数据行时报错并附顶层键名",
+      "payload": { "foo": 1, "bar": 2 },
+      "expectError": "找不到数据行数组"
+    },
+    { "id": "extract-09", "name": "data 元素不是对象时报错", "payload": { "data": [1] }, "expectError": "data[0]" },
+    { "id": "extract-10", "name": "data 是空对象时报错（不是数组）", "payload": { "data": {} }, "expectError": "找不到数据行数组" },
+    {
+      "id": "extract-11",
+      "name": "多个候选同时存在时按 DATA_PATHS 顺序取 data",
+      "payload": { "data": [{ "a": 1 }], "resultData": { "data": [{ "b": 2 }] } },
+      "expect": [{ "a": 1 }]
+    },
+    {
+      "id": "extract-12",
+      "name": "真实成功信封转写：data[].data 单元素展平",
+      "payload": { "msg": "查询成功", "code": "0000", "data": [
+        { "idType": "01", "entName": "<占位>", "data": [{ "estDate": "2020-09-28", "regStatus": "存续" }] }
+      ] },
+      "expect": [{ "estDate": "2020-09-28", "regStatus": "存续" }]
+    },
+    {
+      "id": "extract-13",
+      "name": "data 多个主体时展平全部内层行",
+      "payload": { "data": [
+        { "idType": "01", "data": [{ "estDate": "2020-09-28" }] },
+        { "idType": "02", "data": [{ "estDate": "2021-01-01" }, { "estDate": "2021-02-02" }] }
+      ] },
+      "expect": [{ "estDate": "2020-09-28" }, { "estDate": "2021-01-01" }, { "estDate": "2021-02-02" }]
+    },
+    {
+      "id": "extract-14",
+      "name": "内层 data 为空数组仍是合法空结果（不把外壳当数据行）",
+      "payload": { "data": [{ "idType": "01", "data": [] }] },
+      "expect": []
+    }
+  ]
+}
+

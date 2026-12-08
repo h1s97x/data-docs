@@ -197,6 +197,29 @@ python service/issue_token.py --revoke analyst
 - 大响应渐进式结构化裁剪（≤30000 字符），始终返回合法 JSON
 - 健康检查不返回凭据配置状态，避免被外部探测
 
+## 本地治理与平台接入点
+
+进程内提供**可替换的本地实现**，默认沿用旧行为；不在仓库里造云平台：
+
+- Token 注册表可配置 `quota.perMinute` / `perDay` / `monthlyCap` / `allowedProducts`：
+  ```bash
+  python service/issue_token.py --caller backend --scopes query \
+    --per-minute 60 --per-day 5000 --monthly-cap 100000 \
+    --allowed-products S0101,S0206 --quiet
+  ```
+- 限流按 `caller + capability` 计算；429 响应带 `Retry-After`。日/月配额超限也走 429，
+  但 `retryable=false`。
+- `GET /v1/usage` 返回脱敏计数（`usage` scope）；`GET /v1/metrics` 返回嵌入 JSON 的
+  Prometheus 文本（`metrics` scope），都不含业务字段明文。
+- 有界重试最多 3 次、指数退避加抖动；只重试传输失败、HTTP 5xx 与 `code=9999`。
+  `1000` / `2000` / `3000` / 429 / validation / authentication 不重试。
+- 按 `productCode` 熔断：连续失败达阈值后返回 `degrade_reason=上游熔断中`，冷却后自动恢复。
+- 平台接入点：`SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` / `SERVICE_METRICS_BACKEND`
+  当前只实现 `local` / `stdout`；对外云时由平台 IAM / Gateway / 采集系统替换。
+
+治理日志只记 `request_id` / `caller` / `capability` / `product_code` / `duration_ms` /
+`outcome` / `degrade_reason`；不记 Token、`eds_account`、企业名或证件号。
+
 ## 环境变量
 
 见仓库根 `.env.example`。`EDS_*` 只在服务端；调用方只需服务地址 + 调用方 Token。

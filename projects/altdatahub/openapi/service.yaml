@@ -101,6 +101,51 @@ paths:
                         type: array
                         items: { $ref: "#/components/schemas/ProductBrief" }
         "401": { $ref: "#/components/responses/Unauthorized" }
+  /v1/usage:
+    get:
+      operationId: usage
+      summary: 本地用量视图（管理端点，需 usage scope）
+      description: >
+        只返回 caller / capability / product_code 的脱敏计数；对外云时由平台计量系统替换。
+      responses:
+        "200":
+          description: 用量计数
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      backend: { type: string, example: local }
+                      rows: { type: array, items: { type: object } }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /v1/metrics:
+    get:
+      operationId: metrics
+      summary: 本地 Prometheus 文本指标（管理端点，需 metrics scope）
+      description: >
+        指标文本嵌在 JSON 的 data.text 中；平台采集系统可替换本实现。不含凭据与业务字段明文。
+      responses:
+        "200":
+          description: 指标文本
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  data:
+                    type: object
+                    properties:
+                      backend: { type: string, example: stdout }
+                      format: { type: string, example: prometheus }
+                      text: { type: string }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
   /v1/schema/{productCode}:
     get:
       operationId: schema
@@ -160,7 +205,12 @@ paths:
         "400": { description: 请求体不是 JSON 对象 }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
-        "429": { description: 触发限流 }
+        "429":
+          description: 触发全局或按调用方限流
+          headers:
+            Retry-After:
+              description: 建议重试等待秒数（配额类为 3600）
+              schema: { type: integer }
 components:
   securitySchemes:
     BearerAuth:

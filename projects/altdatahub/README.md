@@ -326,6 +326,7 @@ AI 客户端可另起 `mcp/compose.yml`。三者都由 `.ci-service` 进 CI。
 |---|---|
 | 在线文档站 | [Data Docs](https://h1s97x.github.io/data-docs/)（三项目统一站；各主仓 `docs/` 为事实源） |
 | 架构：契约驱动 + 代码生成 | [`docs/architecture.md`](docs/architecture.md) |
+| 云产品化路线图：P0–P4 与责任边界 | [`docs/roadmap.md`](docs/roadmap.md) |
 | 产品目录 / 51 个 productCode | [`docs/catalog.md`](docs/catalog.md) · [`catalog/PRODUCTS.md`](catalog/PRODUCTS.md) |
 | REST 传输契约 | [`docs/api/transport.md`](docs/api/transport.md) |
 | 契约驱动生成 | [`catalog/products.json`](catalog/products.json) · [`tools/gen_code.py`](tools/gen_code.py) |

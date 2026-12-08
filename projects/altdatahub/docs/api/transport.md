@@ -80,6 +80,22 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 业务错误走 HTTP 200。判定仍保留「键名含 `code` + 值命中码表」的容错，兼容 `returnCode`
 等历史字段名；真实响应 `code:"3000"` 被正确判为 authentication / 不重试。
 
+## 服务层本地治理（2026-12-08，不是新签名）
+
+能力服务在 SDK 契约之外补了一层**本地可替换治理**：
+
+- 限流从全局改为按 `caller + capability`；Token 可设 `perMinute` / `perDay` /
+  `monthlyCap` / `allowedProducts`。429 响应带 `Retry-After`，不改变 `success=false` 信封。
+- 重试只覆盖传输失败、HTTP 5xx 与 `code=9999`；**不重试** `1000` / `2000` /
+  `3000` / 429 / validation / authentication。`code=2000` 仍要求分页，不自动重发同一请求。
+- 按 `productCode` 熔断；打开后返回 `degrade_reason=上游熔断中`，不是空数据。
+- 用量与指标只记 caller / capability / productCode / 计数，不含企业名、证件号或凭据。
+- `SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` / `SERVICE_METRICS_BACKEND` 只是平台接入点，
+  当前只实现 `local` / `stdout`；对外云时由平台 IAM / Gateway / 采集系统替换。
+
+这些能力都不改变报文字段、信封层级或错误码语义；只有在线行为变化才需要升
+`contract/vectors.json` 版本并同步 7 语言 parity。
+
 ## 已确认的响应信封（2026-11-13）
 
 真实错误响应（探针落盘原文）：`{"msg":"...","code":"3000","data":""}`。

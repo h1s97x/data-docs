@@ -81,7 +81,7 @@ python -c "import os; print('OK' if os.getenv('ALTDATAHUB_SERVICE_URL') and os.g
 - `success=true`：按用户语言整理；`row_count` 与 `rows` 一并说明
 - `success=true` 但 `row_count=0`：说「未查询到相关记录」，**不是接口故障**
 - `success=false`：转述 `error` / `degrade_reason` / `hint`，按错误分类给建议
-- 任何响应都带 `note`：S0101 已验证，其余产品服务号待确认，不要把空数据当结论
+- 任何响应都带 `note`：51 个 `productCode` 已全量验证（部分 0 行为正常空结果），不要把空数据当结论；未确认的类型原文见 `docs/api/transport.md`
 - 严禁把目录里的**字段定义**（例如 S0101 有 `legalRep` 字段）当成查到的**真实数据**
 
 ## 错误分类
@@ -93,7 +93,8 @@ python -c "import os; print('OK' if os.getenv('ALTDATAHUB_SERVICE_URL') and os.g
 | `业务参数不许以 eds_ 开头` | 参数会覆盖服务端公共凭据 | 去掉该参数 |
 | HTTP 401 | 调用方 Token 无效/被吊销 | 找管理员重签，不重试 |
 | HTTP 403 | scope 不足或来源 IP 不在白名单 | 说明权限边界 |
-| HTTP 429 | 触发限流 | 稍后重试 |
+| HTTP 429 | 触发限流或配额上限 | 按 `Retry-After` 稍后重试；`retryable=false` 时不要重试 |
+| `degrade_reason=上游熔断中` | 服务端按产品熔断 | 等冷却后再试，不要说成查无记录 |
 | `category=contract` | 响应信封未按预期解析 | 核对网关报文结构 |
 | `category=upstream` | 网关网络/业务错误 | 看 `retryable` 决定有界重试 |
 | `code=2000` | 数据量超阈值 | 加 `page` / `pageSize`，**不要重试同一请求**（可能重复计费） |

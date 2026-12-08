@@ -1,0 +1,45 @@
+{
+  "generatedBy": "tools/verify.py export",
+  "note": "curl 覆盖全部能力；8 语言 SDK 示例只针对在线查询，其余能力是服务级 HTTP 接口。",
+  "languages": [
+    "python",
+    "typescript",
+    "java",
+    "go",
+    "csharp",
+    "rust",
+    "c",
+    "cpp"
+  ],
+  "capabilities": {
+    "categories": {
+      "curl": "curl -s \"http://127.0.0.1:8802/v1/categories\" -H \"Authorization: Bearer $TOKEN\"\n"
+    },
+    "catalog": {
+      "curl": "curl -s \"http://127.0.0.1:8802/v1/catalog\" -H \"Authorization: Bearer $TOKEN\"\n"
+    },
+    "schema": {
+      "curl": "curl -s \"http://127.0.0.1:8802/v1/schema/S0101\" -H \"Authorization: Bearer $TOKEN\"\n"
+    },
+    "query": {
+      "curl": "curl -s -X POST \"http://127.0.0.1:8802/v1/query/S0101\" \\\n  -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" \\\n  -d '{\"entName\":\"YOUR_ENT_NAME\"}'\n",
+      "python": "from altdatahub import HubClient\n\nclient = HubClient.from_env()\nrows = client.query(\"S0101\", entName=\"YOUR_ENT_NAME\")\n",
+      "typescript": "import { HubClient } from '@h1s97x/altdatahub';\n\nconst client = HubClient.fromEnv();\nconst rows = await client.query('S0101', { entName: 'YOUR_ENT_NAME' });\n",
+      "java": "import com.altdatahub.HubClient;\nimport java.util.List;\nimport java.util.Map;\n\nHubClient client = HubClient.fromEnv();\nList<?> rows = client.query(\"S0101\", Map.of(\"entName\", \"YOUR_ENT_NAME\"));\n",
+      "go": "import altdatahub \"github.com/h1s97x/altdatahub\"\n\nclient, _ := altdatahub.FromEnv()\nrows, _ := client.Query(\"S0101\", map[string]any{\"entName\": \"YOUR_ENT_NAME\"})\n",
+      "csharp": "using Altdatahub;\n\nvar client = HubClient.FromEnv();\nvar rows = client.Query(\"S0101\", new Dictionary<string, object?> { [\"entName\"] = \"YOUR_ENT_NAME\" });\n",
+      "rust": "use std::collections::HashMap;\nuse altdatahub::HubClient;\n\nlet client = HubClient::from_env()?;\nlet rows = client.query(\"S0101\", HashMap::from([(\"entName\", \"YOUR_ENT_NAME\")]))?;\n",
+      "c": "#include \"altdatahub.h\"\n\nad_config *config = ad_config_from_env(&error);\nad_client *client = ad_client_new(ad_http_transport_new(config));\nad_rows *rows = ad_client_query_by_code(client, \"S0101\", params, &error);\n",
+      "cpp": "#include \"altdatahub.hpp\"\n\nauto client = altdatahub::Client::from_env();\nauto rows = client.query(\"S0101\", {{\"entName\", \"YOUR_ENT_NAME\"}});\n"
+    },
+    "usage": {
+      "curl": "curl -s \"http://127.0.0.1:8802/v1/usage\" -H \"Authorization: Bearer $TOKEN\"\n"
+    },
+    "metrics": {
+      "curl": "curl -s \"http://127.0.0.1:8802/v1/metrics\" -H \"Authorization: Bearer $TOKEN\"\n"
+    },
+    "ping": {
+      "curl": "curl -s \"http://127.0.0.1:8802/v1/ping\"\n"
+    }
+  }
+}

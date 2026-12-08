@@ -13,6 +13,8 @@
 | `catalog` | `GET /v1/catalog` | — | `category` | 不需要 |
 | `schema` | `GET /v1/schema/{productCode}` | `product_code` | — | 不需要 |
 | `query` | `POST /v1/query/{productCode}` | `product_code` | 平铺业务参数 | **需要 `EDS_*`** |
+| `usage` | `GET /v1/usage` | — | — | 不需要 |
+| `metrics` | `GET /v1/metrics` | — | — | 不需要 |
 | `ping` | `GET /v1/ping` | — | — | 不需要 |
 <!-- END GENERATED: capabilities -->
 
@@ -73,7 +75,8 @@
 | `category=upstream` | 上游 | 看 retryable | 按指示退避 |
 | `HTTP 401` | 鉴权 | 否 | 调用方 Token 无效/被吊销，重新签发 |
 | `HTTP 403` | 鉴权 / ACL | 否 | scope 不足或来源 IP 不在白名单 |
-| `HTTP 429` | 限流 | 是 | 稍后重试 |
+| `HTTP 429` | 限流 | 是 | 按 Retry-After 稍后重试 |
+| `degrade_reason=上游熔断中` | 上游 | 否 | 等待冷却后再试，不要把熔断当成查无记录 |
 <!-- END GENERATED: error_codes -->
 
 **一律以响应里的 `retryable` 为准。**
