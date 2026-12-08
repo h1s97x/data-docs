@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "xyj-api@fc13f5a",
+  "source": "xyj-api@cf97dc1",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "cb504a7ad95718ad3cbbddd3be0f575d42b815dad8c77872274fbbb34cc18fd8",
@@ -68,8 +68,8 @@
     },
     {
       "path": "openapi/service.yaml",
-      "sha256": "5ab30473cf722065324a94429875bb8d907290951d5c823740f3be949559e070",
-      "bytes": 6117
+      "sha256": "d3b176ceb22b2e8754f457390314d7398a00c76257566dad40bc2e37e35181fc",
+      "bytes": 6497
     },
     {
       "path": "openapi/README.md",
@@ -103,8 +103,8 @@
     },
     {
       "path": "service/README.md",
-      "sha256": "efc72e83ae8c5758071df88f3cc7ed783080161e6f92025f6b91001c7cb3148b",
-      "bytes": 3979
+      "sha256": "c336e35d0ea01ef5110cd5b473a6b69fd3ff12298a66af7797d1debab3f8dabc",
+      "bytes": 5191
     },
     {
       "path": "mcp/README.md",

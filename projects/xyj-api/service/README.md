@@ -55,6 +55,8 @@ python -m service.issue_token revoke <sha256 前缀>
 | POST | `/v1/query/upstream` | 企业上下游查询 | `upstream` | 是 |
 | POST | `/v1/query/report-apply` | 申请报告 | `report_apply` | 是 |
 | POST | `/v1/query/report-query` | 查询报告 | `report_query` | 是 |
+| GET | `/v1/usage` | 脱敏用量视图 | `usage` | 否 |
+| GET | `/v1/metrics` | Prometheus 文本指标 | `metrics` | 否 |
 
 请求体为平铺 JSON，例如：
 
@@ -63,6 +65,25 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
   -H 'Authorization: Bearer [TOKEN]' -H 'Content-Type: application/json' \
   -d '{"company_name":"某企业","nsrsbh":"9133...","data_key":"220_xxx"}'
 ```
+
+## 本地治理与平台接入点
+
+- Token 注册表可配置 `quota.perMinute` / `perDay` / `monthlyCap` / `allowedCapabilities`：
+  ```bash
+  python -m service.issue_token issue --caller backend --scopes upstream \
+    --per-minute 60 --per-day 5000 --monthly-cap 100000 \
+    --allowed-capabilities upstream
+  ```
+- 限流按 `caller + capability` 计算，429 带 `Retry-After`；日/月配额超限也走 429，
+  但 `retryable=false`。
+- `GET /v1/usage` 与 `GET /v1/metrics` 只含 caller / capability / 计数，不含企业名、税号或凭据。
+- 有界重试默认关闭；只重试传输失败与上游 5xx。签名、验签、参数、鉴权、限流与额度类错误不重试。
+- 按能力熔断，打开后返回 `degrade_reason=上游熔断中`，冷却后自动恢复。
+- 平台接入点 `SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` /
+  `SERVICE_METRICS_BACKEND` 当前只实现 `local` / `stdout`。
+
+治理日志只记 `request_id` / `caller` / `capability` / `duration_ms` / `outcome` /
+`degrade_reason`；不记 Token、企业名、税号或私钥。
 
 ## 响应语义（重要）
 

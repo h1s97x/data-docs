@@ -22,6 +22,20 @@ tags:
 security:
   - bearerAuth: []
 paths:
+  /v1/usage:
+    get:
+      operationId: usage
+      summary: 脱敏用量视图（usage scope）
+      responses:
+        "200":
+          description: caller / capability 计数
+  /v1/metrics:
+    get:
+      operationId: metrics
+      summary: Prometheus 文本指标（metrics scope）
+      responses:
+        "200":
+          description: JSON 信封内嵌 Prometheus 文本
   /v1/ping:
     get:
       tags: [健康检查]
