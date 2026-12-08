@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "elecredit@3e0a810",
+  "source": "elecredit@41d1a3b",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "9b94d2a4ac677d8f726873b4cd180f4cd09296a80f5e9bd87f8f3006aa510408",
@@ -103,8 +103,8 @@
     },
     {
       "path": "openapi/service.yaml",
-      "sha256": "b8b4a8c1c887b707ba6052bf452900447760579d0cf6b771d64d49adefe64427",
-      "bytes": 5895
+      "sha256": "a214b75f53ea78eb55da9be9d3a3dacb2a200cd205a3145bd7e0c962619a74c4",
+      "bytes": 6290
     },
     {
       "path": "openapi/README.md",
@@ -133,8 +133,8 @@
     },
     {
       "path": "service/README.md",
-      "sha256": "63cfbda0291ff6cdbbe24f084c0c3af4cff8cc352796527149c9912c1dad6693",
-      "bytes": 16547
+      "sha256": "45a746a96be87af17c300096d19117b66e222bbbad137aae8d678007e58c6504",
+      "bytes": 17941
     },
     {
       "path": "mcp/README.md",

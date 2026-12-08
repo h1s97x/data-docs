@@ -117,6 +117,29 @@ A03 深度查询按文档最长响应 6000ms，网关适配器默认超时 15s�
 
 机器可读契约见 `openapi/service.yaml`。
 
+## 本地治理与平台接入点
+
+进程内提供可替换的本地实现，默认沿用旧行为；不在仓库里造云平台：
+
+- Token 注册表可配置 `quota.perMinute` / `perDay` / `monthlyCap` / `allowedCapabilities`：
+  ```bash
+  python service/issue_token.py --caller backend --scopes basic,risk \
+    --per-minute 60 --per-day 5000 --monthly-cap 100000 \
+    --allowed-capabilities basic,risk --quiet
+  ```
+- 限流按 `caller + capability` 计算，429 带 `Retry-After`；日/月配额超限也走 429，
+  但 `retryable=false`。
+- `GET /v1/usage` 返回脱敏计数（`usage` scope）；`GET /v1/metrics` 返回嵌入 JSON 的
+  Prometheus 文本（`metrics` scope），都不含企业名、证件号或凭据。
+- 有界重试默认关闭（`SERVICE_RETRY_MAX_ATTEMPTS=1`）；显式开启后也只重试传输失败与
+  上游 5xx，`SYS005` 余额不足、参数错误、鉴权与限流一律不重试，避免重复计费。
+- 按能力熔断：连续失败达阈值后返回 `degrade_reason=上游熔断中`，冷却后自动恢复。
+- 平台接入点：`SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` /
+  `SERVICE_METRICS_BACKEND` 当前只实现 `local` / `stdout`；对外云时由平台替换。
+
+治理日志只记 `request_id` / `caller` / `capability` / `product_code` /
+`duration_ms` / `outcome` / `degrade_reason`，不记 Token、企业名或证件号。
+
 ## 环境变量
 
 | 变量 | 说明 |
