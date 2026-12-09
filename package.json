@@ -2,16 +2,39 @@
   "name": "data-docs",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "packageManager": "pnpm@9.0.0",
-  "description": "企业风控数据产品族统一文档站（VitePress）—— 内容由 xyj-api / altdatahub / elecredit 主仓脱敏快照同步",
+  "description": "whccb 开发者体系统一文档站（Docusaurus）",
   "scripts": {
-    "dev": "vitepress dev --port 5173",
-    "build": "node scripts/gen-nav.mjs && vitepress build",
-    "preview": "vitepress preview --port 4173",
-    "check": "node scripts/check-snapshots.mjs"
+    "dev": "docusaurus start --port 5173",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve --port 4173",
+    "check": "node scripts/check-snapshots.mjs && python3 scripts/gen_nav_assets.py --check && python3 scripts/gen_docusaurus_api.py --check && python3 scripts/gen_capi_refs.py --check",
+    "gen": "python3 scripts/gen_nav_assets.py && python3 scripts/gen_docusaurus_api.py && python3 scripts/gen_capi_refs.py",
+    "clear": "docusaurus clear"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.7.0",
+    "@docusaurus/preset-classic": "3.7.0",
+    "@mdx-js/react": "^3.0.0",
+    "clsx": "^2.1.1",
+    "prism-react-renderer": "^2.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "vitepress": "^1.6.4"
+    "@docusaurus/module-type-aliases": "3.7.0",
+    "@docusaurus/tsconfig": "3.7.0",
+    "@docusaurus/types": "3.7.0",
+    "typescript": "^5.6.0"
+  },
+  "browserslist": {
+    "production": [">0.5%", "not dead", "not op_mini all"],
+    "development": ["last 3 chrome version", "last 3 firefox version", "last 5 safari version"]
+  },
+  "engines": {
+    "node": ">=18.0"
+  },
+  "overrides": {
+    "webpack": "5.97.1"
   }
 }

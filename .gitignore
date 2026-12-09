@@ -1,5 +1,9 @@
 node_modules/
-.vitepress/dist/
-.vitepress/cache/
+build/
+.docusaurus/
 .DS_Store
 *.log
+
+# 旧 VitePress 产物（迁移过渡期保留配置，验证通过后删除）
+.vitepress/dist/
+.vitepress/cache/
