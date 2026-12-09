@@ -27,6 +27,70 @@
   --docusaurus-highlighted-code-line-bg: rgba(51, 133, 255, 0.18);
 }
 
+/* 深色全局条：腾讯云顶部导航 */
+.tc-global-bar {
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 13px;
+  height: 34px;
+}
+.tc-global-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tc-global-links, .tc-global-right {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.tc-global-bar a {
+  color: #d9d9d9;
+  text-decoration: none;
+}
+.tc-global-bar a:hover {
+  color: #fff;
+}
+.tc-global-right a {
+  color: #fff;
+  font-weight: 600;
+}
+/* 频道条紧贴全局条 */
+.tc-channel-bar .navbar {
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 文章头部工具条 */
+.tc-article-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  font-size: 13px;
+  color: var(--ifm-color-emphasis-600);
+}
+.tc-article-actions {
+  display: flex;
+  gap: 14px;
+}
+.tc-article-actions a, .tc-article-actions button {
+  color: var(--ifm-color-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+  text-decoration: none;
+}
+.tc-article-actions a:hover, .tc-article-actions button:hover {
+  text-decoration: underline;
+}
+
 /* 顶部频道条：白底 + 蓝色下划线 */
 .navbar {
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
