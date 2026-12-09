@@ -19,7 +19,8 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SPEC_ROOT = Path("/workspace/spec")
+# 默认指向仓库内由 ocularis 主仓快照协议推送的契约副本；--spec-root 可覆盖用于本机调试
+DEFAULT_SPEC_ROOT = ROOT / "projects" / "ocularis" / "spec"
 OUT = ROOT / "docs" / "ocularis" / "api"
 HEADER = "<!-- 由 scripts/gen_docusaurus_api.py 从 spec/ 生成，勿手改 -->\n\n"
 
