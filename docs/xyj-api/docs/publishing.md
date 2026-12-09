@@ -22,7 +22,7 @@ sidebar_position: 1
 - 版本已存在于目标源 → 跳过（幂等），可安全重推同一个 tag；
 - ⚠️ **tag 必须打在含发布配置的提交上**：CNB 的 `tag_push` 读的是 tag 所指提交里的 `.cnb.yml`。
 
-所有四条任务都做「tag 版本校验 → 已发布则跳过 → 构建 → 上传 → 从目标源安装冒烟」。公网源元数据传播有延迟，冒烟阶段做退避重试。CNB 两通道用平台内置 `${CNB_TOKEN}`，公网两通道用密钥仓库 `h1s97x/secret-env` 的 `NPMJS_TOKEN` / `PYPI_TOKEN`。
+所有四条任务都做「tag 版本校验 → 已发布则跳过 → 构建 → 上传 → 从目标源安装冒烟」。公网源元数据传播有延迟，冒烟阶段做退避重试。CNB 两通道用平台内置 `$&#123;CNB_TOKEN&#125;`，公网两通道用密钥仓库 `h1s97x/secret-env` 的 `NPMJS_TOKEN` / `PYPI_TOKEN`。
 
 ## CI 门禁
 

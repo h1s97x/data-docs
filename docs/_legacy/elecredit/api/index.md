@@ -41,7 +41,7 @@ sidebar_position: 1
 | body 序列化 | 紧凑 JSON（`separators=(",", ":")`），中文**不转义** |
 | 成功判断 | `code` 为空或 `000`；`001` = 查询成功无结果 |
 | 时区 | 时间戳按 `Asia/Shanghai` 解释 |
-| 凭据 | App ID + App Key，从 <https://api.elecredit.com/admin> 获取 |
+| 凭据 | App ID + App Key，从 [https://api.elecredit.com/admin](https://api.elecredit.com/admin) 获取 |
 
 请求头示例：
 

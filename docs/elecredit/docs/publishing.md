@@ -10,7 +10,7 @@ sidebar_position: 1
 本文覆盖两件事：**发布**（npm / PyPI，正文）与 **CNB → GitHub 同步**（文末）。
 
 **发布统一由 CNB 流水线触发**（`.cnb.yml` → `$` 分支的 `tag_push`）：每个 tag 同时发布到
-CNB 制品库与公网源。CNB 两通道用平台内置 `${CNB_TOKEN}`；公网两通道用密钥仓库
+CNB 制品库与公网源。CNB 两通道用平台内置 `$&#123;CNB_TOKEN&#125;`；公网两通道用密钥仓库
 `h1s97x/secret-env` 的 `NPMJS_TOKEN` / `PYPI_TOKEN`。GitHub 侧只留 CI，发布类 workflow 已删除。
 公网首次发布后元数据传播可能要几分钟，发布 job 的安装冒烟对此做了退避重试。
 
@@ -57,7 +57,7 @@ CNB 制品库与公网源。CNB 两通道用平台内置 `${CNB_TOKEN}`；公网
 
 ## 一次性准备（人工）
 
-**需要 0 个 secret。** CNB 流水线用平台内置的 `${CNB_TOKEN}`（由平台注入），无需在仓库里配置 token；
+**需要 0 个 secret。** CNB 流水线用平台内置的 `$&#123;CNB_TOKEN&#125;`（由平台注入），无需在仓库里配置 token；
 GitHub 侧也不再需要制品库 token（发布类 workflow 已删）。
 
 - 制品库已存在：`h1s97x/npm`（type npm）、`h1s97x/pypi`（type PyPI）。
@@ -92,7 +92,7 @@ git tag cli-v0.1.1 && git push origin cli-v0.1.1
 | 构建前校验 | `npm run prepublishOnly`（LICENSE 校验 + typecheck + build + `capabilities` 冒烟） |
 | 幂等检查 | `npm view` 命中已发布版本则跳过，可安全重推同一个 tag |
 | 发布 | `npm publish` 到 `NPM_REGISTRY`（当前 `h1s97x/npm`；scope 级映射由流水线写 `.npmrc`） |
-| 凭据 | 平台内置 `${CNB_TOKEN}`；token 无效会直接失败，不会静默「成功」 |
+| 凭据 | 平台内置 `$&#123;CNB_TOKEN&#125;`；token 无效会直接失败，不会静默「成功」 |
 
 ## 发布治理：版本号不可变，坏版本**不删、发新版**
 
@@ -251,7 +251,7 @@ scope 决定包叫什么，registry 决定从哪个地址取。
 |---|--------|-------------------|---------------------------|
 | 1 | registry | `https://npm.cnb.cool/h1s97x/npm/-/packages/` | `https://registry.npmjs.org` |
 | 2 | scope 级映射 | 需要（流水线内写 `@h1s97x:registry=` 到 `.npmrc`） | 不需要 |
-| 3 | 凭据 | 平台内置 `${CNB_TOKEN}` | 需在 CNB 密钥仓库配 `NPM_TOKEN`（CNB 内置 token 不能用于 npmjs） |
+| 3 | 凭据 | 平台内置 `$&#123;CNB_TOKEN&#125;` | 需在 CNB 密钥仓库配 `NPM_TOKEN`（CNB 内置 token 不能用于 npmjs） |
 | 4 | `--provenance` | 不支持（需 sigstore/OIDC，CNB 制品库无此端点） | 建议加 |
 | 5 | `--access public` | 不适用（私有库无 public 概念） | 需要 |
 | 6 | `check-license.mjs` | 保留不影响（MIT LICENSE 在仓库里，校验必然通过） | 公开前必须过 |
@@ -268,7 +268,7 @@ scope 决定包叫什么，registry 决定从哪个地址取。
 
 1. **建制品库**（已建好）：`h1s97x/npm`（建在 `h1s97x` 组织根下，名字中性、type npm）。
 2. **成员权限**：制品库设置 → 成员管理，把消费方仓库成员加成**访客及以上**（拉取需认证）。
-3. **不需要任何 secret**：CNB 流水线用平台内置 `${CNB_TOKEN}`（需该 token 具备本制品库
+3. **不需要任何 secret**：CNB 流水线用平台内置 `$&#123;CNB_TOKEN&#125;`（需该 token 具备本制品库
    `registry-package` 读写权限）。GitHub 侧不必再存一份制品库 token。
 
 ### 回退到公开库
@@ -319,7 +319,7 @@ PyPI 库与已有的 npm 库（如 `h1s97x/npm`）互不冲突。
 ### 人工前置（一次性）
 
 1. **建 PyPI 制品库**（已建好）：`h1s97x/pypi`（建在 `whccb` 子组织下，名字中性、type PyPI）。
-2. **不需要任何 secret**：发布任务用平台内置 `${CNB_TOKEN}`（需具备本制品库 `registry-package` 读写权限）。
+2. **不需要任何 secret**：发布任务用平台内置 `$&#123;CNB_TOKEN&#125;`（需具备本制品库 `registry-package` 读写权限）。
 3. 成员权限：消费方仓库成员加成**访客及以上**（私有库拉取需认证）。
 
 > 一个 PyPI 制品库可托管组织内所有 Python 包（命名见上方「命名冲突怎么避免」），不限于本项目。
@@ -340,8 +340,8 @@ git tag sdk-v0.0.5 && git push origin sdk-v0.0.5   # 推 tag 即触发 CNB 的 p
 | 校验 tag | tag 去掉 `sdk-v` 必须等于 `pyproject.toml` 的 `version`，否则 `exit 1` |
 | 幂等 | 用 simple 索引探测 `elecredit-<version>`，命中则跳过，可安全重推同一个 tag |
 | 构建 | `python -m build` 出 sdist + wheel |
-| 上传 | `twine upload`，username `cnb`，password 取内置 `${CNB_TOKEN}`，目标 `https://pypi.cnb.cool/h1s97x/pypi/-/packages/simple` |
-| 凭据 | 平台内置 `${CNB_TOKEN}`；无效会直接失败，不会静默「成功」 |
+| 上传 | `twine upload`，username `cnb`，password 取内置 `$&#123;CNB_TOKEN&#125;`，目标 `https://pypi.cnb.cool/h1s97x/pypi/-/packages/simple` |
+| 凭据 | 平台内置 `$&#123;CNB_TOKEN&#125;`；无效会直接失败，不会静默「成功」 |
 
 > 已发布（对应 tag 已于 2026-11-03 清理）：`0.0.1`（2026-09-30，**本地手工补发**——当时 tag 触发还没修好）、`0.0.2`（同日，由本任务发布，**首次真实走通**）、`0.0.3`（同日，含消费方提的 P0：产品码解包 + 端点元数据补全）、`0.0.4`（同日，修 D11 字段）、`0.0.5`（同日，新增 `judicial_summary` + `judicial_all`）、`0.1.0`（2026-10-12，跨语言错误契约统一）。`0.0.3`–`0.1.0` 均以干净 venv 从本库真实 `pip install elecredit==<版本>` 验证过，`0.0.5` 另在装好后真实调用了两个新 API（`judicial_summary` → `totalCount=13`；`judicial_all` → `calls=3`、12 键齐全）；`0.1.0` 核到 `__version__` → `0.1.0`、`ERROR_CONTRACT` 19 条、`SYS005 → ('billing', 3, False)`、`SYS044 → ('upstream', 4, False)`。
 > ⚠️ 实测提示：发布后 simple 索引可能有**数十秒延迟**，紧接着 `pip install elecredit==<新版本>`

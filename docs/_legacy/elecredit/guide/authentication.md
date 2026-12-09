@@ -6,7 +6,7 @@ sidebar_position: 1
 
 # 凭据配置
 
-Elecredit 的凭据是 **App ID + App Key 二元组**，从 <https://api.elecredit.com/admin> 获取。
+Elecredit 的凭据是 **App ID + App Key 二元组**，从 [https://api.elecredit.com/admin](https://api.elecredit.com/admin) 获取。
 
 唯一要求：**两个值必须同时存在**才算已配置。只配其一视同未配置。
 

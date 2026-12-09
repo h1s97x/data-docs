@@ -61,7 +61,7 @@ sdks/typescript/
 
 - `buildProgram().parseAsync()` 成功后 `process.exit(0)`。
 - 捕获 `CliError` → 打印 `{ok:false, error:{code,category,message,hint}}` → `exit(err.exitCode)`。
-- 捕获其他异常 → `{ok:false, error:{message}}` → `exit(1)`。
+- 捕获其他异常 → `{ok:false, error:&#123;message&#125;}` → `exit(1)`。
 
 ### `buildProgram(): Command` — `cli/program.ts`
 
@@ -89,7 +89,7 @@ registerAllCapabilities(program, remoteCapabilities, { getClient });
 - 按 `cap.command[0]`（`enterprise` / `risk` / `litigation`）**自动建组**，组内挂 `cap.command[1]`。
 - 选项生成：`--flag <type>`；`required` 用 `requiredOption`；`boolean` 不占位符。
 - action 流程：`getClient()` → `executeRemoteQuery()` → 输出 `{ok, bizCode, data, orderNo?}`。
-- 异常处理：统一交给 `commands/error-output.ts` 的 `renderCliError(err)` —— `CliError` 输出 `{ok:false, error:{code,category,message,hint?,retryable}}` 并 `exit(err.exitCode)`（2 校验 / 3 认证·余额 / 4 上游·限流）；其他异常输出 `{ok:false,error:{message}}` + `exit(1)`（两条调用路径的兜底码已统一，见 `error-output.ts` 文件头）。`message` / `hint` 打印前走 `redactText` 脱敏。该信封形状与 Python CLI 逐字段一致（`retryable` 是 2026-10-12 补齐的）。
+- 异常处理：统一交给 `commands/error-output.ts` 的 `renderCliError(err)` —— `CliError` 输出 `{ok:false, error:{code,category,message,hint?,retryable}}` 并 `exit(err.exitCode)`（2 校验 / 3 认证·余额 / 4 上游·限流）；其他异常输出 `{ok:false,error:&#123;message&#125;}` + `exit(1)`（两条调用路径的兜底码已统一，见 `error-output.ts` 文件头）。`message` / `hint` 打印前走 `redactText` 脱敏。该信封形状与 Python CLI 逐字段一致（`retryable` 是 2026-10-12 补齐的）。
 
 ```ts
 export interface RegisterContext {
@@ -266,7 +266,7 @@ interface RemoteOptionDescriptor {
 | `resolve(profile, explicit?)` | 按上述优先级返回 `AuthSession`（`source: 'explicit' \| 'environment' \| 'keyring'`）；全缺失抛 `ELECREDIT_AUTH_REQUIRED`（exit 3）。钥匙环不可用时不掩盖「缺凭据」主因 |
 | `login({profile, appId, appKey})` | 校验非空后写入钥匙环；空值抛 `AUTH_CREDENTIAL_EMPTY`（exit 2） |
 | `logout(profile)` | 删除该 profile |
-| `status(profile)` | 返回 `{configured}`；钥匙环不可用抛 `AUTH_CREDENTIAL_STORE_UNAVAILABLE` |
+| `status(profile)` | 返回 `&#123;configured&#125;`；钥匙环不可用抛 `AUTH_CREDENTIAL_STORE_UNAVAILABLE` |
 
 ### 其他模块
 
@@ -274,7 +274,7 @@ interface RemoteOptionDescriptor {
 |------|---------|------|
 | `credentials/keyring.ts` | `CredentialStore`、`KeyringCredentialStore` | `@napi-rs/keyring`，service 默认 `'elecredit'` |
 | `credentials/redact.ts` | `redactText` | 正则 + 已知秘密替换；敏感键 `apikey/token/authorization/cookie/secret/password` |
-| `commands/error-output.ts` | `renderCliError(err, fallbackExitCode?)` | CLI 错误信封的唯一渲染出口；`message`/`hint` 走 `redactText`，形状 `{ok:false,error:{code,category,message,hint?}}`（非 CliError 时 `{ok:false,error:{message}}`） |
+| `commands/error-output.ts` | `renderCliError(err, fallbackExitCode?)` | CLI 错误信封的唯一渲染出口；`message`/`hint` 走 `redactText`，形状 `{ok:false,error:{code,category,message,hint?}}`（非 CliError 时 `{ok:false,error:&#123;message&#125;}`） |
 
 ### 已删除的遗留模块（2026-10-12）
 

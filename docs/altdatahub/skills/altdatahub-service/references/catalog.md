@@ -17,8 +17,8 @@ sidebar_position: 1
 |---|---|---|---|---|
 | `categories` | `GET /v1/categories` | — | — | 不需要 |
 | `catalog` | `GET /v1/catalog` | — | `category` | 不需要 |
-| `schema` | `GET /v1/schema/{productCode}` | `product_code` | — | 不需要 |
-| `query` | `POST /v1/query/{productCode}` | `product_code` | 平铺业务参数 | **需要 `EDS_*`** |
+| `schema` | `GET /v1/schema/&#123;productCode&#125;` | `product_code` | — | 不需要 |
+| `query` | `POST /v1/query/&#123;productCode&#125;` | `product_code` | 平铺业务参数 | **需要 `EDS_*`** |
 | `usage` | `GET /v1/usage` | — | — | 不需要 |
 | `metrics` | `GET /v1/metrics` | — | — | 不需要 |
 | `ping` | `GET /v1/ping` | — | — | 不需要 |

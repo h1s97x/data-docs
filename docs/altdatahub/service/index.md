@@ -14,11 +14,11 @@ sidebar_position: 1
 
 | 能力 | 状态 |
 |---|---|
-| `/v1/categories`、`/v1/catalog`、`/v1/schema/{code}` | ✅ **完全可用**，纯离线产品目录，不需要网关 |
-| `/v1/query/{code}` | ✅ **51 个产品全量验证**（HTTP 200，部分 0 行为正常空结果） |
+| `/v1/categories`、`/v1/catalog`、`/v1/schema/&#123;code&#125;` | ✅ **完全可用**，纯离线产品目录，不需要网关 |
+| `/v1/query/&#123;code&#125;` | ✅ **51 个产品全量验证**（HTTP 200，部分 0 行为正常空结果） |
 
 仓库 `docs/api/transport.md` 已确认响应信封（`data[].data`）与错误码字段名（`code` / `msg`），
-且 51 个产品已由真实在线查询验证整条链路，服务号模板 `izxzx{product_code}` 全量可用；
+且 51 个产品已由真实在线查询验证整条链路，服务号模板 `izxzx&#123;product_code&#125;` 全量可用；
 仅剩 `eds_validday` 类型原文 1 项未确认。**没有 `EDS_*` 凭据时在线查询返回
 `success=false` + `degrade_reason`，不会伪造数据**；拿到官方服务号清单后把拼装模板改为显式映射。
 
@@ -58,10 +58,10 @@ python3 service/console_cli.py --env-file .env --mode probe
   从 `.env` 读 7 个 `EDS_*`，连同按 `izxzx<productCode>` 拼出的服务号组成 8 个公共参数，
   直接 POST 网关，把**原始响应**落盘到 `./probe/probe-[label]-[UTC].json`（权限 0600），
   并打印信封层级摘要。
-- **能力服务**：带 `SERVICE_AUTH_TOKEN` 调 `POST /v1/query/{code}`，看结构化结果与耗时。
+- **能力服务**：带 `SERVICE_AUTH_TOKEN` 调 `POST /v1/query/&#123;code&#125;`，看结构化结果与耗时。
 
 支持「改一个参数重发」「打印完整响应」「打印可复制的 `--params`」，缺必填项会当场提示。
-CLI 不回显 `EDS_*` 与 Token，落盘的请求体里 `eds_account` 脱敏、URL 主机脱敏为 `<EDS_HOST>`；
+CLI 不回显 `EDS_*` 与 Token，落盘的请求体里 `eds_account` 脱敏、URL 主机脱敏为 `&lt;EDS_HOST&gt;`；
 凭据只读本地 `.env`，不进仓库。它不改变 `sdks/python/altdatahub/cli.py` 只做离线元数据的边界。
 
 ## aarch64 联调镜像（P0）
@@ -135,7 +135,7 @@ docker run --rm --env-file /tmp/ah-probe.env \
 
 探针把**原始响应体**写到 `service/probe/probe-[label]-[UTC].json`（权限 0600）：compose 卷
 `./probe` 相对 compose 文件所在的 `service/` 目录，不是仓库根，也不是可执行脚本。同时记录
-请求 URL（主机脱敏为 `<EDS_HOST>`）、请求体（`eds_account` 脱敏）、HTTP 状态与响应原文，
+请求 URL（主机脱敏为 `&lt;EDS_HOST&gt;`）、请求体（`eds_account` 脱敏）、HTTP 状态与响应原文，
 以及 SDK 当前用 `check_error` / `extract_rows` 得到的解释结果；stdout 只报路径与字节数。
 
 回传样例前请**自行脱敏响应里的业务数据，但保留信封层级与字段名** —— 要靠它钉死
@@ -143,7 +143,7 @@ docker run --rm --env-file /tmp/ah-probe.env \
 （是否共用 URL、`page/pageSize` 是否要求数字）可用同一探针换参数验证。
 本地若只需自建镜像：`docker buildx build --platform linux/arm64 -f service/Dockerfile -t altdatahub-service:arm64 .`。
 
-## 对外契约（能力级，不是 51 个 `/products/{code}`）
+## 对外契约（能力级，不是 51 个 `/products/&#123;code&#125;`）
 
 机器版见 `openapi/service.yaml`。
 
@@ -239,7 +239,7 @@ python service/issue_token.py --revoke analyst
   是否齐全；缺项会列出变量名，填齐后仍明确返回“外网直连执行器未实现”，不猜测签名/
   报文/信封，不回落到 `gateway`。
 
-服务号由 `service/service_codes.json` 解析：默认模板 `izxzx{product_code}`，
+服务号由 `service/service_codes.json` 解析：默认模板 `izxzx&#123;product_code&#125;`，
 51 个产品的行为验证已通过；拿到官方清单后只填 `overrides`，不改代码。
 `eds_validday` / 分页参数类型原文未到时，分别用 `EDS_DIRECT_VALID_DAY_TYPE` 与
 `EDS_DIRECT_PAGE_PARAM_TYPE` 保留默认口径，不做类型猜测。

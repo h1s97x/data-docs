@@ -77,7 +77,7 @@ sig = hashlib.md5(sign_str.encode("utf-8")).hexdigest()
 
 上游把业务数据再包一层：`resultData` = `{ [产品码]Status, [产品码]Data }`，各端点产品码不同。
 **取内层业务体**：Python 用 `elecredit.product_payload(result_data)`（不传码则按结构探测，上游换码也不失效）；
-其它语言按 `resultData[f"{product_code}Data"]` 自行取。
+其它语言按 `resultData[f"&#123;product_code&#125;Data"]` 自行取。
 
 | 端点 | 短码 | 产品码 | 来源 |
 |---|---|---|---|

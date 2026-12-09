@@ -11,7 +11,7 @@ sidebar_position: 1
 ### 为什么一直返回 `SYS005 余额不足`？
 
 **因为你的接入是对的。** `SYS005` 意味着签名已通过签名校验、凭据有效、网关可达，
-只是账户余额不足。去 <https://api.elecredit.com/admin> 充值后即可拿到真实数据。
+只是账户余额不足。去 [https://api.elecredit.com/admin](https://api.elecredit.com/admin) 充值后即可拿到真实数据。
 
 不要把它当认证失败去改签名——那是新手上手最常见的无效排错。
 

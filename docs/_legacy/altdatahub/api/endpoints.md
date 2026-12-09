@@ -16,8 +16,8 @@ sidebar_position: 1
 | `GET` | `/healthz` | 同 `/v1/ping` | — | 不需要 |
 | `GET` | `/v1/categories` | 10 个产品大类 | `categories` | 不需要 |
 | `GET` | `/v1/catalog` | 51 个产品摘要（可按 `category` 过滤） | `catalog` | 不需要 |
-| `GET` | `/v1/schema/{productCode}` | 单产品字段字典 | `schema` | 不需要 |
-| `POST` | `/v1/query/{productCode}` | 通用在线查询 | `query` | 需要 `EDS_*` |
+| `GET` | `/v1/schema/&#123;productCode&#125;` | 单产品字段字典 | `schema` | 不需要 |
+| `POST` | `/v1/query/&#123;productCode&#125;` | 通用在线查询 | `query` | 需要 `EDS_*` |
 
 ## `GET /v1/ping`
 
@@ -49,7 +49,7 @@ curl -H "Authorization: Bearer $TOKEN" "http://127.0.0.1:8802/v1/catalog?categor
 
 响应 `data.products[]` 为 `ProductBrief`：`product_code` / `name` / `section_id` / `section_name` / `field_count` / `structure_names`。
 
-## `GET /v1/schema/{productCode}`
+## `GET /v1/schema/&#123;productCode&#125;`
 
 `productCode` 必须先在 catalog 白名单里存在，例如 `S0101`。
 
@@ -59,7 +59,7 @@ curl -H "Authorization: Bearer $TOKEN" http://127.0.0.1:8802/v1/schema/S0101
 
 响应 `data` 含产品摘要与 `fields[]`（名称 / 类型 / 长度 / 非空 / 中文名 / 说明）。
 
-## `POST /v1/query/{productCode}`
+## `POST /v1/query/&#123;productCode&#125;`
 
 请求体是**平铺的业务参数**；8 个 `eds_*` 公共参数由服务端注入，业务参数带 `eds_` 前缀会被拒绝。参数名只允许标识符字符，值必须是标量（最多 40 个 / 8000 字符）。
 

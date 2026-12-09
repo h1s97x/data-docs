@@ -46,7 +46,7 @@ npm test           # build + node --test dist/tests/*.test.js
 
 | tag | 目标 | 凭据 |
 |---|---|---|
-| `cli-v<version>` | CNB npm + npmjs.org（TS CLI） | 内置 `${CNB_TOKEN}` / `NPMJS_TOKEN` |
+| `cli-v<version>` | CNB npm + npmjs.org（TS CLI） | 内置 `$&#123;CNB_TOKEN&#125;` / `NPMJS_TOKEN` |
 
 tag 必须打在包含发布配置的 `main` 提交上（CNB 按 tag 所指提交读取 `.cnb.yml`）。
 两个 job 都会先校验版本、再 `npm view` 做幂等跳过，发布完成后从对应制品库安装并跑一次离线查询（`npm run smoke:published`）。
@@ -88,7 +88,7 @@ await client.enterpriseBasic(PRODUCT_CODES.S0101, {
 | `EDS_ORG_ID` / `EDS_ORG_ID_NAME` | 查询机构编号 / 机构名 |
 | `EDS_VALID_DAY` | 选填，数据有效期（0=每次查最新），默认 0 |
 | `EDS_TIMEOUT` | 选填，**秒**（内部换算成毫秒），默认 30 |
-| `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx{product_code}` |
+| `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx&#123;product_code&#125;` |
 
 ## 与 Python 版的对应关系
 

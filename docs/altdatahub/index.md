@@ -81,7 +81,7 @@ client.enterprise_basic(PRODUCT_CODES.S0101, entName="贵州茅台", page="1", p
 | `EDS_ORG_ID` / `EDS_ORG_ID_NAME` | 查询机构编号 / 机构名 |
 | `EDS_VALID_DAY` | 选填，数据有效期（0=每次查最新，N=N 天内复用），默认 0 |
 | `EDS_TIMEOUT` | 选填，秒，默认 30 |
-| `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx{product_code}` |
+| `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx&#123;product_code&#125;` |
 
 ## 10 个大类 → 51 个产品
 
@@ -312,14 +312,14 @@ docker compose -f service/compose.yml --env-file .env up -d --build   # 只绑�
 
 | 层 | 入口 | 说明 |
 |---|---|---|
-| 能力服务 | `service/README.md` | `GET /v1/categories`、`/v1/catalog`、`/v1/schema/{code}`（**离线可用**）；`POST /v1/query/{code}`（在线，需 `EDS_*`） |
+| 能力服务 | `service/README.md` | `GET /v1/categories`、`/v1/catalog`、`/v1/schema/&#123;code&#125;`（**离线可用**）；`POST /v1/query/&#123;code&#125;`（在线，需 `EDS_*`） |
 | MCP | `mcp/README.md` | `python -m mcp`（stdio）或 `python -m mcp --http`（`POST /mcp`） |
 | Agent Skill | `skills/altdatahub-service/SKILL.md` | 先查目录定 productCode，再查字段字典，最后才发在线查询 |
 
 **在线查询已全量验证，缺配置仍显式降级**：2026-11-16 S0101、2026-11-17 其余 50 个产品，
 51 个 `productCode` 经能力服务查询均返回 HTTP 200（部分 0 行为正常空结果）；服务端没配
 `EDS_*` 时仍返回 `success=false` + `degrade_reason=未配置 EDS 网关公共参数`，不伪造数据。
-服务号模板 `izxzx{product_code}` 已全量验证；拿到官方清单后仍应按 `docs/api/transport.md`
+服务号模板 `izxzx&#123;product_code&#125;` 已全量验证；拿到官方清单后仍应按 `docs/api/transport.md`
 改为显式映射（缺映射即失败）。
 调用方只持服务地址 + 调用方 Token，`EDS_ACCOUNT` 等 8 个公共参数只在服务端。
 

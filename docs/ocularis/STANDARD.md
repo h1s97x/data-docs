@@ -127,7 +127,7 @@ Site:    upstream/
   "source": {
     "repo": "h1s97x/whccb/<name>",
     "commit": "<full sha>",
-    "exported_at": "<ISO8601>"
+    "exported_at": "&lt;ISO8601&gt;"
   },
   "files": [
     {"path": "relative/path.md", "sha256": "<hex>", "redactions": ["host", "token"]}
@@ -137,7 +137,7 @@ Site:    upstream/
 
 ### 4.3 规则
 
-- 快照必须脱敏：内网 IP、凭据、真实域名替换为 `<EDS_HOST>` 等占位符
+- 快照必须脱敏：内网 IP、凭据、真实域名替换为 `&lt;EDS_HOST&gt;` 等占位符
 - `Site` 的 `build_docs.py --check` 校验：文件存在、sha256 一致、无未脱敏内容
 - 手写文档永远改 Source 仓的 `docs/`，不直接改 Site 的 `upstream/`
 - push 冲突重试 3 次；内容未变 skip

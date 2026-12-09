@@ -75,7 +75,7 @@ let rows: Vec[S0101BasicProfile] = client.enterprise_basic("S0101", Default::def
 | `EDS_ORG_ID` / `EDS_ORG_ID_NAME` | 查询机构编号 / 机构名 |
 | `EDS_VALID_DAY` | 选填，数据有效期（0=每次查最新），默认 0 |
 | `EDS_TIMEOUT` | 选填，**秒**，默认 30 |
-| `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx{product_code}` |
+| `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx&#123;product_code&#125;` |
 
 ## 错误
 

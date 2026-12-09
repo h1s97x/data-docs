@@ -37,8 +37,8 @@ curl http://127.0.0.1:8802/v1/ping
 | `GET /v1/ping` | 健康检查（不鉴权） | 不需要 |
 | `GET /v1/categories` | 10 个大类 | 不需要 |
 | `GET /v1/catalog?category=judicial` | 51 个产品摘要 | 不需要 |
-| `GET /v1/schema/{productCode}` | 单产品字段字典 | 不需要 |
-| `POST /v1/query/{productCode}` | 通用在线查询 | **需要 `EDS_*`** |
+| `GET /v1/schema/&#123;productCode&#125;` | 单产品字段字典 | 不需要 |
+| `POST /v1/query/&#123;productCode&#125;` | 通用在线查询 | **需要 `EDS_*`** |
 
 生产形态用 `service/compose.internal.yml`：**不发布端口**，只加入调用方所在的 compose
 网络，配合 `service/issue_token.py` 签发的 Token 注册表（只存 SHA-256 哈希）。

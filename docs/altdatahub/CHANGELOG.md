@@ -37,7 +37,7 @@ sidebar_position: 1
 ### 真实网关联调全量完成（2026-11-17）
 
 - 51 个 `productCode` 全部经能力服务在线查询验证：均返回 HTTP 200，部分产品 0 行为正常空结果；
-  默认服务号模板 `izxzx{product_code}` 全量可用，所有产品共用同一网关 URL。
+  默认服务号模板 `izxzx&#123;product_code&#125;` 全量可用，所有产品共用同一网关 URL。
 - 仅记录产品码与行数，不复述企业名、证件号或完整业务数据；用户回传的截图只覆盖部分产品，
   其余由用户在内网侧逐条确认。
 - `/v1/ping` 的 `gateway_contract_status` 由 `partially_validated_s0101` 改为 `validated_all_51`；
@@ -53,7 +53,7 @@ sidebar_position: 1
   原始报文与企业数据留在内网机器，公开口径只记结构。
 - 响应形状与 `contract/vectors.json` v3 的展平 case 一致，**无需升向量版本**；
   7 语言 consumer 的 `PARITY_VECTOR_VERSION: 3` 保持不变。
-- 服务号映射仍为 `izxzx{product_code}` 模板：S0101 已验证，其余 50 个产品的服务号清单
+- 服务号映射仍为 `izxzx&#123;product_code&#125;` 模板：S0101 已验证，其余 50 个产品的服务号清单
   仍待确认，`eds_validday` 原文类型同样未取得；这两项不阻塞 S0101 上线，见
   `docs/api/transport.md`。
 - `/v1/ping` 的 `gateway_contract_status` 由 `pending_real_gateway_validation` 改为
@@ -195,7 +195,7 @@ sidebar_position: 1
 - `.github/workflows/pages.yml` 放在 **CNB 文档仓（权威源）**，由 GitHub Actions 构建发布；
   `scripts/ensure_pages.py` 幂等保证 Pages 配置，文档仓 CI 增加 `site/` 产物完整性核对。
 - 新增 `guides/service.md`、`guides/ai-integration.md`，`mkdocs.yml` 设置 `site_url`。
-- 站点：<https://h1s97x.github.io/altdatahub-docs/>
+- 站点：[https://h1s97x.github.io/altdatahub-docs/](https://h1s97x.github.io/altdatahub-docs/)
 
 **文档站增强（第一批）**
 

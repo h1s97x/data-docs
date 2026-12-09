@@ -304,7 +304,7 @@ fuzzy(ent_name="贵州茅台")            # 内部 _global_client().fuzzy(...)
 | `test_product_payload.py` | 产品码解包与结构探测（`product_payload` / `detect_product_code`），含上游换码、空壳、缺键等形态 |
 | `test_judicial_params.py` | D11 真实契约：标识字段是 `entityName`（`entName` 一律 400）、`type` **单值**（12 个实测前缀；旧文档那套 `xsy`/`xcr` 全非法）、`range` 上限 20（21 返回 999 而不是静默截断） |
 | `test_judicial_summary.py` | D11 汇总：`types` 恒定 12 项（上游空串 / 整键缺失都归一为 0，计数是字符串 → int）、`001 查无数据` 返回全 0 而不抛异常 |
-| `test_judicial_all.py` | D11 扇出（离线 mock）：只对计数非 0 的类型调用、`max_pages` 按 `{t}PageNum` 自动夹紧、跨类型按 `entryId` 去重、单类型失败只进 `errors` 不影响其它类型 |
+| `test_judicial_all.py` | D11 扇出（离线 mock）：只对计数非 0 的类型调用、`max_pages` 按 `&#123;t&#125;PageNum` 自动夹紧、跨类型按 `entryId` 去重、单类型失败只进 `errors` 不影响其它类型 |
 | `test_cli.py` | **Typer CLI**：10 个命令的「选项 → 客户端调用参数」全量精确比对（省略的选项必须是 `None`）、错误分类 → exit code（与 `SKILL.md` 错误分类表一致）、`--output` 落盘、D11 `type` 白名单本地前置拦截、无 typer 时的降级提示 |
 | `test_version.py` | 版本号一致性（解析 `pyproject.toml` 与 `_version.py`） |
 | `test_client_integration.py` | `pytestmark = integration`；无凭据自动 skip；对 `ENDPOINTS` 全部端点（现 10 个）各发最小参数请求，`BillingError` 视为**签名通过**，`AuthError` 视为失败 |

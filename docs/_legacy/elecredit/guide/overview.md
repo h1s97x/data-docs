@@ -59,7 +59,7 @@ Elecredit（元素数智企业风控）是一个**企业风控数据服务**，�
 | 响应信封 | `{code, msg, orderNo, resultCode, resultData}` |
 | 成功判断 | 响应 `code` 为空或 `000`（`001` = 查询成功但无结果） |
 | 时区 | 时间戳按 `Asia/Shanghai` 解释 |
-| 凭据 | **App ID + App Key 二元组**，从 <https://api.elecredit.com/admin> 获取 |
+| 凭据 | **App ID + App Key 二元组**，从 [https://api.elecredit.com/admin](https://api.elecredit.com/admin) 获取 |
 
 请求头：
 

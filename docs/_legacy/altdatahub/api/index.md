@@ -19,7 +19,7 @@ search:
 !!! warning "本项目不是实时行情服务"
     文档里的 `Base URL` 指向**你自己部署**的能力服务（本机或内网 compose 网络）。
     本站不托管任何可公开调用的接口，也不提供试用 Token；响应信封、错误码字段名、
-    服务号按 `izxzx{product_code}` 模板全量可用；`eds_validday` 类型待原文确认。
+    服务号按 `izxzx&#123;product_code&#125;` 模板全量可用；`eds_validday` 类型待原文确认。
 
 ## 三步跑通离线部分
 
@@ -89,8 +89,8 @@ Token 注册表只存 SHA-256 哈希；`scope` 与能力一一对应（`categori
 | `GET /v1/ping` | 健康检查（不鉴权） | 不需要 |
 | `GET /v1/categories` | 10 个大类 | 不需要 |
 | `GET /v1/catalog` | 51 个产品摘要 | 不需要 |
-| `GET /v1/schema/{productCode}` | 单产品字段字典 | 不需要 |
-| `POST /v1/query/{productCode}` | 通用在线查询 | **需要 `EDS_*`** |
+| `GET /v1/schema/&#123;productCode&#125;` | 单产品字段字典 | 不需要 |
+| `POST /v1/query/&#123;productCode&#125;` | 通用在线查询 | **需要 `EDS_*`** |
 
 逐端点的参数表与 curl 示例见 [端点参考](endpoints)，机器版契约见
 [openapi/service.yaml](/docs/altdatahub/openapi/service.yaml)。

@@ -113,7 +113,7 @@ python skills/elecredit-service/scripts/query.py \
 ## 5. 上线前必查
 
 - **来源 IP 白名单 `SERVICE_ALLOWED_CIDRS`**：默认只放行
-  `<INTERNAL_IP>/12`、`<INTERNAL_IP>/8`、`<INTERNAL_IP>/16`、`127.0.0.1/32`。
+  `&lt;INTERNAL_IP&gt;/12`、`&lt;INTERNAL_IP&gt;/8`、`&lt;INTERNAL_IP&gt;/16`、`127.0.0.1/32`。
   调用方网段不在其中会被拒，需让运维把网段加入白名单，或在前面挂反向代理做 mTLS。
 - **限流 `SERVICE_RATE_LIMIT_PER_MIN`**（默认 120，按能力 60 秒滑动窗口）。
 - **最小权限**：Token 的 `scopes` 只给需要的能力，设 `expires`；泄露时用 `--revoke` 单独吊销。

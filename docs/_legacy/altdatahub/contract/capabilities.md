@@ -15,8 +15,8 @@ sidebar_position: 1
 | `ping` | `GET /v1/ping` | 否 | `altdatahub_ping` | `--capability ping` | — |
 | `categories` | `GET /v1/categories` | 否 | `altdatahub_categories` | `--capability categories` | `categories` |
 | `catalog` | `GET /v1/catalog` | 否 | `altdatahub_catalog` | `--capability catalog` | `catalog` |
-| `schema` | `GET /v1/schema/{productCode}` | 否 | `altdatahub_schema` | `--capability schema` | `schema` |
-| `query` | `POST /v1/query/{productCode}` | 是（`EDS_*`） | `altdatahub_query` | `--capability query` | `query` |
+| `schema` | `GET /v1/schema/&#123;productCode&#125;` | 否 | `altdatahub_schema` | `--capability schema` | `schema` |
+| `query` | `POST /v1/query/&#123;productCode&#125;` | 是（`EDS_*`） | `altdatahub_query` | `--capability query` | `query` |
 
 ## 降级口径
 
@@ -32,6 +32,6 @@ sidebar_position: 1
 
 ## 在线验证状态
 
-EDS 网关已完成全量在线验证（2026-11-16 S0101；2026-11-17 其余 50 个产品）：51 个 `productCode` 经能力服务查询均返回 HTTP 200（部分 0 行为正常空结果）；响应信封与错误码字段名已由真实响应确认；服务号按 `izxzx{product_code}` 模板全量可用。**请勿把空数据当作「确无记录」。**
+EDS 网关已完成全量在线验证（2026-11-16 S0101；2026-11-17 其余 50 个产品）：51 个 `productCode` 经能力服务查询均返回 HTTP 200（部分 0 行为正常空结果）；响应信封与错误码字段名已由真实响应确认；服务号按 `izxzx&#123;product_code&#125;` 模板全量可用。**请勿把空数据当作「确无记录」。**
 
 逐端点参数与 curl 见 [端点参考](../api/endpoints)；tool schema 见 [Tools 参考](../mcp/tools)。

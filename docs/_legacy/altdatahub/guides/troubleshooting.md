@@ -44,7 +44,7 @@ search:
 
 产品编码**不连续**（没有 `S03`、`S06`），不要按规律猜。顺序固定：
 `categories → catalog（定 productCode）→ schema（看字段字典）→ query`。
-服务号目前按 `izxzx{productCode}` 模板拼装，51 个已完成全量在线验证。
+服务号目前按 `izxzx&#123;productCode&#125;` 模板拼装，51 个已完成全量在线验证。
 
 ## 请求被拒：`eds_` 前缀
 

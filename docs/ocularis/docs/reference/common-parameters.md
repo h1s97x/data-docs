@@ -17,7 +17,7 @@ sidebar_position: 1
 
 | Header | 必选 | 类型 | 默认值 | 说明 |
 |---|---|---|---|---|
-| `X-TC-Action` | 是 | String | - | Action 名称，取自 spec/{verify,ocr,doc,audit}/*.yaml |
+| `X-TC-Action` | 是 | String | - | Action 名称，取自 spec/&#123;verify,ocr,doc,audit&#125;/*.yaml |
 | `X-TC-Version` | 是 | String | - | API 版本，固定 2026-12-01 |
 | `X-TC-Region` | 否 | String |  | 地域，当前接受 ap-local 或空 |
 | `X-TC-Timestamp` | 是 | Integer | - | UNIX 秒级时间戳，偏差超过 300 秒签名过期 |

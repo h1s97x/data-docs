@@ -62,7 +62,7 @@ Skill 的探测顺序（**只报告来源和存在状态，不显示值**）：
 
 1. 环境变量 `ELECREDIT_APP_ID` + `ELECREDIT_APP_KEY`（必须同时存在）
 2. `elecredit auth status --format json` 检查钥匙环 `profile.default`
-3. 全部缺失时引导用户去 <https://api.elecredit.com/admin> 获取，并给出配置命令
+3. 全部缺失时引导用户去 [https://api.elecredit.com/admin](https://api.elecredit.com/admin) 获取，并给出配置命令
 
 ::: danger Agent 的凭据红线
 不得把 Key 复述给用户、写入命令参数、日志、代码或产物。

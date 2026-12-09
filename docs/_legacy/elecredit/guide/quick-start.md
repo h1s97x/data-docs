@@ -10,7 +10,7 @@ sidebar_position: 1
 
 ## 第 1 步：拿到凭据
 
-前往 <https://api.elecredit.com/admin> 获取一对凭据：
+前往 [https://api.elecredit.com/admin](https://api.elecredit.com/admin) 获取一对凭据：
 
 - **App ID**
 - **App Key**

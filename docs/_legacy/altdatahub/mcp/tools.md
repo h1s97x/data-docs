@@ -12,8 +12,8 @@ sidebar_position: 1
 |---|---|---|---|
 | `altdatahub_categories` | 列出 10 个大类（离线） | `GET /v1/categories` | 不需要 |
 | `altdatahub_catalog` | 产品清单，可按大类过滤（离线） | `GET /v1/catalog` | 不需要 |
-| `altdatahub_schema` | 单产品字段字典（离线） | `GET /v1/schema/{productCode}` | 不需要 |
-| `altdatahub_query` | 按 `productCode` 查询（在线） | `POST /v1/query/{productCode}` | 需要 `EDS_*` |
+| `altdatahub_schema` | 单产品字段字典（离线） | `GET /v1/schema/&#123;productCode&#125;` | 不需要 |
+| `altdatahub_query` | 按 `productCode` 查询（在线） | `POST /v1/query/&#123;productCode&#125;` | 需要 `EDS_*` |
 | `altdatahub_ping` | 检查能力服务可达（不鉴权） | `GET /v1/ping` | 不需要 |
 
 ## `altdatahub_categories`

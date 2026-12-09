@@ -30,7 +30,7 @@ sidebar_position: 1
 | npmjs.org | `https://registry.npmjs.org` | `NPMJS_TOKEN` 来自 `h1s97x/secret-env` |
 | pypi.org | `https://upload.pypi.org/legacy/` | `PYPI_TOKEN` 来自 `h1s97x/secret-env` |
 
-CNB 两通道用平台内置 `${CNB_TOKEN}`，公网两通道用密钥仓库的 token。
+CNB 两通道用平台内置 `$&#123;CNB_TOKEN&#125;`，公网两通道用密钥仓库的 token。
 
 ## 版本治理
 

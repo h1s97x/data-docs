@@ -8,9 +8,9 @@ sidebar_position: 1
 
 > 状态：**已接入，且已完成全量在线验证**：2026-11-16 S0101（HTTP 200 / 1 行），
 > 2026-11-17 其余 50 个产品也逐条验证，51 个 `productCode` 经能力服务
-> `POST /v1/query/{productCode}` 均返回 HTTP 200（部分 0 行为正常空结果）。信封层级、
+> `POST /v1/query/&#123;productCode&#125;` 均返回 HTTP 200（部分 0 行为正常空结果）。信封层级、
 > 错误码字段名与 `data[].data` 展平均已由真实响应确认，业务参数
-> `entName` / `idNum` / `idType` / `queryReason` 平铺可用；默认 `izxzx{productCode}`
+> `entName` / `idNum` / `idType` / `queryReason` 平铺可用；默认 `izxzx&#123;productCode&#125;`
 > 服务号模板全量可用。本文只写「有证据的」和「明确没有证据的」两类。
 
 ## 验证样本（2026-11-16 / 11-17）
@@ -119,7 +119,7 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 |---|---|---|---|
 | 1 | **`eds_validday` 的类型注释被截断**（截图里「注意：数字…」） | 按示例代码传**数字** `0`；51 个产品的真实请求均以数字发出且网关未报参数错误 | 补一张完整截图或原文；若要求字符串，改 `build_payload` 一处 |
 
-服务号层面：默认 `izxzx{product_code}` 已由 51 个产品的真实查询全量验证，且所有产品共用同一
+服务号层面：默认 `izxzx&#123;product_code&#125;` 已由 51 个产品的真实查询全量验证，且所有产品共用同一
 网关 URL；但尚未取得官方书面清单，因此模板仍保留 `EDS_SERVICE_CODE_PATTERN` 可覆盖，
 拿到清单后应改为显式映射表（缺映射即失败，不再拼字符串）。
 
@@ -143,5 +143,5 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 ## 安全纪律
 
 - `eds_account` 只在 `EdsConfig` 里，`__repr__` 打码；错误信息只报变量名；
-- 内网地址 `<EDS_HOST>` 不外泄到公开文档/日志（本仓文档里只作示例出现）；
+- 内网地址 `&lt;EDS_HOST&gt;` 不外泄到公开文档/日志（本仓文档里只作示例出现）；
 - 联调凭据一律走环境变量（`EDS_*`），不写进代码、不写进 `.cnb.yml`。
