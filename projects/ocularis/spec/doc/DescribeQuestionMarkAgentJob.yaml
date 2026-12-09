@@ -1,0 +1,76 @@
+Action: DescribeQuestionMarkAgentJob
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: doc
+Tier: C
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: DescribeQuestionMarkAgentJob，契约字段对齐腾讯云公开接口。
+Input:
+  - Name: JobId
+    Type: String
+    Required: true
+    Description: 任务 ID
+Output:
+  - Name: JobId
+    Type: String
+    Required: false
+  - Name: Status
+    Type: String
+    Required: false
+  - Name: Result
+    Type: Object
+    Required: false
+  - Name: Error
+    Type: Error
+    Required: false
+Structures: {}
+Metadata:
+  Summary: DescribeQuestionMarkAgentJob，契约字段对齐腾讯云公开接口
+  Audience:
+  - 文档处理开发者
+  Value: 把非结构化文档解析或抽取成结构化结果
+  Scenarios:
+  - 文档数字化
+  - 关键信息抽取
+  Limitations:
+  - 依赖外部 VLM 端点，未配置返回 UnOpenError
+  - 抽取结果建议人工复核
+  RelatedActions:
+  - CropEnhanceImageOCR
+  - DescribeExtractDocAgentJob
+  - DescribeMarkEssayAgentJob
+Example:
+  Request:
+    JobId: job-20261209-000001
+  Response:
+    JobId: job-20261209-000001
+    Status: SUCCEEDED
+    Result: {}
+    Error: {}
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

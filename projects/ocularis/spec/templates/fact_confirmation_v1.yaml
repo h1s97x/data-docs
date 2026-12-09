@@ -1,0 +1,52 @@
+schemaId: fact_confirmation_v1
+name: 威海银行事实确认书
+description: 对公信贷事实确认书模板，基于实测 OCR 坐标定义锚点与字段
+
+anchors:
+  - key: 姓名
+    keywords: [姓名]
+  - key: 事实
+    keywords: [事实]
+  - key: 签章
+    keywords: [签章]
+
+fields:
+  姓名:
+    method: anchor_right
+    anchor: 姓名
+    max_distance_x: 400
+    required: true
+  性别:
+    method: anchor_right
+    anchor: 性别
+    max_distance_x: 200
+    value_pattern: ([男女])
+  年龄:
+    method: regex
+    pattern: 年龄(\d+)
+    group: 1
+  政治面貌:
+    method: anchor_right
+    anchor: 政治面貌
+    max_distance_x: 200
+  学历:
+    method: anchor_right
+    anchor: 学历
+    max_distance_x: 200
+  职务或岗位:
+    method: anchor_right
+    anchor: 职务或岗位
+    max_distance_x: 350
+  现工作单位:
+    method: anchor_right
+    anchor: 现工作单位
+    max_distance_x: 400
+  事实描述:
+    method: regex
+    pattern: (20\d{2}年.*行为)
+    group: 1
+  核查日期:
+    method: regex
+    pattern: (20\d{2}年\d{1,2}月\d{1,2}日)
+    group: 1
+    multiple: true

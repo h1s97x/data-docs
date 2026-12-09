@@ -1,0 +1,550 @@
+{
+  "schema": 1,
+  "source": "ocularis@e236b34d",
+  "generatedBy": "ocularis/tools/export_snapshot.py",
+  "schema_version": "1.0",
+  "project": "ocularis",
+  "description": "腾讯云 API 3.0 风格票据查验与文档识别平台",
+  "files": [
+    {
+      "path": "spec/README.md",
+      "sha256": "dcaa1998399bb679db73a3ff00a9681e2b67840fa33fe0cd88ccd703917bfdfd",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/AuditMaterialAgent.yaml",
+      "sha256": "6ed355471f19f1da6c5efab463bcaacebb374dec5e873b7f5b48132e6b945a5e",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/QueryEnterpriseBasicInfo.yaml",
+      "sha256": "2bc32d41da2b8c606c45bbc6122e6e0fe01f10e82aae86d10134f0d04eb2c171",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/RecognizeGeneralCardWarn.yaml",
+      "sha256": "197616c80edb9c342ea3b61cef47d4790d5027d883279a37f89e0dc7600657e4",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/VerifyBizLicenseEnterprise3.yaml",
+      "sha256": "c54d164e0219432b9a180e557033f4db8a132cfda56b217a0a482840187cd751",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/VerifyBizLicenseEnterprise4.yaml",
+      "sha256": "46a08f5f2508313e93aa2b13977461bd91fb42b0a9a7169cb64f54b7aa361a38",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/VerifyGeneralCardWarn.yaml",
+      "sha256": "69991a36047e19c8ab21e45801ffd36de3db52604e71fa690964697bd6325005",
+      "redactions": []
+    },
+    {
+      "path": "spec/audit/VerifyScenePhoto.yaml",
+      "sha256": "921f659661baddaf24cf281e13e8a537abe6c38d94b817c95bffed2f453bc85b",
+      "redactions": []
+    },
+    {
+      "path": "spec/common/common_parameters.yaml",
+      "sha256": "ace732b8e177cb61ef06da15d9622e9dbca6bdc3b527af6c597efd767b0a51f5",
+      "redactions": []
+    },
+    {
+      "path": "spec/common/error_codes.yaml",
+      "sha256": "96bd83a6380b2d7c31a1dbde3e2fdad4e6f2aea6af5f59b48eff08a57480cd71",
+      "redactions": []
+    },
+    {
+      "path": "spec/common/naming_rules.md",
+      "sha256": "f7feacd523538b6689ffdb669cac87aa39570175ae316e4bd8bcbc838cf1db03",
+      "redactions": []
+    },
+    {
+      "path": "spec/common/response_envelope.yaml",
+      "sha256": "4cbb6955d302412b26cabd1914626876865e0da60b9233d848ac8736a6988736",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/CropEnhanceImageOCR.yaml",
+      "sha256": "a0d3b700f232cc86a8ac1e176df4945215099ba3db5f089fa983db3e0146933f",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/DescribeExtractDocAgentJob.yaml",
+      "sha256": "9704f909c085ea28a107cd092f4db8603e2f208581ecb0850385c346f2f0d062",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/DescribeMarkEssayAgentJob.yaml",
+      "sha256": "b4fe29436b16c1a87d302e508384afda9d7b40f0268b6cfc4d06b665396422fe",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/DescribeMultimodalDocParseJob.yaml",
+      "sha256": "24e6002eba41e8085eaf12e1f4e0b4d0ed180fcf87b559e22f04fee345c259d0",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/DescribeQuestionMarkAgentJob.yaml",
+      "sha256": "99e64bf2edf9717c6adeec7902c82ab761d7e6f2c9e173976a3d8a6d01df2d3f",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/DescribeQuestionSplitJob.yaml",
+      "sha256": "b844f9f15413af76598a48f39cb35a13088be3b338d752d4dec73353add288a7",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/EraseHandwrittenImageOCR.yaml",
+      "sha256": "3a4095e188230ba64c9401dd8405c8f8f1576bfdb8ced6c5786ecdd720e12996",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/ExtractDocAgent.yaml",
+      "sha256": "de9890323413bf286195dadb008d3980c63311b272eb71dd107aa474e6ee3b3d",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/ExtractDocBasic.yaml",
+      "sha256": "471a033a404b813f5131425f49935ba823423da53282298eb9368d80e0a736d9",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/ExtractDocMulti.yaml",
+      "sha256": "789314989fef3116b691415804477f9c30ec238e0118e40fb7135b3920eff0d8",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/GenerateTextEmbedding.yaml",
+      "sha256": "be919e7a1f2cebaac191f2a230be0a812c6fb76d7133bf9c20ef1aa3b01a478a",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/GenerateVLEmbedding.yaml",
+      "sha256": "6edb90a948b5e165c5c7b1181ea7cac032776e6b16753c6ba3bda21630caccca",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/HandwritingEssayOCR.yaml",
+      "sha256": "15fefe8933fe48e8c3377b4a316776e7da4227cb3fb271d96cfd46319900aab0",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/MultimodalDocParse.yaml",
+      "sha256": "7e3d46e6efdc3218e5643f8c579e03cd0ca3fba4cdc27a6037be9b882fbb2cdb",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/QuestionAnswerAgent.yaml",
+      "sha256": "7ff3523e9a02a7a74348a2ebbecbc16d82f7c6e729d97ec02a990b9319a02485",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/QuestionSplitLayoutOCR.yaml",
+      "sha256": "5a3d260ce95e86d5195e8749576cfc883bd715c9f5ae19bbe31437a3e513131a",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/QuestionSplitOCR.yaml",
+      "sha256": "7a16f93ad0943bb1088461009b637611ac51e82825028c0fa296b1d30b6c3bdf",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/RecognizeDiagnosisReportOCR.yaml",
+      "sha256": "97df0093cf1e21672f12d4fdc4e588d5a5c7eab88e36a14cf9ab37aad3a397d6",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/RecognizeEntrustmentOCR.yaml",
+      "sha256": "0d482645b6516078fb79bd8c442d4f6822ecbb696565c35fdc9f5a7237d2bfd5",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/RecognizeExpenseListOCR.yaml",
+      "sha256": "7e63e1dcdbd0209ed1b5e96b8e11e77fc3a7b2991c47a03cf3ba158e8ff0c7ff",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/RecognizeWaybillOCR.yaml",
+      "sha256": "a330167284118bfbeda0a9a9e1f4baac655a14689dc97d6a7e5bc5a35ebc7e72",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/RunRerank.yaml",
+      "sha256": "eae649c18095358ae08c2f3f1e59236122b79e520933ed80900500e5dd021334",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/SubmitExtractDocAgentJob.yaml",
+      "sha256": "6feacee504935b77ce5fdd6d3a286cd7d6e591e379d23a0d13f177232392e882",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/SubmitMarkEssayAgentJob.yaml",
+      "sha256": "a29dce6b429777a94c20fbf10c9e177a0754d71f1a6d39d227f85546999f0a02",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/SubmitMultimodalDocParseJob.yaml",
+      "sha256": "5914bca5efcbaeb102ab53644ba8cea507c5b7b1d71497723419680e4880cb37",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/SubmitQuestionMarkAgentJob.yaml",
+      "sha256": "0a94bc2b57236afc64b52e3784c4cdb5b0ca41958b78aca887da832f13feda70",
+      "redactions": []
+    },
+    {
+      "path": "spec/doc/SubmitQuestionSplitJob.yaml",
+      "sha256": "4e04f73bdd3d339f710569c98f9e87a7e8a433df8bd1c550dc96bb66b17356ae",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/AdvertiseOCR.yaml",
+      "sha256": "2de8cb8ed4204acbf3be3e202c3adede3a88e3d9b0914d778901322647ab505f",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/BankCardOCR.yaml",
+      "sha256": "57b54a8b09dbf54eb131e3f15b8abfd042b0de19bb0e39bd204ee02a753adaf4",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/BizLicenseOCR.yaml",
+      "sha256": "9a09c6e497aee2e65227a3e3f3ff60901bc12b060278673c0ff97fda816f6946",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/BusinessCardOCR.yaml",
+      "sha256": "becdd7928611512a3cd6191523a1a5d14b760f3b5788ec91be7d95578f94597d",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/ClassifyDetectOCR.yaml",
+      "sha256": "cea351723f4fffa9151f82a38d2db58b71a34083241596e6bb16a8dd4ff7861f",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/ClassifyStoreName.yaml",
+      "sha256": "679805e932a8b5b5b34bb0e21827fa060fb2e46a12d88223245ad32772c41d2a",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/DescribeTableOCRJob.yaml",
+      "sha256": "8ea1271777bf6fb667a37c6ff4925f7f3dbec474c78cba82ac37c6c90f33eaed",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/DriverLicenseOCR.yaml",
+      "sha256": "0b2762c7630616a7370949821cf260bd2440296b8e16327816ac4e48b7031944",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/GeneralAccurateOCR.yaml",
+      "sha256": "94b75b4605353f5c227c8c668ce195508529e6d6c6d3a33780ef01df9f54bbed",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/GeneralBasicOCR.yaml",
+      "sha256": "50eaa2aaf5c5fc72ea963827e007f89c53e0ecd66504426b56f657cb9d58fd61",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/GetOCRResult.yaml",
+      "sha256": "5314297a45b55e35f5474e2e5e68acf6f6414b7ecf1c4e3339125db3b982ba11",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/GetOCRToken.yaml",
+      "sha256": "e2eb520559c61fcf5355ac0ed3f41b4e3c84cdc5a0072d168a1d9bee11c7bcb1",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/HKIDCardOCR.yaml",
+      "sha256": "518becc5c3161ee4cb8f379f09841c38b3ad1fe2334953e0952016988f67a412",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/IDCardOCR.yaml",
+      "sha256": "e5d2c650c0748eb83167cf3b42882a29f185ddab7cd3873a336e337e3f05021b",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/LicensePlateOCR.yaml",
+      "sha256": "8b4f6e5ec70ec43455f340a820161f1a6c177175de76ba3c0e887a908921f130",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/MLIDPassportOCR.yaml",
+      "sha256": "c51554b8387a62cc4043f05f7f6bcbdd35865c5bc863175fda1fe10bc86f8530",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/MainlandPermitOCR.yaml",
+      "sha256": "5d6c85776777766ed5bdb5d12621a8cdc085f3955e92bc207f92ec28790d9d17",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/QrcodeOCR.yaml",
+      "sha256": "a3dd93b66fd717359d3aa17f3dcfb96e174984d076c3932b31a91c3e9c8b8a96",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/RecognizeAgent.yaml",
+      "sha256": "6e4363e4043b0bb99e9480f24de61c4debe8091bf999ce0d6a10f8c195c55a0e",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/RecognizeEncryptedIDCardOCR.yaml",
+      "sha256": "3e02fe2751363677c6133176886860457b86fcb0bdddd395f17257f41c1dd3cf",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/RecognizeStoreName.yaml",
+      "sha256": "7e248d8886509d5abf75aed881d6901896634d74ce4a3052b5c9fec041bd1ae1",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/RecognizeTableAccurateOCR.yaml",
+      "sha256": "08c845aa6dc2289b61b05c4a33608e9eb00e231f06b7a64e1aba6a0bebfd89f6",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/RecognizeValidIDCardOCR.yaml",
+      "sha256": "1ebd55e13145e59b7237bffb02eba105e9634ebb9f4a2d48dda682a56a60502b",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/SealOCR.yaml",
+      "sha256": "42db6758d3d5b361a3b58095f90765914ffd0d66afb2bb8ebfa657220d7d7597",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/SubmitTableOCRJob.yaml",
+      "sha256": "79e1759106513b02994c9aeb7147a10093f44b868dffde706485a932aad63794",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/VehicleLicenseOCR.yaml",
+      "sha256": "50ea539c3c032712366f98d99d7e5ec1d7a0af02862fd069f20978418b4819bd",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/VehicleRegCertOCR.yaml",
+      "sha256": "e52c4b3c6638368843d6eb4461940d61d25610ac4e328c01ee3e5e43afb64c04",
+      "redactions": []
+    },
+    {
+      "path": "spec/ocr/VinOCR.yaml",
+      "sha256": "c3ae5b1d1b0f30db9cd1ed033e3540b4cf901fe58e9d25ac0f63592f1c483fe4",
+      "redactions": []
+    },
+    {
+      "path": "spec/templates/fact_confirmation_v1.yaml",
+      "sha256": "fee4dadf669c820a5427db720b591ba84ba4739b366c331cef1d3ea7a3f9bce0",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/BankSlipOCR.yaml",
+      "sha256": "657e71482c4c98c3faeca00046509710b821c0424c2be5b4759a5f36c95c424f",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/CancelVatInvoiceVerifyJob.yaml",
+      "sha256": "0827d40a5fc3ad546683e391469a7d3709acd2f2e235f340e1ca341b5a590bd2",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/DescribeVatInvoiceVerifyJob.yaml",
+      "sha256": "f30a1ad3c6330bb65756ce94fb295f0baba29c7d36036a38ec135019736a407a",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/DescribeVatInvoiceVerifyJobArchive.yaml",
+      "sha256": "b55024390b8ab98134bed1abcfd4c0c8a24e9a6c1fdc6cf4763ec5accf3b7967",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/RecognizeGeneralInvoice.yaml",
+      "sha256": "e7b07d69eb35d3bc374a876175e12978409b2be15b8998aa8aa8e06fc4e3d9cc",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/RecognizeMedicalInvoiceOCR.yaml",
+      "sha256": "2a6e1b08cfb56b8d9e25cec49a63c6a052ac2e5c8fd2c6338ca323719dc0b962",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/RetryVatInvoiceVerifyJobItem.yaml",
+      "sha256": "73a9edde80ec22eb938de6c698c9898a1fb13d9168a0f6308c9e98b25442c140",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/SubmitVatInvoiceVerifyJob.yaml",
+      "sha256": "e6c8072037bbae4f12372cef5f49d30db42ac03ad66cbd609ac27dfc2af82cf6",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/VatInvoiceOCR.yaml",
+      "sha256": "20b33064b7109a05fbd9a659c0c2b8ba8a41f60d4416f98a065480b5966e78ae",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/VatInvoiceVerifyNew.yaml",
+      "sha256": "548e0390e97d21fad5d9c0939f0805f2d06558716e64c9df644d71339e518882",
+      "redactions": []
+    },
+    {
+      "path": "spec/verify/VerifyOfdVatInvoiceOCR.yaml",
+      "sha256": "dfd0f15af2c09fde488248ae81c0e54fe27316cef7d923ca2eb7827cbc21ad3e",
+      "redactions": []
+    },
+    {
+      "path": "docs/index.md",
+      "sha256": "21594d6ea670ec1c04a51ce3780635142d36b59af2029f5eb05bcf5d2162b84d",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/cli.md",
+      "sha256": "9a36fb4807a9f8ca10c952e42915c65dedadb7d517c054360ebfd78f0252218c",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/client-sdks.md",
+      "sha256": "bdd04ba105765e0add3cf3571227e36976e1231553fadab282a95c4b45aca74e",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/deployment.md",
+      "sha256": "6e8825e62e8f6c948aa79aa98913d62fe3fc1dbbb283bcc8d2606ee512950897",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/jobs.md",
+      "sha256": "1a249bfe6f2c91b94515b27768f8b5bef249251d78fb448b61f8f584cf9dc84d",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/ocr.md",
+      "sha256": "f26b8a8ea8d5b559a96452e447fc5932ad602a2369709ad89f22d2dc9092ef2a",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/sdk-python.md",
+      "sha256": "d1c93c93d241fb98541c97bfa457b5c8fd0504f769b9fc2db905b17787c8ee6a",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/sdk-typescript.md",
+      "sha256": "9f640448ebe03931ef257f402cb752b7c9f136fa86b5cc3fcad4f4642d32cf28",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/troubleshooting.md",
+      "sha256": "c433a1e0dccd058ceb71bccf2208b0e68b4bcbbde4e2c9927789dab97c3c4f50",
+      "redactions": []
+    },
+    {
+      "path": "docs/guides/verification.md",
+      "sha256": "f82e8e8fbd0236d703cd98363a2f1146f7547640e01670ec14fa5c0ba1adf685",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/access-methods.md",
+      "sha256": "21a1d90b119134f5bdf96e0af51b05291581f47dc75a348e493b2d71a9ebfa3a",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/authentication.md",
+      "sha256": "6cd80a612a667f9816f9a97ea6cf71aaaddb68c1d2f44266a9e3056f5b67ae72",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/demo.md",
+      "sha256": "79b78944e615be4ef7dba7fb894e436dfbb8091eebe92261be1689f87d7688f9",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/first-verify.md",
+      "sha256": "178e1c937441cd2059a09e38a6d75ceab86f8f602ef338e45bd6cd070166dca6",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/local-uat.md",
+      "sha256": "3652f8d623243314bf28abe670fe4aad1928779293046dedcaa1160095243738",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/quickstart.md",
+      "sha256": "00557c8c0d53d0ebe28175b9f8da27058ff6e32d94bee4bc3a66feb10276c3e6",
+      "redactions": []
+    },
+    {
+      "path": "docs/getting-started/visual-invoke.md",
+      "sha256": "8f189c96a184952dade39b749e5e263e5eb85427db4d3ef02863c7a5b4a0a44c",
+      "redactions": []
+    },
+    {
+      "path": "docs/reference/common-parameters.md",
+      "sha256": "f59a1ca4d66b108ec089f00a42e0f84e06892365a5ed73d9125c526190733d04",
+      "redactions": []
+    },
+    {
+      "path": "docs/reference/error-codes.md",
+      "sha256": "0af189fd3c1c6207cf3e8a01a6f6c3adb9900aa656a7055b7196a145d0f857c9",
+      "redactions": []
+    },
+    {
+      "path": "docs/reference/response-envelope.md",
+      "sha256": "ca406e1c7c6944964d612e6eb6700ad2e758911ee34a5783d7cec41d61a95e4e",
+      "redactions": []
+    },
+    {
+      "path": "docs/reference/capabilities.md",
+      "sha256": "03b527d85f802fc673b1824dc3a779c6623956b52885bf5a1803b10299eb6638",
+      "redactions": []
+    },
+    {
+      "path": "docs/explanation/architecture.md",
+      "sha256": "ae84f2aaed299a34f8b117b2b43b0edba5f4c24ac72e37c2e036f6c071bde561",
+      "redactions": []
+    },
+    {
+      "path": "docs/explanation/compliance.md",
+      "sha256": "59780edc6efb3956986dcb61403e17c26556007c3666f549b19c763017bdf229",
+      "redactions": []
+    },
+    {
+      "path": "docs/explanation/contract-first.md",
+      "sha256": "d30408f28005385fad4cbaacad5c0476843db8a4cfb89ff9d33ccec8fdb4d727",
+      "redactions": []
+    },
+    {
+      "path": "docs/explanation/verify-flow.md",
+      "sha256": "b79e187f8f78c6588b64688a78e795fd528bcedcae611e67ce705675ead18497",
+      "redactions": []
+    },
+    {
+      "path": "docs/explanation/verify-sources.md",
+      "sha256": "1173a0faab60aa20da52966fbfdb9632bc01881c5c8189731cdfaa69f2df3053",
+      "redactions": []
+    },
+    {
+      "path": "docs/explanation/vlm-strategy.md",
+      "sha256": "503aaacc4ba659be7b7b475f2fe34402b92da89b0eeaf44396046050de8108e2",
+      "redactions": []
+    },
+    {
+      "path": "STANDARD.md",
+      "sha256": "fe011414ed9127d2c300f0358f504c2647562d807f990a73642374fba45d2813",
+      "redactions": []
+    },
+    {
+      "path": "README.md",
+      "sha256": "b5e86ffb05b5cf389213c7280b65c5edbc5ae7666b1caafa2764ab52eee4e898",
+      "redactions": []
+    }
+  ]
+}

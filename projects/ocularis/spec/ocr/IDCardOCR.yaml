@@ -1,0 +1,124 @@
+Action: IDCardOCR
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: ocr
+Tier: A
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 身份证识别
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+  - Name: CardSide
+    Type: String
+    Required: false
+    Description: FRONT 人像面，BACK 国徽面
+    Enum:
+      - FRONT
+      - BACK
+Output:
+  - Name: Name
+    Type: String
+    Required: false
+  - Name: Sex
+    Type: String
+    Required: false
+  - Name: Nation
+    Type: String
+    Required: false
+  - Name: Birth
+    Type: String
+    Required: false
+  - Name: Address
+    Type: String
+    Required: false
+  - Name: IdNum
+    Type: String
+    Required: false
+  - Name: Authority
+    Type: String
+    Required: false
+  - Name: ValidDate
+    Type: String
+    Required: false
+  - Name: AdvancedInfo
+    Type: String
+    Required: false
+  - Name: ReflectDetailInfos
+    Type: "Array<ReflectDetailInfo>"
+    Required: false
+Structures: {}
+Metadata:
+  Summary: 大陆身份证识别（正反面），返回姓名、身份证号、住址等字段
+  Audience:
+  - 实名认证开发者
+  Value: 身份证字段自动录入，身份证号校验位校验
+  Scenarios:
+  - 实名认证信息预填
+  - 证件 OCR 与人工复核
+  Limitations:
+  - 仅识别不鉴伪，权威核验请用 audit 类接口
+  - 正反面需分别传入 CardSide
+  RelatedActions:
+  - MLIDPassportOCR
+  - RecognizeValidIDCardOCR
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+    CardSide: FRONT
+  Response:
+    Name: ''
+    Sex: ''
+    Nation: ''
+    Birth: ''
+    Address: ''
+    IdNum: ''
+    Authority: ''
+    ValidDate: ''
+    AdvancedInfo: ''
+    ReflectDetailInfos: []
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

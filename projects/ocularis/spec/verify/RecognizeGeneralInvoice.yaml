@@ -1,0 +1,105 @@
+Action: RecognizeGeneralInvoice
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: verify
+Tier: A
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 通用票据识别（高级版），文件到字段。
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+Output:
+  - Name: InvoiceInfos
+    Type: "Array<InvoiceInfo>"
+    Required: false
+  - Name: Language
+    Type: String
+    Required: false
+Structures:
+  InvoiceInfo:
+    - Name: InvoiceCode
+      Type: String
+      Required: false
+    - Name: InvoiceNo
+      Type: String
+      Required: false
+    - Name: InvoiceDate
+      Type: String
+      Required: false
+    - Name: TotalAmount
+      Type: String
+      Required: false
+    - Name: CheckCode
+      Type: String
+      Required: false
+    - Name: Kind
+      Type: String
+      Required: false
+Metadata:
+  Summary: 通用票据识别（高级版），文件到字段
+  Audience:
+  - 财务系统开发者
+  - 风控运营
+  Value: 票据识别或验真，输出结构化票面字段
+  Scenarios:
+  - 票据录入
+  - 发票验真
+  Limitations:
+  - 同票每日 5 次限查
+  - 验真依赖税局官方源可用
+  RelatedActions:
+  - BankSlipOCR
+  - CancelVatInvoiceVerifyJob
+  - DescribeVatInvoiceVerifyJob
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+  Response:
+    InvoiceInfos: []
+    Language: zh
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

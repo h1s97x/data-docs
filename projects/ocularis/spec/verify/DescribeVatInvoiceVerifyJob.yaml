@@ -1,0 +1,216 @@
+Action: DescribeVatInvoiceVerifyJob
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: verify
+Tier: A
+FrequencyLimit: 20
+Implemented: true
+Extension: true
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 异步核验任务进度与逐条结果（扩展能力）。
+Input:
+  - Name: JobId
+    Type: String
+    Required: true
+    Description: 任务 ID
+Output:
+  - Name: JobId
+    Type: String
+    Required: false
+  - Name: Status
+    Type: String
+    Required: false
+    Enum:
+      - PENDING
+      - RUNNING
+      - SUCCEEDED
+      - FAILED
+      - CANCELED
+  - Name: Total
+    Type: Integer
+    Required: false
+  - Name: Completed
+    Type: Integer
+    Required: false
+  - Name: Failed
+    Type: Integer
+    Required: false
+  - Name: Results
+    Type: "Array<BatchVerifyItemResult>"
+    Required: false
+  - Name: Error
+    Type: Error
+    Required: false
+Structures:
+  BatchVerifyItemResult:
+    - Name: Index
+      Type: Integer
+      Required: false
+    - Name: Success
+      Type: Boolean
+      Required: false
+    - Name: Result
+      Type: VatInvoiceVerifyNewResponse
+      Required: false
+    - Name: Error
+      Type: Error
+      Required: false
+    - Name: RequestId
+      Type: String
+      Required: false
+  VatInvoice:
+    - Name: InvoiceCode
+      Type: String
+      Required: false
+    - Name: InvoiceNo
+      Type: String
+      Required: false
+    - Name: InvoiceDate
+      Type: String
+      Required: false
+    - Name: InvoiceType
+      Type: String
+      Required: false
+    - Name: TotalAmount
+      Type: String
+      Required: false
+    - Name: TaxAmount
+      Type: String
+      Required: false
+    - Name: PurchaserName
+      Type: String
+      Required: false
+    - Name: PurchaserTaxCode
+      Type: String
+      Required: false
+    - Name: SellerName
+      Type: String
+      Required: false
+    - Name: SellerTaxCode
+      Type: String
+      Required: false
+  VehicleInvoiceInfo:
+    - Name: VehicleType
+      Type: String
+      Required: false
+    - Name: PlateNo
+      Type: String
+      Required: false
+    - Name: EngineNo
+      Type: String
+      Required: false
+    - Name: Vin
+      Type: String
+      Required: false
+  UsedVehicleInvoiceInfo:
+    - Name: VehicleType
+      Type: String
+      Required: false
+    - Name: PlateNo
+      Type: String
+      Required: false
+    - Name: EngineNo
+      Type: String
+      Required: false
+    - Name: Vin
+      Type: String
+      Required: false
+  PassInvoiceInfo:
+    - Name: InvoiceNo
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  ElectronicTrainTicket:
+    - Name: TicketNo
+      Type: String
+      Required: false
+    - Name: PassengerName
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  ElectronicAirTransport:
+    - Name: TicketNo
+      Type: String
+      Required: false
+    - Name: PassengerName
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  FinancialBill:
+    - Name: BillNo
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  Coordinate:
+    - Name: X
+      Type: Integer
+      Required: false
+    - Name: Y
+      Type: Integer
+      Required: false
+  Visual:
+    - Name: PngData
+      Type: String
+      Required: false
+    - Name: PdfData
+      Type: String
+      Required: false
+Metadata:
+  Summary: 异步核验任务进度与逐条结果（扩展能力）
+  Audience:
+  - 财务系统开发者
+  - 风控运营
+  Value: 票据识别或验真，输出结构化票面字段
+  Scenarios:
+  - 票据录入
+  - 发票验真
+  Limitations:
+  - 同票每日 5 次限查
+  - 验真依赖税局官方源可用
+  RelatedActions:
+  - BankSlipOCR
+  - CancelVatInvoiceVerifyJob
+  - DescribeVatInvoiceVerifyJobArchive
+Example:
+  Request:
+    JobId: job-20261209-000001
+  Response:
+    JobId: job-20261209-000001
+    Status: SUCCEEDED
+    Total: 0
+    Completed: 0
+    Failed: 0
+    Results: []
+    Error: {}
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

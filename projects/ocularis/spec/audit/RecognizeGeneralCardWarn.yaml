@@ -1,0 +1,91 @@
+Action: RecognizeGeneralCardWarn
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: audit
+Tier: E
+FrequencyLimit: 20
+Implemented: false
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 通用卡证鉴伪；需外部权威数据源，默认未开通。
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+  - Name: Source
+    Type: String
+    Required: false
+    Extension: true
+    Default: 未配置
+Output:
+  - Name: Result
+    Type: Object
+    Required: false
+  - Name: RiskLevel
+    Type: String
+    Required: false
+Structures: {}
+Metadata:
+  Summary: 通用卡证鉴伪（未开通），需外部权威数据源
+  Audience:
+  - 风控运营
+  Value: 对卡证图片给出真伪风险提示
+  Scenarios:
+  - 实名认证风险初筛
+  - 卡证材料审核
+  Limitations:
+  - 需外部鉴伪数据源，默认未开通
+  - 调用返回 UnOpenError
+  RelatedActions:
+  - VerifyGeneralCardWarn
+  - RecognizeValidIDCardOCR
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+    Source: tax-official
+  Response:
+    Result: {}
+    RiskLevel: LOW
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError
+  - FailedOperation.UnOpenError

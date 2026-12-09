@@ -1,0 +1,131 @@
+Action: RetryVatInvoiceVerifyJobItem
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: verify
+Tier: A
+FrequencyLimit: 20
+Implemented: true
+Extension: true
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 验证码回传重试单条（扩展能力）。
+Input:
+  - Name: JobId
+    Type: String
+    Required: true
+    Description: 任务 ID
+  - Name: Index
+    Type: Integer
+    Required: true
+  - Name: CaptchaCode
+    Type: String
+    Required: true
+Output:
+  - Name: JobId
+    Type: String
+    Required: false
+  - Name: Index
+    Type: Integer
+    Required: false
+  - Name: Status
+    Type: String
+    Required: false
+Structures:
+  TextDetection:
+    - Name: DetectedText
+      Type: String
+      Required: false
+    - Name: Confidence
+      Type: Number
+      Required: false
+      Description: 量程 0 至 100
+    - Name: Polygon
+      Type: "Array<Coord>"
+      Required: false
+    - Name: ItemPolygon
+      Type: ItemPolygon
+      Required: false
+    - Name: AdvancedInfo
+      Type: String
+      Required: false
+    - Name: Words
+      Type: "Array<WordInfo>"
+      Required: false
+  ItemPolygon:
+    - Name: X
+      Type: Integer
+      Required: false
+    - Name: Y
+      Type: Integer
+      Required: false
+    - Name: Width
+      Type: Integer
+      Required: false
+    - Name: Height
+      Type: Integer
+      Required: false
+  WordInfo:
+    - Name: DetectedText
+      Type: String
+      Required: false
+    - Name: Confidence
+      Type: Number
+      Required: false
+    - Name: Polygon
+      Type: "Array<Coord>"
+      Required: false
+  Coord:
+    - Name: X
+      Type: Integer
+      Required: false
+    - Name: Y
+      Type: Integer
+      Required: false
+Metadata:
+  Summary: 验证码回传重试单条（扩展能力）
+  Audience:
+  - 财务系统开发者
+  - 风控运营
+  Value: 票据识别或验真，输出结构化票面字段
+  Scenarios:
+  - 票据录入
+  - 发票验真
+  Limitations:
+  - 同票每日 5 次限查
+  - 验真依赖税局官方源可用
+  RelatedActions:
+  - BankSlipOCR
+  - CancelVatInvoiceVerifyJob
+  - DescribeVatInvoiceVerifyJob
+Example:
+  Request:
+    JobId: job-20261209-000001
+    Index: 0
+    CaptchaCode: ''
+  Response:
+    JobId: job-20261209-000001
+    Index: 0
+    Status: SUCCEEDED
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

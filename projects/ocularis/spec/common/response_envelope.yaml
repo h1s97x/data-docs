@@ -1,0 +1,22 @@
+Root: Response
+HTTPStatusOnBusinessError: 200
+Fields:
+  - Name: RequestId
+    Type: String
+    AlwaysPresent: true
+    Description: 请求追踪 ID
+  - Name: Error
+    Type: Error
+    AlwaysPresent: false
+    Description: 仅失败时返回
+Error:
+  Fields:
+    - Name: Code
+      Type: String
+    - Name: Message
+      Type: String
+      Description: reason 与 hint 拼入本字段
+CapabilityEnvelope:
+  Implemented: capabilities 端点区分已实现与未实现（UnOpenError）
+  CaptchaSolver: capabilities 端点暴露当前生效的验证码求解器
+  VerifySource: capabilities 端点暴露当前核验来源

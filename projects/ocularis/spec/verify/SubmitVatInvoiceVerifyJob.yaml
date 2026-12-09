@@ -1,0 +1,125 @@
+Action: SubmitVatInvoiceVerifyJob
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: verify
+Tier: A
+FrequencyLimit: 2
+Implemented: true
+Extension: true
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 批量与多票文件异步核验任务提交（扩展能力）。
+Input:
+  - Name: Invoices
+    Type: "Array<VerifyInvoiceItem>"
+    Required: false
+    Description: 发票字段列表
+  - Name: FileBase64
+    Type: String
+    Required: false
+    Description: 多票文件 Base64，≤50MB
+    Constraints:
+      MaxFileBytes: 52428800
+      Formats:
+        - PDF
+        - OFD
+        - XML
+        - PNG
+        - JPG
+  - Name: Concurrency
+    Type: Integer
+    Required: false
+    Description: 并发数
+    Default: 2
+  - Name: RetryCount
+    Type: Integer
+    Required: false
+    Description: 失败重试次数
+    Default: 0
+  - Name: Source
+    Type: String
+    Required: false
+    Description: 核验来源
+    Extension: true
+    Default: "tax-official"
+Output:
+  - Name: JobId
+    Type: String
+    Required: false
+Structures:
+  VerifyInvoiceItem:
+    - Name: InvoiceNo
+      Type: String
+      Required: true
+      Description: 发票号码，8 位或全电 20 位
+    - Name: InvoiceDate
+      Type: String
+      Required: true
+      Description: "开票日期，YYYY-MM-DD，默认不支持当天"
+    - Name: InvoiceCode
+      Type: String
+      Required: false
+      Description: 发票代码 10 或 12 位；全电为空
+    - Name: InvoiceKind
+      Type: String
+      Required: false
+      Description: 票种代码 01/02/03/04/08/10/11/14/15/16/32
+    - Name: CheckCode
+      Type: String
+      Required: false
+      Description: 校验码后 6 位，区块链后 5 位
+    - Name: Amount
+      Type: String
+      Required: false
+      Description: 专票不含税金额；全电为价税合计
+Metadata:
+  Summary: 批量发票核验任务提交（异步），返回 JobId
+  Audience:
+  - 财务系统开发者
+  Value: 支持多票与多票文件异步核验，避免同步等待
+  Scenarios:
+  - 月度批量发票验真
+  - 多页 PDF 合订票批量处理
+  Limitations:
+  - 任务队列为进程内存态，重启后任务丢失
+  - 并发数受频控限制
+  RelatedActions:
+  - DescribeVatInvoiceVerifyJob
+  - RetryVatInvoiceVerifyJobItem
+  - VatInvoiceVerifyNew
+Example:
+  Request:
+    Invoices:
+    - InvoiceNo: '12345678'
+      InvoiceDate: '2026-12-01'
+      InvoiceCode: '14403220921012345678'
+      TotalAmount: '100.00'
+    FileBase64: ''
+    Concurrency: 2
+    RetryCount: 1
+    Source: tax-official
+  Response:
+    JobId: job-20261209-000001
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

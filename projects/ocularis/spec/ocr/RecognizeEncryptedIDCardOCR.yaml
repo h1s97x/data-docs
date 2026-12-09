@@ -1,0 +1,79 @@
+Action: RecognizeEncryptedIDCardOCR
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: ocr
+Tier: B
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 身份证识别（安全加密版）；需外部安全资质，未配置时返回 UnOpenError
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+Output:
+  - Name: EncryptedData
+    Type: String
+    Required: false
+Structures: {}
+Metadata:
+  Summary: 身份证安全加密识别，返回加密数据
+  Audience:
+  - 有安全资质的实名认证场景
+  Value: 在具备安全资质时输出加密识别结果
+  Scenarios:
+  - 高安全等级实名认证
+  Limitations:
+  - 需外部安全资质与加密通道，未配置返回 UnOpenError
+  - 不伪造加密数据
+  RelatedActions:
+  - IDCardOCR
+  - RecognizeValidIDCardOCR
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+  Response:
+    EncryptedData: ''
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

@@ -1,0 +1,87 @@
+Action: RecognizeDiagnosisReportOCR
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: doc
+Tier: C
+FrequencyLimit: 20
+Implemented: true
+Extension: true
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-09"
+Method: POST
+Path: /
+Description: 医疗诊断书结构化识别（自有扩展能力，依赖外部 VLM）。
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+  - Name: SchemaId
+    Type: String
+    Required: false
+    Description: 自定义输出结构模板 ID
+Output:
+  - Name: Result
+    Type: Object
+    Required: false
+    Description: 结构化字段（患者、诊断结论、检查项目、医生、日期等）
+Structures: {}
+Metadata:
+  Summary: 医疗诊断书结构化识别（自有扩展能力，依赖外部 VLM）
+  Audience:
+  - 文档处理开发者
+  Value: 把非结构化文档解析或抽取成结构化结果
+  Scenarios:
+  - 文档数字化
+  - 关键信息抽取
+  Limitations:
+  - 依赖外部 VLM 端点，未配置返回 UnOpenError
+  - 抽取结果建议人工复核
+  RelatedActions:
+  - CropEnhanceImageOCR
+  - DescribeExtractDocAgentJob
+  - DescribeMarkEssayAgentJob
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+    SchemaId: default
+  Response:
+    Result: {}
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

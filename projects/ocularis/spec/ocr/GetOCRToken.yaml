@@ -1,0 +1,60 @@
+Action: GetOCRToken
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: other
+Tier: F
+FrequencyLimit: 20
+Implemented: false
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 腾讯云自身架构产物，本项目不适用，契约保留并标注。
+Input:
+  - Name: Token
+    Type: String
+    Required: false
+Output:
+  - Name: Result
+    Type: Object
+    Required: false
+Structures: {}
+Metadata:
+  Summary: 腾讯云架构专属接口，本项目不适用
+  Audience:
+  - 迁移评估者
+  Value: 契约保留仅为 API 3.0 接口面兼容
+  Scenarios:
+  - 接口清单对照
+  Limitations:
+  - 腾讯云自身架构产物，本项目无对应实现
+  - 调用返回 UnOpenError
+  RelatedActions:
+  - GetOCRResult
+Example:
+  Request:
+    Token: ''
+  Response:
+    Result: {}
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

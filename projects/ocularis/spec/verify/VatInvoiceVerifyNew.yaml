@@ -1,0 +1,297 @@
+Action: VatInvoiceVerifyNew
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: verify
+Tier: A
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/api/436/47678"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: "增值税发票核验（新版）；输入为票面字段而非图片，默认来源 tax-official。"
+Input:
+  - Name: InvoiceNo
+    Type: String
+    Required: true
+    Description: 发票号码，8 位或全电 20 位
+  - Name: InvoiceDate
+    Type: String
+    Required: true
+    Description: "开票日期，YYYY-MM-DD，默认不支持当天"
+  - Name: InvoiceCode
+    Type: String
+    Required: false
+    Description: 发票代码 10 或 12 位；全电为空
+  - Name: InvoiceKind
+    Type: String
+    Required: false
+    Description: 票种代码 01/02/03/04/08/10/11/14/15/16/32
+  - Name: CheckCode
+    Type: String
+    Required: false
+    Description: 校验码后 6 位，区块链后 5 位
+  - Name: Amount
+    Type: String
+    Required: false
+    Description: 专票不含税金额；全电为价税合计
+  - Name: RegionCode
+    Type: String
+    Required: false
+    Description: 通用机打电子发票必填，广东 4400 / 浙江 3300
+  - Name: SellerTaxCode
+    Type: String
+    Required: false
+    Description: 通用机打电子发票与区块链发票必填
+  - Name: EnableCommonElectronic
+    Type: Boolean
+    Required: false
+    Description: 是否开启通用机打电子发票
+    Default: false
+  - Name: EnableTodayInvoice
+    Type: Boolean
+    Required: false
+    Description: 是否允许查验当日发票
+    Default: false
+  - Name: Source
+    Type: String
+    Required: false
+    Description: 核验来源
+    Extension: true
+    Default: "tax-official"
+    Enum:
+      - "tax-official"
+      - "tencent-verify"
+      - aisino
+      - baiwang
+Output:
+  - Name: Invoice
+    Type: VatInvoice
+    Required: false
+    Description: 发票基础要素
+  - Name: VehicleInvoiceInfo
+    Type: VehicleInvoiceInfo
+    Required: false
+  - Name: UsedVehicleInvoiceInfo
+    Type: UsedVehicleInvoiceInfo
+    Required: false
+  - Name: PassInvoiceInfoList
+    Type: "Array<PassInvoiceInfo>"
+    Required: false
+  - Name: ElectronicTrainTicket
+    Type: ElectronicTrainTicket
+    Required: false
+  - Name: ElectronicAirTransport
+    Type: ElectronicAirTransport
+    Required: false
+  - Name: FinancialBill
+    Type: FinancialBill
+    Required: false
+  - Name: Status
+    Type: String
+    Required: false
+    Extension: true
+  - Name: StatusDesc
+    Type: String
+    Required: false
+    Extension: true
+  - Name: Verified
+    Type: Boolean
+    Required: false
+    Extension: true
+  - Name: Source
+    Type: String
+    Required: false
+    Extension: true
+  - Name: VerifiedAt
+    Type: String
+    Required: false
+    Extension: true
+  - Name: Visual
+    Type: Object
+    Required: false
+    Extension: true
+Structures:
+  VatInvoice:
+    - Name: InvoiceCode
+      Type: String
+      Required: false
+    - Name: InvoiceNo
+      Type: String
+      Required: false
+    - Name: InvoiceDate
+      Type: String
+      Required: false
+    - Name: InvoiceType
+      Type: String
+      Required: false
+    - Name: TotalAmount
+      Type: String
+      Required: false
+    - Name: TaxAmount
+      Type: String
+      Required: false
+    - Name: PurchaserName
+      Type: String
+      Required: false
+    - Name: PurchaserTaxCode
+      Type: String
+      Required: false
+    - Name: SellerName
+      Type: String
+      Required: false
+    - Name: SellerTaxCode
+      Type: String
+      Required: false
+  VehicleInvoiceInfo:
+    - Name: VehicleType
+      Type: String
+      Required: false
+    - Name: PlateNo
+      Type: String
+      Required: false
+    - Name: EngineNo
+      Type: String
+      Required: false
+    - Name: Vin
+      Type: String
+      Required: false
+  UsedVehicleInvoiceInfo:
+    - Name: VehicleType
+      Type: String
+      Required: false
+    - Name: PlateNo
+      Type: String
+      Required: false
+    - Name: EngineNo
+      Type: String
+      Required: false
+    - Name: Vin
+      Type: String
+      Required: false
+  PassInvoiceInfo:
+    - Name: InvoiceNo
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  ElectronicTrainTicket:
+    - Name: TicketNo
+      Type: String
+      Required: false
+    - Name: PassengerName
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  ElectronicAirTransport:
+    - Name: TicketNo
+      Type: String
+      Required: false
+    - Name: PassengerName
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  FinancialBill:
+    - Name: BillNo
+      Type: String
+      Required: false
+    - Name: Amount
+      Type: String
+      Required: false
+  Coordinate:
+    - Name: X
+      Type: Integer
+      Required: false
+    - Name: Y
+      Type: Integer
+      Required: false
+  Visual:
+    - Name: PngData
+      Type: String
+      Required: false
+    - Name: PdfData
+      Type: String
+      Required: false
+Metadata:
+  Summary: 增值税发票核验（新版），输入票面字段而非图片
+  Audience:
+  - 财务系统开发者
+  Value: 对接税局官方源核验收票面真伪，返回核验状态与来源
+  Scenarios:
+  - 报销系统发票验真
+  - 财务入账前自动核验
+  Limitations:
+  - 默认来源 tax-official，依赖税局平台可用
+  - 同一发票每天 5 次限查
+  - 需先 OCR 或从票面录入字段
+  RelatedActions:
+  - VatInvoiceOCR
+  - RecognizeGeneralInvoice
+  - SubmitVatInvoiceVerifyJob
+Example:
+  Request:
+    InvoiceNo: '12345678'
+    InvoiceDate: '2026-12-01'
+    InvoiceCode: '14403220921012345678'
+    InvoiceKind: '1'
+    CheckCode: '1234567890'
+    Amount: '100.00'
+    RegionCode: '110000'
+    SellerTaxCode: 91110108MA01ABCD2X
+    EnableCommonElectronic: true
+    EnableTodayInvoice: false
+    Source: tax-official
+  Response:
+    Invoice: ''
+    VehicleInvoiceInfo: ''
+    UsedVehicleInvoiceInfo: ''
+    PassInvoiceInfoList: []
+    ElectronicTrainTicket: ''
+    ElectronicAirTransport: ''
+    FinancialBill: ''
+    Status: SUCCEEDED
+    StatusDesc: 查验通过
+    Verified: true
+    Source: ''
+    VerifiedAt: '2026-12-09T10:00:00Z'
+    Visual: {}
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError
+  - ResourceNotFound.NoInvoice
+  - ResourceNotFound.NotSupportCurrentInvoiceQuery
+  - FailedOperation.CountLimitError
+  - FailedOperation.InvoiceMismatch
+  - FailedOperation.CaptchaRequired
+  - FailedOperation.InvoiceVoided
+  - FailedOperation.InvoiceRedLettered
+  - FailedOperation.InvoicePartiallyRedLettered
+  - ResourceUnavailable.TaxNetworkError
+  - InvalidParameterValue.TicketCodeParameterValueLimit
+  - InvalidParameterValue.TicketDateParameterValueLimit
+  - InvalidParameterValue.TicketSnParameterValueLimit
+  - InvalidParameterValue.PriceOrVerificationParameterValueLimit

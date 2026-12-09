@@ -1,0 +1,77 @@
+Action: GenerateTextEmbedding
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: doc
+Tier: D
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 向量与重排能力，先契约占位，需单独选 embedding 与 reranker。
+Input:
+  - Name: Text
+    Type: String
+    Required: false
+  - Name: Texts
+    Type: "Array<String>"
+    Required: false
+Output:
+  - Name: Embedding
+    Type: "Array<Number>"
+    Required: false
+  - Name: Scores
+    Type: "Array<Number>"
+    Required: false
+Structures: {}
+Metadata:
+  Summary: 文本向量化，输出 embedding 与相似度分数
+  Audience:
+  - RAG 应用开发者
+  Value: 为检索增强生成提供本地可控的文本向量入口
+  Scenarios:
+  - 文档切片向量化
+  - 语义去重与相似检索
+  Limitations:
+  - 依赖外部 embedding 端点，未配置返回 UnOpenError
+  - 不内置模型权重
+  RelatedActions:
+  - GenerateVLEmbedding
+  - RunRerank
+Example:
+  Request:
+    Text: 示例文本
+    Texts:
+    - 示例文本一
+    - 示例文本二
+  Response:
+    Embedding:
+    - 0.1
+    - 0.2
+    - 0.3
+    Scores:
+    - 0.95
+    - 0.8
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

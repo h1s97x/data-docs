@@ -1,0 +1,171 @@
+HTTPStatusOnBusinessError: 200
+Note: 由旧错误码目录迁移：去掉 http_status，新增 retryable；reason/hint 拼入 Message。
+Codes:
+  AuthFailure.SignatureFailure:
+    Category: AuthFailure
+    Retryable: false
+    Description: 签名校验失败
+  AuthFailure.SignatureExpire:
+    Category: AuthFailure
+    Retryable: false
+    Description: 签名过期
+  AuthFailure.SecretIdNotFound:
+    Category: AuthFailure
+    Retryable: false
+    Description: SecretId 不存在
+  AuthFailure.InvalidAuthorization:
+    Category: AuthFailure
+    Retryable: false
+    Description: Authorization 格式不合法
+  AuthFailure.InvalidSecretId:
+    Category: AuthFailure
+    Retryable: false
+    Description: SecretId 非法
+  AuthFailure.UnauthorizedOperation:
+    Category: AuthFailure
+    Retryable: false
+    Description: 租户无权调用该 Action
+  InvalidParameterValue.UnsupportedAction:
+    Category: InvalidParameterValue
+    Retryable: false
+    Description: "X-TC-Action 不受支持"
+  InvalidParameterValue.UnsupportedVersion:
+    Category: InvalidParameterValue
+    Retryable: false
+    Description: "X-TC-Version 不受支持"
+  InvalidParameterValue.InvalidParameterValueLimit:
+    Category: InvalidParameterValue
+    Retryable: false
+    Description: 参数值错误
+  InvalidParameter.ConfigFormatError:
+    Category: InvalidParameter
+    Retryable: false
+    Description: Config 不是合法 JSON
+  FailedOperation.DownLoadError:
+    Category: FailedOperation
+    Retryable: true
+    Description: 文件下载失败
+  FailedOperation.EmptyImageError:
+    Category: FailedOperation
+    Retryable: false
+    Description: 图片内容为空
+  FailedOperation.ImageDecodeFailed:
+    Category: FailedOperation
+    Retryable: false
+    Description: 图片解码失败
+  FailedOperation.ImageNoText:
+    Category: FailedOperation
+    Retryable: false
+    Description: 未检测到文本
+  FailedOperation.EngineRecognizeTimeout:
+    Category: FailedOperation
+    Retryable: true
+    Description: 引擎识别超时
+  FailedOperation.OcrFailed:
+    Category: FailedOperation
+    Retryable: true
+    Description: OCR 识别失败
+  FailedOperation.UnOpenError:
+    Category: FailedOperation
+    Retryable: false
+    Description: 服务未开通（含未实现能力与未配置外部源）
+  FailedOperation.UnKnowError:
+    Category: FailedOperation
+    Retryable: true
+    Description: 未知错误
+  FailedOperation.NoInvoice:
+    Category: FailedOperation
+    Retryable: false
+    Description: 发票不存在
+  FailedOperation.InvoiceMismatch:
+    Category: FailedOperation
+    Retryable: false
+    Description: 发票查验不一致
+  FailedOperation.CountLimitError:
+    Category: FailedOperation
+    Retryable: false
+    Description: 当日查验次数已达上限
+  FailedOperation.CaptchaRequired:
+    Category: FailedOperation
+    Retryable: false
+    Description: 需要验证码
+  FailedOperation.InvoiceVoided:
+    Category: FailedOperation
+    Retryable: false
+    Description: 发票已作废
+  FailedOperation.InvoiceRedLettered:
+    Category: FailedOperation
+    Retryable: false
+    Description: 发票已全额红冲
+  FailedOperation.InvoicePartiallyRedLettered:
+    Category: FailedOperation
+    Retryable: false
+    Description: 发票已部分红冲
+  FailedOperation.TaxNetworkError:
+    Category: FailedOperation
+    Retryable: true
+    Description: 税务局网络异常
+  FailedOperation.ImageSizeTooLarge:
+    Category: FailedOperation
+    Retryable: false
+    Description: 图片尺寸过大
+  FailedOperation.UnKnowFileTypeError:
+    Category: FailedOperation
+    Retryable: false
+    Description: 未知文件类型
+  FailedOperation.PDFParseFailed:
+    Category: FailedOperation
+    Retryable: false
+    Description: PDF 解析失败
+  FailedOperation.JobStateError:
+    Category: FailedOperation
+    Retryable: false
+    Description: 任务状态不允许该操作
+  LimitExceeded.TooLargeFileError:
+    Category: LimitExceeded
+    Retryable: false
+    Description: 文件内容太大
+  LimitExceeded.RequestLimitExceeded:
+    Category: LimitExceeded
+    Retryable: true
+    Description: 请求频率超限
+  LimitExceeded.QuotaExceeded:
+    Category: LimitExceeded
+    Retryable: false
+    Description: 租户配额耗尽
+  ResourceUnavailable.InternalError:
+    Category: ResourceUnavailable
+    Retryable: true
+    Description: 服务内部错误
+  ResourceNotFound.NoInvoice:
+    Category: ResourceNotFound
+    Retryable: false
+    Description: 发票不存在
+  ResourceNotFound.JobNotFound:
+    Category: ResourceNotFound
+    Retryable: false
+    Description: 任务不存在
+  ResourceNotFound.NotSupportCurrentInvoiceQuery:
+    Category: ResourceNotFound
+    Retryable: false
+    Description: 不支持当日发票查询
+  ResourceNotFound.SchemaNotFound:
+    Category: ResourceNotFound
+    Retryable: false
+    Description: schemaId 不存在
+  ResourceNotFound.NoAreaCode:
+    Category: ResourceNotFound
+    Retryable: false
+    Description: 地区编码不存在
+  ResourcesSoldOut.ChargeStatusException:
+    Category: ResourcesSoldOut
+    Retryable: false
+    Description: 计费状态异常
+  ResourceUnavailable.InArrears:
+    Category: ResourceUnavailable
+    Retryable: false
+    Description: 账号欠费
+  ResourceUnavailable.ResourcePackageRunOut:
+    Category: ResourceUnavailable
+    Retryable: false
+    Description: 资源包耗尽

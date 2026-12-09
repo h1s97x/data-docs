@@ -1,0 +1,134 @@
+Action: DriverLicenseOCR
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: ocr
+Tier: A
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 驾驶证识别
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+Output:
+  - Name: Name
+    Type: String
+    Required: false
+  - Name: Sex
+    Type: String
+    Required: false
+  - Name: Nationality
+    Type: String
+    Required: false
+  - Name: DateOfBirth
+    Type: String
+    Required: false
+  - Name: Address
+    Type: String
+    Required: false
+  - Name: IDCardNo
+    Type: String
+    Required: false
+  - Name: DriverLicenseNo
+    Type: String
+    Required: false
+  - Name: Class
+    Type: String
+    Required: false
+  - Name: ValidFrom
+    Type: String
+    Required: false
+  - Name: ValidTo
+    Type: String
+    Required: false
+  - Name: FieldMeta
+    Type: Array<FieldMeta>
+    Required: false
+    Description: 各字段的置信度与校验结果
+Structures:
+  FieldMeta:
+    - Name: Name
+      Type: String
+      Required: false
+      Description: 字段名
+    - Name: Confidence
+      Type: Number
+      Required: false
+      Description: 字段抽取置信度，0 至 1
+    - Name: Validation
+      Type: String
+      Required: false
+      Description: 校验结果，PASS / FAIL / UNCHECKABLE；无校验器时为空
+Metadata:
+  Summary: 驾驶证识别
+  Audience:
+  - 开发者
+  Value: 把图片上的文字识别为可编辑文本或结构化字段
+  Scenarios:
+  - 表单录入
+  - 证件字段提取
+  Limitations:
+  - 识别结果受图片质量影响
+  - 字段级置信度见 FieldMeta
+  RelatedActions:
+  - BankCardOCR
+  - BizLicenseOCR
+  - BusinessCardOCR
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+  Response:
+    Name: ''
+    Sex: ''
+    Nationality: ''
+    DateOfBirth: ''
+    Address: ''
+    IDCardNo: ''
+    DriverLicenseNo: ''
+    Class: ''
+    ValidFrom: ''
+    ValidTo: ''
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

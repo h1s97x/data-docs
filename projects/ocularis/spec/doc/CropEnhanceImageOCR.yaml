@@ -1,0 +1,82 @@
+Action: CropEnhanceImageOCR
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: doc
+Tier: C
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: CropEnhanceImageOCR，契约字段对齐腾讯云公开接口。
+Input:
+  - Name: ImageBase64
+    Type: String
+    Required: false
+    Description: 图片 Base64，编码后不超过 10M
+    Constraints:
+      MaxBase64Bytes: 10485760
+      Formats:
+        - PNG
+        - JPG
+        - JPEG
+        - BMP
+        - PDF
+  - Name: ImageUrl
+    Type: String
+    Required: false
+    Description: 图片 URL；与 ImageBase64 同时存在时以本字段为准
+    Constraints:
+      DownloadTimeoutSeconds: 3
+      AllowedSchemes:
+        - https
+Output:
+  - Name: Result
+    Type: Object
+    Required: false
+    Description: 结构化解析结果
+Structures: {}
+Metadata:
+  Summary: CropEnhanceImageOCR，契约字段对齐腾讯云公开接口
+  Audience:
+  - 文档处理开发者
+  Value: 把非结构化文档解析或抽取成结构化结果
+  Scenarios:
+  - 文档数字化
+  - 关键信息抽取
+  Limitations:
+  - 依赖外部 VLM 端点，未配置返回 UnOpenError
+  - 抽取结果建议人工复核
+  RelatedActions:
+  - DescribeExtractDocAgentJob
+  - DescribeMarkEssayAgentJob
+  - DescribeMultimodalDocParseJob
+Example:
+  Request:
+    ImageBase64: ''
+    ImageUrl: https://example.com/sample.png
+  Response:
+    Result: {}
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

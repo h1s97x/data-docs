@@ -1,0 +1,78 @@
+Action: GenerateVLEmbedding
+Version: "2026-12-01"
+Service: ocularis
+Endpoint: ocularis.local
+Category: doc
+Tier: D
+FrequencyLimit: 20
+Implemented: true
+Extension: false
+Legacy: false
+Reference: "https://cloud.tencent.com/document/product/866/33515"
+FetchDate: "2026-12-08"
+Method: POST
+Path: /
+Description: 向量与重排能力，先契约占位，需单独选 embedding 与 reranker。
+Input:
+  - Name: Text
+    Type: String
+    Required: false
+  - Name: Texts
+    Type: "Array<String>"
+    Required: false
+Output:
+  - Name: Embedding
+    Type: "Array<Number>"
+    Required: false
+  - Name: Scores
+    Type: "Array<Number>"
+    Required: false
+Structures: {}
+Metadata:
+  Summary: 向量与重排能力，先契约占位，需单独选 embedding 与 reranker
+  Audience:
+  - 文档处理开发者
+  Value: 把非结构化文档解析或抽取成结构化结果
+  Scenarios:
+  - 文档数字化
+  - 关键信息抽取
+  Limitations:
+  - 依赖外部 VLM 端点，未配置返回 UnOpenError
+  - 抽取结果建议人工复核
+  RelatedActions:
+  - CropEnhanceImageOCR
+  - DescribeExtractDocAgentJob
+  - DescribeMarkEssayAgentJob
+Example:
+  Request:
+    Text: 示例文本
+    Texts:
+    - 示例文本一
+    - 示例文本二
+  Response:
+    Embedding:
+    - 0.1
+    - 0.2
+    - 0.3
+    Scores:
+    - 0.95
+    - 0.8
+ErrorCodes:
+  - AuthFailure.InvalidAuthorization
+  - AuthFailure.InvalidSecretId
+  - AuthFailure.SecretIdNotFound
+  - AuthFailure.SignatureExpire
+  - AuthFailure.SignatureFailure
+  - InvalidParameterValue.UnsupportedAction
+  - InvalidParameterValue.InvalidParameterValueLimit
+  - FailedOperation.DownLoadError
+  - FailedOperation.EmptyImageError
+  - FailedOperation.ImageDecodeFailed
+  - FailedOperation.EngineRecognizeTimeout
+  - FailedOperation.OcrFailed
+  - FailedOperation.UnOpenError
+  - FailedOperation.UnKnowError
+  - LimitExceeded.TooLargeFileError
+  - LimitExceeded.RequestLimitExceeded
+  - LimitExceeded.QuotaExceeded
+  - ResourceUnavailable.InternalError

@@ -1,0 +1,49 @@
+Service: ocularis
+Version: "2026-12-01"
+Endpoint: ocularis.local
+EndpointEnv: OCULARIS_ENDPOINT
+Protocol: https
+Request:
+  Method: POST
+  Path: /
+  ContentType: application/json
+  MaxBodyBytes: 52428800
+Headers:
+  - Name: "X-TC-Action"
+    Required: true
+    Type: String
+    Description: "Action 名称，取自 spec/{verify,ocr,doc,audit}/*.yaml"
+  - Name: "X-TC-Version"
+    Required: true
+    Type: String
+    Description: "API 版本，固定 2026-12-01"
+  - Name: "X-TC-Region"
+    Required: false
+    Type: String
+    Description: "地域，当前接受 ap-local 或空"
+    Default: ""
+  - Name: "X-TC-Timestamp"
+    Required: true
+    Type: Integer
+    Description: UNIX 秒级时间戳，偏差超过 300 秒签名过期
+  - Name: Authorization
+    Required: true
+    Type: String
+    Description: "TC3-HMAC-SHA256 签名串"
+  - Name: "X-TC-Token"
+    Required: false
+    Type: String
+    Description: 临时凭证 Token，保留字段暂不实现
+  - Name: "X-TC-Language"
+    Required: false
+    Type: String
+    Description: 返回语言
+    Default: "zh-CN"
+Signature:
+  Algorithm: "TC3-HMAC-SHA256"
+  SignedHeaders:
+    - "content-type"
+    - host
+  TimestampToleranceSeconds: 300
+  CredentialScopeSuffix: tc3_request
+  ServiceIdentifier: ocularis
