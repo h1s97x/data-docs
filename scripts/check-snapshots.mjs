@@ -6,7 +6,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PROJECTS = ['xyj-api', 'altdatahub', 'elecredit'];
+const PROJECTS = ['xyj-api', 'altdatahub', 'elecredit', 'ocularis'];
 const REQUIRED = ['manifest.json', 'README.md'];
 
 const SECRET_PATTERNS = [
@@ -70,4 +70,4 @@ if (failed) {
   console.error('\ncheck-snapshots: FAILED');
   process.exit(1);
 }
-console.log('\ncheck-snapshots: all 3 snapshots OK');
+console.log(`\ncheck-snapshots: all ${PROJECTS.length} snapshots OK`);

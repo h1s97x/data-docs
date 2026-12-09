@@ -9,6 +9,7 @@ const PROJECTS = [
   { id: 'xyj-api', label: 'xyj-api', desc: '企业上下游 / 报告 · SHA1withRSA' },
   { id: 'altdatahub', label: 'altdatahub', desc: '替代数据通 · 51 产品目录' },
   { id: 'elecredit', label: 'elecredit', desc: '企业风控 · 10 端点' },
+  { id: 'ocularis', label: 'ocularis', desc: '票据查验与文档识别 · 73 Action' },
 ];
 
 const lines = [

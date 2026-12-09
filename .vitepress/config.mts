@@ -34,7 +34,10 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: '文档', link: '/', activeMatch: '/guide/' },
+      { text: '项目目录', link: '/guide/project-directory', activeMatch: '/guide/project-directory' },
+      { text: 'API 中心', link: '/guide/api-center', activeMatch: '/guide/api-center' },
       { text: '产品 API', items: [
+        { text: 'ocularis · 票据查验与 OCR', link: '/projects/ocularis/README' },
         { text: 'elecredit · 企业风控', link: '/reference/elecredit/api/index' },
         { text: 'altdatahub · 替代数据通', link: '/reference/altdatahub/api/index' },
         { text: 'xyj-api · 上下游发票', link: '/projects/xyj-api/README' },
@@ -49,6 +52,8 @@ export default defineConfig({
     sidebar: [
       { text: '平台概览', collapsed: false, items: [
         { text: '首页', link: '/' },
+        { text: '项目目录', link: '/guide/project-directory' },
+        { text: 'API 中心', link: '/guide/api-center' },
         { text: '契约驱动架构', link: '/guide/architecture' },
         { text: '发版约定', link: '/guide/release-conventions' },
         { text: '多语言 SDK 矩阵', link: '/guide/sdk-matrix' },
@@ -118,6 +123,16 @@ export default defineConfig({
         { text: '共用架构', link: '/projects/xyj-api/docs/architecture' },
         { text: '能力服务', link: '/projects/xyj-api/service/README' },
         { text: 'MCP 接入', link: '/projects/xyj-api/mcp/README' },
+      ] },
+      { text: 'ocularis · 票据查验与 OCR', collapsed: true, items: [
+        { text: '项目介绍', link: '/projects/ocularis/README' },
+        { text: '平台规范', link: '/projects/ocularis/STANDARD' },
+        { text: 'API 概览', link: '/projects/ocularis/docs/reference/api/index' },
+        { text: '快速开始', link: '/projects/ocularis/docs/getting-started/quickstart' },
+        { text: '鉴权', link: '/projects/ocularis/docs/getting-started/authentication' },
+        { text: 'OCR 指南', link: '/projects/ocularis/docs/guides/ocr' },
+        { text: '发票查验指南', link: '/projects/ocularis/docs/guides/verification' },
+        { text: '架构说明', link: '/projects/ocularis/docs/explanation/architecture' },
       ] },
     ],
     search: { provider: 'local', options: { miniSearch: {
