@@ -14,9 +14,6 @@ const config: Config = {
   projectName: 'data-docs',
   onBrokenLinks: 'warn',
   onBrokenMarkdownLinks: 'warn',
-  markdown: {
-    format: 'md',
-  },
   i18n: {defaultLocale: 'zh-CN', locales: ['zh-CN']},
   presets: [
     [

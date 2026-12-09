@@ -1,0 +1,85 @@
+<!-- 由 scripts/gen_capi_refs.py 从 spec/ 生成，机器可读，勿手改 -->
+
+
+# DescribeExtractDocAgentJob
+
+## 接口描述
+
+DescribeExtractDocAgentJob，契约字段对齐腾讯云公开接口
+
+**价值**：把非结构化文档解析或抽取成结构化结果
+
+### 适用场景
+
+- 文档数字化
+- 关键信息抽取
+
+### 限制与前提
+
+- 依赖外部 VLM 端点，未配置返回 UnOpenError
+- 抽取结果建议人工复核
+
+## 输入参数
+
+参数名 | 必选 | 类型 | 说明
+--- | --- | --- | ---
+JobId | 是 | String | 任务 ID
+
+## 输出参数
+
+参数名 | 必选 | 类型 | 说明
+--- | --- | --- | ---
+JobId | 否 | String | 
+Status | 否 | String | 
+Result | 否 | Object | 
+Error | 否 | Error | 
+
+## 示例
+
+请求：
+
+```json
+{
+  "JobId": "job-20261209-000001"
+}
+```
+
+响应：
+
+```json
+{
+  "JobId": "job-20261209-000001",
+  "Status": "SUCCEEDED",
+  "Result": {},
+  "Error": {}
+}
+```
+
+## 错误码
+
+错误码 | 描述
+--- | ---
+AuthFailure.InvalidAuthorization | -
+AuthFailure.InvalidSecretId | -
+AuthFailure.SecretIdNotFound | -
+AuthFailure.SignatureExpire | -
+AuthFailure.SignatureFailure | -
+InvalidParameterValue.UnsupportedAction | -
+InvalidParameterValue.InvalidParameterValueLimit | -
+FailedOperation.DownLoadError | -
+FailedOperation.EmptyImageError | -
+FailedOperation.ImageDecodeFailed | -
+FailedOperation.EngineRecognizeTimeout | -
+FailedOperation.OcrFailed | -
+FailedOperation.UnOpenError | -
+FailedOperation.UnKnowError | -
+LimitExceeded.TooLargeFileError | -
+LimitExceeded.RequestLimitExceeded | -
+LimitExceeded.QuotaExceeded | -
+ResourceUnavailable.InternalError | -
+
+## 相关接口
+
+- [CropEnhanceImageOCR](./CropEnhanceImageOCR.md)
+- [DescribeMarkEssayAgentJob](./DescribeMarkEssayAgentJob.md)
+- [DescribeMultimodalDocParseJob](./DescribeMultimodalDocParseJob.md)
