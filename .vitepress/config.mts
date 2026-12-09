@@ -1,12 +1,11 @@
 import { defineConfig } from 'vitepress';
 
 /**
- * data-docs：三套风控数据 SDK 的统一 API 文档站。
- *   reference/<slug>/  面向读者的 API / 指南（从归档 docs 仓同步，本站手写区）
+ * data-docs：whccb 开发者体系唯一统一文档站。
  *   projects/<slug>/   主仓 CI 推送的脱敏快照（只读镜像）
- *   guide/             三项目共用约定
- * 外观对标 fuyao.aicubes.cn/docs/api-reference/overview/：
- * 深色主题 + 红色强调 + 顶部导航 + 左侧产品树 + 右侧本页目录 + 反馈入口。
+ *   guide/             跨项目共用约定与频道页
+ * 外观对标腾讯云文档中心：
+ * 浅色主题 + 腾讯云蓝强调 + 顶部频道导航 + 左侧产品树 + 卡片式入口。
  */
 const docsRepoUrl = process.env.DOCS_REPO_URL?.trim().replace(/\/+$/, '') || '';
 const docsEditLink = process.env.DOCS_EDIT_LINK?.trim().replace(/\/+$/, '') || '';
@@ -14,17 +13,17 @@ const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' });
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: '风控数据 API',
-  titleTemplate: ':title · 企业风控数据产品族',
-  description: 'xyj-api / altdatahub / elecredit 统一接入文档：REST 契约、多语言 SDK、能力服务与 AI 接入',
+  title: 'whccb 开发者文档',
+  titleTemplate: ':title · whccb 开发者中心',
+  description: 'whccb 开发者体系统一文档：项目目录、API 中心、SDK 与接入指南',
   cleanUrls: false,
   ignoreDeadLinks: true,
   lastUpdated: true,
-  appearance: 'dark',
+  appearance: 'light',
   srcExclude: ['README.md', 'projects/**/manifest.json'],
   head: [
-    ['meta', { name: 'theme-color', content: '#ff5b70' }],
-    ['meta', { name: 'description', content: '企业风控数据产品族统一 API 文档：REST 契约、多语言 SDK、能力服务与 MCP 接入' }],
+    ['meta', { name: 'theme-color', content: '#006eff' }],
+    ['meta', { name: 'description', content: 'whccb 开发者体系统一文档：项目目录、API 中心、多语言 SDK 与接入指南' }],
   ],
   markdown: { lineNumbers: true },
   vite: {
@@ -33,21 +32,21 @@ export default defineConfig({
   },
   themeConfig: {
     nav: [
-      { text: '文档', link: '/', activeMatch: '/guide/' },
+      { text: '文档中心', link: '/', activeMatch: '/^$/' },
       { text: '项目目录', link: '/guide/project-directory', activeMatch: '/guide/project-directory' },
       { text: 'API 中心', link: '/guide/api-center', activeMatch: '/guide/api-center' },
-      { text: '产品 API', items: [
+      { text: 'SDK 中心', link: '/guide/sdk-matrix', activeMatch: '/guide/sdk-matrix' },
+      { text: '入门中心', items: [
+        { text: '共用架构', link: '/guide/architecture' },
+        { text: '发版约定', link: '/guide/release-conventions' },
+        { text: '最佳实践', link: '/reference/elecredit/guide/faq' },
+      ] },
+      { text: '产品文档', items: [
         { text: 'ocularis · 票据查验与 OCR', link: '/projects/ocularis/README' },
         { text: 'elecredit · 企业风控', link: '/reference/elecredit/api/index' },
         { text: 'altdatahub · 替代数据通', link: '/reference/altdatahub/api/index' },
         { text: 'xyj-api · 上下游发票', link: '/projects/xyj-api/README' },
       ] },
-      { text: '接入指南', items: [
-        { text: '共用架构', link: '/guide/architecture' },
-        { text: '发版约定', link: '/guide/release-conventions' },
-        { text: '多语言 SDK 矩阵', link: '/guide/sdk-matrix' },
-      ] },
-      { text: '最佳实践', link: '/reference/elecredit/guide/faq' },
     ],
     sidebar: [
       { text: '平台概览', collapsed: false, items: [

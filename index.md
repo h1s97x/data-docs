@@ -1,47 +1,41 @@
 ---
 layout: home
-
 hero:
-  name: 风控数据 API
-  text: 企业风控数据产品族
-  tagline: 三套 SDK，一套契约架构，统一接入
+  name: whccb 开发者文档
+  text: 统一文档入口
+  tagline: 项目目录 · API 中心 · SDK 中心 · 接入指南 —— 一个站点，覆盖全部项目
   actions:
     - theme: brand
-      text: 接口总览
-      link: /reference/elecredit/api/index
+      text: 开始接入
+      link: /guide/project-directory
     - theme: alt
-      text: 产品 API
-      link: /reference/altdatahub/api/index
-    - theme: alt
-      text: 共用架构
-      link: /guide/architecture
-
+      text: API 中心
+      link: /guide/api-center
 features:
-  - title: elecredit · 企业风控
-    details: 10 个端点，工商 / 税务 / 司法 / 图谱全覆盖。App ID + App Key 签名，Node CLI、Python SDK、Agent Skill 四种接入形态。
-    link: /reference/elecredit/api/index
-  - title: altdatahub · 替代数据通
-    details: 10 大类 51 个 productCode，契约驱动生成 7 语言强类型模型；离线目录可用，在线查询全量验证。
-    link: /reference/altdatahub/api/index
-  - title: xyj-api · 上下游发票
-    details: 企业上下游发票流水与报告申请查询，SHA1withRSA 签名与响应验签，8 语言 SDK + 能力服务 / MCP / Skill。
-    link: /projects/xyj-api/README
+  - icon: 🗂
+    title: 项目目录
+    details: 查看 whccb 体系下全部项目、状态与入口。
+    link: /guide/project-directory
+  - icon: 🔌
+    title: API 中心
+    details: 各项目 REST 契约与 Action 参考，统一签名与错误码约定。
+    link: /guide/api-center
+  - icon: 🧩
+    title: SDK 中心
+    details: 多语言 SDK 矩阵与发版约定。
+    link: /guide/sdk-matrix
+  - icon: 📘
+    title: 产品文档
+    details: ocularis / altdatahub / elecredit / xyj-api 脱敏快照。
+    link: /projects/ocularis/README
 ---
 
-## 接口总览
+## 关于本站
 
-三套产品共享「契约驱动 + 能力服务 + MCP」架构，但各自有独立的 REST 契约与接入方式。从左侧产品树选择对应端点，或从下方入口进入：
+本站是 whccb 开发者体系的**唯一统一文档站**，遵循 [STANDARD.md](https://cnb.cool/h1s97x/whccb/ocularis/-/blob/main/STANDARD.md)：
 
-| 产品 | 接口总览 | 快速开始 | 鉴权方式 |
-|---|---|---|---|
-| elecredit | [API 参考](./reference/elecredit/api/index) | [快速开始](./reference/elecredit/guide/quick-start) | App ID + App Key（MD5 签名） |
-| altdatahub | [API 文档](./reference/altdatahub/api/index) | [安装与 CLI](./reference/altdatahub/getting-started/install) | Bearer Token（服务端注入 EDS 凭据） |
-| xyj-api | [项目 README](./projects/xyj-api/README) | [集成指南](./projects/xyj-api/docs/INTEGRATION) | SHA1withRSA 签名 |
+- 各源码仓持有契约与手写文档，通过 CI 推送脱敏快照
+- 本站只消费快照并生成派生页，不复制源码仓正文
+- 文档中心 / API 中心 / SDK 中心 / 项目目录在同一导航树下
 
-## 内容分层
-
-- `reference/` 是面向读者的 API 文档与接入指南，其中 elecredit / altdatahub 两部分从已归档文档仓同步而来，是本站**唯一手写维护区**；
-- `projects/` 是各主仓 CI 推送的**脱敏快照只读镜像**，事实源在各自主仓的 `docs/`；
-- `guide/` 记录三项目共用的契约驱动架构、发版约定与 SDK 矩阵。
-
-要改文档请改主仓（或 `reference/` 的手写内容），不要在 `projects/` 快照里直接编辑。
+> 内容事实源在各主仓；本站含归档文档仓同步内容与脱敏快照镜像。
