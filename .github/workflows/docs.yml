@@ -26,28 +26,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 版本以 package.json 的 packageManager（pnpm@9.0.0）为唯一来源
-      - uses: pnpm/action-setup@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: pnpm
+          cache: npm
 
       - name: 安装依赖
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
-      - name: 校验三项目脱敏快照
-        run: pnpm check
+      - name: 生成并校验文档
+        run: |
+          set -e
+          python3 -m pip install --quiet pyyaml
+          python3 scripts/gen_nav_assets.py
+          python3 scripts/gen_docusaurus_api.py
+          python3 scripts/gen_capi_refs.py
+          python3 scripts/gen_docusaurus_api.py --check
+          python3 scripts/gen_capi_refs.py --check
+          node scripts/check-snapshots.mjs
 
       - name: 构建
         env:
+          DOCS_BASE_URL: /${{ github.event.repository.name }}/
           DOCS_REPO_URL: https://github.com/${{ github.repository }}
           DOCS_EDIT_LINK: https://github.com/${{ github.repository }}/blob/main
-        run: |
-          set -e
-          # GitHub Pages 项目站点部署在 /<repo>/ 子路径，base 必须匹配
-          pnpm build --base=/${{ github.event.repository.name }}/
+        run: npm run build
 
       - uses: actions/configure-pages@v5
         with:
@@ -55,7 +58,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: .vitepress/dist
+          path: build
 
   deploy:
     needs: build

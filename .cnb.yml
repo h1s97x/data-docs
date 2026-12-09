@@ -43,14 +43,22 @@ main:
       runner:
         tags: cnb:arch:amd64
       docker:
-        image: node:22
+        image: node:20
       stages:
         - name: install
-          script: set -e; npm install -g pnpm@9 && pnpm install --frozen-lockfile
-        - name: check snapshots
-          script: set -e; pnpm check
+          script: set -e; npm ci
+        - name: generate and check
+          script: |
+            set -e
+            python3 -m pip install --quiet pyyaml
+            python3 scripts/gen_nav_assets.py
+            python3 scripts/gen_docusaurus_api.py
+            python3 scripts/gen_capi_refs.py
+            python3 scripts/gen_docusaurus_api.py --check
+            python3 scripts/gen_capi_refs.py --check
+            node scripts/check-snapshots.mjs
         - name: build site
-          script: set -e; DOCS_REPO_URL=https://github.com/h1s97x/data-docs DOCS_EDIT_LINK=https://github.com/h1s97x/data-docs/edit/main pnpm build
+          script: set -e; DOCS_BASE_URL=/data-docs/ DOCS_REPO_URL=https://github.com/h1s97x/data-docs DOCS_EDIT_LINK=https://github.com/h1s97x/data-docs/edit/main npm run build
     - name: sync-to-github
       imports:
         - https://cnb.cool/h1s97x/secret-env/-/blob/main/env.yml
