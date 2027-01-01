@@ -9,7 +9,9 @@
 
 规则：
 
-- `openapi.yaml` 是**唯一手工真源**：HTTP 契约写在标准字段里，SDK 专用规则写在 `x-sdk-schema`、`x-sdk-errors`、`x-capabilities` 扩展里；
+- `openapi.yaml` 是**唯一手工真源**：HTTP 契约写在标准字段里，SDK 专用规则写在 `x-sdk-schema`、`x-sdk-errors`、`x-capabilities`、`x-protocol` 扩展里；
+- 错误响应模型：业务失败仍是 HTTP 200 的 `Envelope`（`success=false`），HTTP 非 2xx / 协议或传输失败使用 `ErrorEnvelope`（`category`/`retryable`/`exitCode`）；
+- 质量门禁：`npx @stoplight/spectral-cli@6 lint openapi/openapi.yaml --ruleset .spectral.yaml` + `node tools/check_openapi_coverage.mjs`（每个 operation 同时建模 2xx 与错误响应、`$ref` 可解析、`ErrorEnvelope`/`x-protocol` 完整）；
 - `contract/sdk.json` 与 `contract/capabilities.json` 由 `bash tools/gen_sdk_contract.sh` 从 `openapi.yaml` 生成，不要手改；CI 用 `--check` 拦截漂移；
 - `service.yaml` 是能力注册表在调用方视角的 HTTP 投影，`contract/verify.py` 结构化校验路径、方法与必填参数；
 - Apifox / Redoc / Prism 直接读 OpenAPI，但不要从 GUI 反向导出覆盖源文件；

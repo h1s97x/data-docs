@@ -9,7 +9,8 @@
 | 能力 | 状态 | 说明 |
 |---|---|---|
 | 协议 SDK（签名 / 信封 / 验签 / 3 端点） | ✅ 可用 | 签名有黄金样本回归；验签范围由真实响应实测反推 |
-| 响应验签范围 | ⚠️ 样本局限 | 实测 `data` 恒为空数组；非空 `data` 的规范化口径待复核（`xyj verify-probe`） |
+| 响应验签范围 | ⚠️ 已知局限 | 实测 `data` 恒为空数组；`code/success` 不在签名范围内，SDK 增加解析层一致性校验/告警；建议上游升级签名范围与算法（`docs/protocol.md` §3.1） |
+| 重试 / 超时 / 幂等 | ✅ 已对齐 | 连接 10s / 普通 15s / 报告 60s；只读查询默认 3 次尝试，429/5xx 指数退避 + 抖动并遵守 `Retry-After`；报告申请默认 1 次尝试（上游无幂等键） |
 | 契约驱动生成 | ✅ 可用 | `openapi/openapi.yaml`（含 `x-` 扩展）→ `sdk.json` → `tools/gen_code.py` → 11 份产物；双重 `--check` 门禁 |
 | 能力服务 `service/` | ✅ 可用 | Token/ACL/限流/缓存/降级；凭据只在服务端；离线单测覆盖 |
 | MCP Server `mcp/` | ✅ 可用 | stdio + Streamable HTTP 双 transport，工具定义从能力注册表派生 |

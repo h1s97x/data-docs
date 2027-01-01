@@ -2,11 +2,12 @@
 
 `xyj-api` 网关（`/xyj-api/external/*`）的 Python SDK。
 
-- `SHA1withRSA` 签名（镜像对方 Java `RSAUtils.signByMapSort`，含黄金样本回归测试）
-- 统一信封解析：`success is True` 或 `code ∈ {"200", "0000"}`
+- `SHA1withRSA` 签名（镜像对方 Java `RSAUtils.signByMapSort`，含黄金样本回归测试；算法为遗留口径）
+- 统一信封解析：`success is True` 或 `code ∈ {"200", "0000"}`；`success/code` 矛盾时校验/告警
 - 响应验签：可选校验响应里的 `sign`（**签名范围只覆盖 `data`**，见「响应验签」一节）
 - 3 个端点便捷方法 + 通用 `request()`
-- GET 无关：所有端点均为 `POST`；网络/超时/5xx 自动重试（指数退避），4xx 不重试
+- 超时：连接 10s / 普通请求 15s / 报告类 60s；只读查询默认最多 3 次尝试，429/5xx 指数退避 + 抖动并遵守 `Retry-After`
+- 报告申请（有费用/副作用，上游无幂等键）默认最多 1 次尝试，仅重试确定未发出的连接失败
 - 运行时依赖只有 `requests` + `cryptography`
 
 ## 安装
@@ -84,14 +85,18 @@ client = XyjClient(
 
 > ⚠️ `code` / `msg` / `timestamp` / `success` **不在签名范围内**（同一请求两次调用
 > `timestamp` 变而 `sign` 不变，可证）。因此验签只保证 `data` 未被篡改，
-> **不能**替代 HTTPS —— 改写 `success: true` 不会被发现。
+> **不能**替代 HTTPS —— 改写 `success: true` 不会被签名发现。
+>
+> 解析层一致性防护：SDK 额外检查 `success` 与 `code` 是否矛盾；开启验签时矛盾会抛
+> `ResponseVerifyError("INCONSISTENT_ENVELOPE")`，未开启验签时发出 `UserWarning` 告警。
+> 这不能替代上游升级签名范围（建议覆盖 `code`/`success`/`data`、网关自有密钥、SHA256withRSA/PSS 或 Ed25519）。
 >
 > ⚠️ 该口径由「空 `data` 样本」反推；拿到非空样本后用 `xyj verify-probe` 复核。
 
 ### 错误处理
 
 业务失败**不抛异常**（信封里带 `code`/`msg`，用 `is_success()` 判定）；
-只有传输层/本地配置问题才抛：
+只有传输层/本地配置问题才抛异常，错误统一暴露 `category` / `retryable` / `exitCode`：
 
 ```python
 from xyj_api import (
@@ -119,7 +124,7 @@ except ResponseVerifyError as exc:  # 开启了 verify_public_key 且验签失�
 ```bash
 xyj capabilities        # 列出端点（离线）
 xyj doctor              # 检查配置 + 私钥 + 签名自检（离线；私钥/签名自动脱敏）
-xyj doctor --public-key "$UPSTREAM_PUBLIC_KEY"   # 顺带做一次公私钥配对自检，不配对则退出码 3
+xyj doctor --public-key "$UPSTREAM_PUBLIC_KEY"   # 顺带做一次公私钥配对自检，不配对则退出码 4
 
 xyj verify-probe --company "某企业有限公司" --nsrsbh "91330000TEST0000XX" --data-key "220_xxx" \
   --public-key "$UPSTREAM_PUBLIC_KEY"   # 拉一次真实响应，核对 sign 的签名范围
@@ -138,8 +143,8 @@ xyj upstream --company .. --nsrsbh .. --data-key .. \
 其它开关：`--timeout`、`--max-attempts`、`--insecure`、`--json`（输出原始信封）、
 `--public-key`（响应验签；`doctor` 会顺带做一次公私钥配对自检）。
 
-退出码：`0` 成功 / `1` 业务失败（信封 code 非成功）/ `2` 用法错误 /
-`3` 配置或传输错误（含 `doctor` 的公私钥配对自检失败）。
+退出码对齐错误契约：`0` 成功 / `1` 业务失败（信封 code 非成功）/ `2` 用法、配置、签名或参数错误 /
+`4` 验签失败（含 `doctor` 的公私钥配对自检失败、`INCONSISTENT_ENVELOPE`）/ `5` 传输或上游错误。
 
 ## 边界
 

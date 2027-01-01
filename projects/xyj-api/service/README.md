@@ -31,7 +31,7 @@ docker compose -f service/compose.internal.yml --env-file .env up -d --build
 | `SERVICE_TOKENS_FILE` | Token 注册表路径，默认 `service/tokens.json`（存在即启用 registry 模式） |
 | `SERVICE_ALLOWED_CIDRS` | 来源 IP 白名单（逗号分隔 CIDR） |
 | `SERVICE_RATE_LIMIT_PER_MIN` | 每 caller+能力 的每分钟限流，默认 120 |
-| `SERVICE_CACHE_TTL` | 成功结果缓存秒数，默认 600 |
+| `SERVICE_CACHE_TTL` | 只读能力成功结果缓存秒数，默认 600（`report_apply` 有副作用不缓存） |
 | `XYJ_BASE_URL` / `XYJ_ORG_CODE` / `XYJ_ORG_NAME` / `XYJ_PRIVATE_KEY` | 网关凭据（仅服务端） |
 | `XYJ_PUBLIC_KEY` | 可选：开启响应验签（只覆盖 `data`） |
 
@@ -78,6 +78,7 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
   但 `retryable=false`。
 - `GET /v1/usage` 与 `GET /v1/metrics` 只含 caller / capability / 计数，不含企业名、税号或凭据。
 - 有界重试默认关闭；只重试传输失败与上游 5xx。签名、验签、参数、鉴权、限流与额度类错误不重试。
+  `report_apply` 上游无幂等键，固定 1 次尝试，不受 `SERVICE_RETRY_MAX_ATTEMPTS` 影响，且不写入结果缓存。
 - 按能力熔断，打开后返回 `degrade_reason=上游熔断中`，冷却后自动恢复。
 - 平台接入点 `SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` /
   `SERVICE_METRICS_BACKEND` 当前只实现 `local` / `stdout`。

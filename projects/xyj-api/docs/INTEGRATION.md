@@ -54,6 +54,8 @@ AI 侧只需 `XYJ_SERVICE_TOKEN`；网关凭据不出服务进程。
 - 失败信封：`code` / `category` / `retryable` / `degrade_reason` / `hint` / `msg`；
 - **重试与否一律跟随 `retryable`**：`configuration` / `validation` / `contract` 不重试，
   `upstream` 按字段决定；HTTP 401/403 重新签发 Token，429 稍后重试；
+- `report_apply` 有费用/副作用，上游无幂等键，服务端固定 1 次尝试且不缓存结果，调用方不要自动重放；
+- MCP/Skill 调用服务的超时为 75s，覆盖报告类 60s 超时与服务端重试窗口；
 - `ping` 只证明服务进程存活，**不证明**网关凭据可用；
 - `data` 为空 / `upstreamTotal=0` 是正常空结果，**不是**「服务故障」，也不得伪造数据；
 - 大结果被有界投影时带 `_compacted: true`，用脚本的 `--output` 取完整 JSON。

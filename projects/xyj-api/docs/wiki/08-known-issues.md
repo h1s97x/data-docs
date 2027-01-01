@@ -16,7 +16,18 @@ SDK 只要拿到 JSON 信封就返回，业务成败由调用方用 `is_success(
 同一请求连续两次调用，`timestamp` 变而 `sign` 不变，证明 `code/msg/timestamp/success`
 不在签名范围。验签不能替代 TLS。样本局限：实测 `data` 恒为空数组，
 非空 `data` 的规范化口径尚未由真实样本覆盖；用 `xyj verify-probe` 复核。
+解析层缓解：SDK 检查 `success`/`code` 矛盾，开启验签时抛 `INCONSISTENT_ENVELOPE`，
+未开启时告警；但这不能替代上游升级签名范围（建议覆盖 `code`/`success`/`data`、
+网关自有密钥、从遗留 `SHA1withRSA` 升级到 `SHA256withRSA`/PSS 或 Ed25519），详见 `docs/protocol.md` §3.1。
 验证：`sdks/python/tests/test_verify.py` 黄金样本 + verify-probe 非零码出口。
+
+### 8.1g 报告申请无幂等键（2026-12-31 收口）
+
+上游 `applyReport` 请求体没有幂等参数，超时重试可能重复申请/计费。因此 SDK 的 `apply_report`
+默认 `max_attempts=1` 且非幂等：即使显式调大次数也只重试确定未发出的连接阶段失败；
+服务层 `report_apply` 固定 1 次尝试且不缓存结果。若上游未来支持幂等键，再接入调用方传入的幂等参数。
+验证：各语言 `retry` 行为测试（Python `test_client.py` / TS `transport.test.ts` / Java `RetryAndEnvelopeTest` /
+Go `retry_test.go` / Rust `retry_and_envelope.rs` / service `test_governance.py`）。
 
 ### 8.1c 空结果是正常成功（2026-11-18）
 
@@ -42,6 +53,7 @@ inode 固定，原子替换会让服务端继续读旧文件。
 
 - [ ] 拿到非空 `data` 的真实响应样本后，用 `xyj verify-probe` 复核规范化口径，并按 `contract/samples/README.md` 脱敏归档；
 - [ ] 若有官方网关公钥清单，把验签从「消费方配对公钥」切换到「网关公钥」路径；
+- [ ] 推动上游给 `applyReport` 增加幂等键（幂等参数/请求 ID），并在响应签名覆盖 `code`/`success`/`data`、升级 SHA256withRSA/PSS 或 Ed25519；
 - [ ] 报告轮询的编排示例（当前明确留在调用方）；
 - [ ] 若上游给出服务号/错误码的官方清单，替换 `docs/protocol.md` 中的实测反推口径。
 

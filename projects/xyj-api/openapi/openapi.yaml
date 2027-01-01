@@ -9,10 +9,30 @@ info:
 
     响应信封 `code/msg/data`，业务失败不抛异常，由调用方按 code/success 判定。
     响应 `sign` 只覆盖 `data`，不能替代 HTTPS（见 docs/protocol.md §3.1）。
+
+    错误模型分两层：业务失败仍是 HTTP 200 的 `Envelope`（`success=false` / 非成功 `code`）；
+    HTTP 非 2xx 或协议/传输失败使用 `ErrorEnvelope`（含 `category/retryable/exitCode`）。
+    重试语义：连接超时 10s、普通请求总超时 15s、报告类 60s；默认最多 3 次尝试，
+    429 与全部 5xx 指数退避 + 抖动并可遵守 `Retry-After`；报告申请上游无幂等键，
+    默认最多 1 次尝试，只在确定请求未发出的连接失败时重试。
   x-protocol:
     signing: SHA1withRSA (PKCS#1 v1.5), Base64, canonical k=v sorted by lowercase key
+    signingNote: SHA1withRSA 为遗留算法；建议上游升级为 SHA256withRSA/PSS 或 Ed25519，并由网关自有密钥签发响应
     responseVerifyScope: data-only
+    responseVerifyNote: 响应 sign 只覆盖 data；code/success/msg 不在签名范围内，SDK 在解析层做一致性校验/告警（INCONSISTENT_ENVELOPE）
     errorPolicy: business-failure-in-envelope
+    timeouts:
+      connectSeconds: 10
+      requestSeconds: 15
+      reportSeconds: 60
+    retry:
+      defaultMaxAttempts: 3
+      nonIdempotentMaxAttempts: 1
+      statuses: [429, "5xx"]
+      backoff: exponential + jitter (base 500ms, cap 30s)
+      retryAfter: respected (seconds or HTTP-date)
+    idempotency:
+      reportApply: 上游无幂等键，默认 1 次尝试，仅在确定请求未发出时重试
   x-vector-group: envelope_v1
   x-sdk-schema:
     version: 1
@@ -224,6 +244,15 @@ paths:
                 data: [{jyfx: 上游, hxqyName: A, oneName: B}]
                 sign: "[base64]"
                 success: true
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "500": {$ref: "#/components/responses/InternalServerError"}
+        "502": {$ref: "#/components/responses/BadGateway"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+        "504": {$ref: "#/components/responses/GatewayTimeout"}
+        default: {$ref: "#/components/responses/UnexpectedError"}
   /xyj-api/external/report/applyReport:
     post:
       tags: [报告]
@@ -246,6 +275,15 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "500": {$ref: "#/components/responses/InternalServerError"}
+        "502": {$ref: "#/components/responses/BadGateway"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+        "504": {$ref: "#/components/responses/GatewayTimeout"}
+        default: {$ref: "#/components/responses/UnexpectedError"}
   /xyj-api/external/report/queryReportInfo:
     post:
       tags: [报告]
@@ -271,7 +309,75 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Envelope"
+        "400": {$ref: "#/components/responses/BadRequest"}
+        "401": {$ref: "#/components/responses/Unauthorized"}
+        "403": {$ref: "#/components/responses/Forbidden"}
+        "429": {$ref: "#/components/responses/RateLimited"}
+        "500": {$ref: "#/components/responses/InternalServerError"}
+        "502": {$ref: "#/components/responses/BadGateway"}
+        "503": {$ref: "#/components/responses/ServiceUnavailable"}
+        "504": {$ref: "#/components/responses/GatewayTimeout"}
+        default: {$ref: "#/components/responses/UnexpectedError"}
 components:
+  responses:
+    BadRequest:
+      description: 请求体或参数非法（不可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    Unauthorized:
+      description: 机构凭据或请求签名校验失败（不可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    Forbidden:
+      description: 无权限或来源被拒（不可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    RateLimited:
+      description: 触发限流（可重试；响应头 Retry-After 指定等待秒数）
+      headers:
+        Retry-After:
+          schema: {type: integer}
+          description: 建议等待秒数
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    InternalServerError:
+      description: 网关内部错误（可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    BadGateway:
+      description: 上游网关错误（可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    ServiceUnavailable:
+      description: 网关暂不可用（可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    GatewayTimeout:
+      description: 网关超时（可重试）
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    UnexpectedError:
+      description: 其他错误；非 JSON 错误体由 SDK 归一为 HTTP_/BAD_JSON 错误
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
   schemas:
     Head:
       type: object
@@ -361,3 +467,25 @@ components:
         sign: {type: string, description: 只覆盖 data 的签名}
         timestamp: {type: integer}
         success: {type: boolean}
+    ErrorEnvelope:
+      type: object
+      description: |
+        错误信封（HTTP 非 2xx 或协议/传输失败）；业务失败仍是 HTTP 200 的 Envelope。
+        上游网关原始错误体可能不是 JSON，SDK 统一归一为 category/retryable/exitCode。
+      required: [success, code, msg, category, retryable, exitCode]
+      properties:
+        success: {type: boolean, enum: [false]}
+        code:
+          oneOf: [{type: string}, {type: integer}]
+          description: 错误码，如 HTTP_500 / NETWORK / BAD_JSON / INCONSISTENT_ENVELOPE
+        msg: {type: string, description: 错误说明}
+        category:
+          type: string
+          enum: [internal, configuration, signature, verify, validation, upstream, auth, contract]
+        retryable: {type: boolean, description: 是否可按退避重试；4xx（429 除外）恒为 false}
+        exitCode:
+          type: integer
+          enum: [2, 3, 4, 5]
+          description: "CLI/调用方退出码：2 配置/签名/校验，3 内部，4 验签，5 上游"
+        httpStatus: {type: integer, description: HTTP 状态码（若来自 HTTP 响应）}
+        sign: {type: string, description: 响应签名（若上游返回）}

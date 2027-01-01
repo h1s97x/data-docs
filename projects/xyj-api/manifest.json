@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "xyj-api@8f86ae2",
+  "source": "xyj-api@18f2d13",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "cb504a7ad95718ad3cbbddd3be0f575d42b815dad8c77872274fbbb34cc18fd8",
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "5fbe3aed5db7e95985713b0030fda8f35e5a8ff0eab0d13401288a20a45d314e",
-      "bytes": 6366
+      "sha256": "0d0dcbf22e889f940c6ee1c65c40c33873b90987767bfcfc004f405ebd29f181",
+      "bytes": 6682
     },
     {
       "path": "docs/architecture.md",
@@ -23,13 +23,13 @@
     },
     {
       "path": "docs/INTEGRATION.md",
-      "sha256": "ac7bf66ada112ca7cc0ac890db67dbbb378839aec260bd672bdb3ef434e1f25c",
-      "bytes": 3348
+      "sha256": "f2677e23857cebef3e184c202bfd8f88459dfc8897fbae8809adbe400c3f7136",
+      "bytes": 3584
     },
     {
       "path": "docs/protocol.md",
-      "sha256": "f8acf0dae22572e5650781ba266caf17ee7dc6235f5e14b8d45fcc809772691e",
-      "bytes": 5700
+      "sha256": "1408fb90eacacbee7e9bdd87b66efcb8a10d3a51aa7324ae37c128c22051d72d",
+      "bytes": 9330
     },
     {
       "path": "docs/publishing.md",
@@ -58,13 +58,13 @@
     },
     {
       "path": "docs/wiki/08-known-issues.md",
-      "sha256": "8dbbdbd4ab987b68adc91d40f27166272f75b00754903bf26ee31a68469c108e",
-      "bytes": 2738
+      "sha256": "cd0b6a2ea191100cb9df1110fba1e844e343b170f9c585ebd96523d1de8cf61d",
+      "bytes": 3890
     },
     {
       "path": "openapi/openapi.yaml",
-      "sha256": "e27ae4b442171c0f5b22fb4ec99c0628e5eff655cdbd257334a9875f1fea95d0",
-      "bytes": 14142
+      "sha256": "0caf8c4118321bc93746d53ea90385a2ca44169a420cdffd792d1aef20f8c0bf",
+      "bytes": 20187
     },
     {
       "path": "openapi/service.yaml",
@@ -73,8 +73,8 @@
     },
     {
       "path": "openapi/README.md",
-      "sha256": "88fef4058dea9473ce3f6c35f183c14ee28e59ea0cadcc5b8c1d140b308ff584",
-      "bytes": 1111
+      "sha256": "9b217561c9d2f24710de70b2e6c09f024b085afbe3d54d3d85c81e5bdae13110",
+      "bytes": 1573
     },
     {
       "path": "contract/sdk.json",
@@ -93,18 +93,18 @@
     },
     {
       "path": "sdks/README.md",
-      "sha256": "f36f15b0a5361c18cdb7e6e788a4080590ca6580b36dced2470c26511d460111",
-      "bytes": 2199
+      "sha256": "7fbd36b786f7d3c074026b4dcc1e7026477865d63711d6d8c711bef406289a08",
+      "bytes": 2722
     },
     {
       "path": "sdks/python/README.md",
-      "sha256": "33bb5dae02cf88b5d35abeba81f28ade17ff359e95c78c1ee59b023bef91d3e4",
-      "bytes": 5649
+      "sha256": "cb04419b247709828db681cab7c3e991cc7b753e3e69cc24bcf70f3961fb230c",
+      "bytes": 6395
     },
     {
       "path": "service/README.md",
-      "sha256": "c336e35d0ea01ef5110cd5b473a6b69fd3ff12298a66af7797d1debab3f8dabc",
-      "bytes": 5191
+      "sha256": "8c5d90056114318f2ddfd85502bf1bb55d87fece07e89096ac3914af5771ec6a",
+      "bytes": 5377
     },
     {
       "path": "mcp/README.md",

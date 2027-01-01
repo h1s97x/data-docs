@@ -25,8 +25,12 @@
 
 - **传输接缝**：所有语言提供 `Pending`（默认 fail-loud）/ `Mapping`（离线回放）/ 真实 HTTP 三种传输；
 - **凭据隔离**：`from_env()` / `fromEnv()` / `FromEnv()` 读 `XYJ_*`；私钥/公钥永不进日志；
-- **错误分类**：`category` / `retryable` / `hint` 结构化字段，服务层不靠异常类名字符串判断；
+- **错误分类**：`category` / `retryable` / `exitCode` / `hint` 结构化字段，服务层不靠异常类名字符串判断；
+- **超时与重试**：连接超时 10s、普通请求总超时 15s、报告类 60s；默认最多 3 次尝试，
+  429 与全部 5xx 指数退避 + 抖动并遵守 `Retry-After`；4xx（429 除外）不重试；
+- **幂等边界**：报告申请上游无幂等键，默认最多 1 次尝试且非幂等，只重试确定未发出的连接失败；
 - **信封判定**：`success is true` 或 `code ∈ {200, 0000}`，业务失败不抛异常；
-- **验签范围**：只覆盖 `data`；`code/msg/success/timestamp` 不在签名范围（既定口径）。
+  额外检查 `success`/`code` 矛盾（验签开启时抛 `INCONSISTENT_ENVELOPE`，否则告警）；
+- **验签范围**：只覆盖 `data`；`code/msg/success/timestamp` 不在签名范围（已知局限，建议上游升级签名范围与 SHA1withRSA 算法）。
 
 各语言 README 有具体用法与构建说明。
