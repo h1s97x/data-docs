@@ -6,6 +6,28 @@
 
 ## [Unreleased]
 
+### 接入共享基座 toolkit（2027-01-01）
+
+- **治理基线固定 pin**：按 `h1s97x/toolkit` 的 `docs/data-sdk/adoption.md` 接入，
+  `tools/kit_sync.py sync --kit-ref data-sdk-v1.0.0` 同步 `contract/governance.json`（v2，
+  `source=h1s97x/toolkit/contract/governance.json`）、`tools/check_governance.py`，并生成
+  `contract/kit-pin.json`（kit / version / ref / sha256）；CI 新增 `governance baseline check`
+  （`check_governance.py --project altdatahub --metric-prefix altdatahub` + `kit_sync.py check`）。
+- **Python 共享层 fixed vendor**：`vendor/toolkit-data-sdk/` 固定 `toolkit-data-sdk` 1.0.0
+  （来源 `data-sdk-v1.0.0` 的 `python/data_sdk_kit`，仅标准库，离线 / CI 不联网安装）；
+  `service/retry.py`、`service/usage.py`、`service/metrics.py` 改为委托 `data_sdk_kit` 的薄封装：
+  重试策略从 `contract/governance.json` 的 `retry.projects.altdatahub` 读取（默认 3 次、
+  `1000`/`2000`/`3000` 不重试、无幂等键的计费/副作用最多 1 次），保留 `SERVICE_RETRY_MAX_ATTEMPTS`
+  覆盖、`BREAKER` 环境变量与全部既有调用签名；`allowedProducts` 仍作为 productCode 白名单由
+  `auth.product_allowed` 校验，不复用 toolkit 的 `allowedCapabilities` 旧别名语义。
+- **MCP 生成器**：`tools/verify.py sync` 生成 `mcp/tools.json` 改为调用 toolkit 的
+  `data_sdk_kit.mcp.load_registry` + `generate_tools_json`（工具仍为原有 5 个，条目带上注册表的
+  `method` 字段）；`mcp/server.py` 行为不变。`service/Dockerfile` 同步打包 vendor 目录。
+- **TypeScript 暂不切换**：`@h1s97x/data-sdk` 尚未发布到 npm 制品库，TS SDK 保持零运行时依赖，
+  待 toolkit 发包后再接入共享重试 / 错误模型 / 注册表生成器（README、TS README、AGENTS 已记录）。
+- 文档同步：README / AGENTS / service / MCP / `docs/architecture.md` / todo 更新共享基座口径；
+  遗留项为 toolkit 的 CNB 源仓尚未同步、`@h1s97x/data-sdk` 未发布 npm。
+
 ### 规范对齐（2027-01-01）
 
 - **OpenAPI 契约形态**：`tools/gen_code.py` 生成 `openapi/openapi.yaml` 时显式标注

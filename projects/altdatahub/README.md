@@ -46,6 +46,22 @@ pip install -e ".[dev]"         # 开发：pytest / ruff
 pip install -e ".[extract]"     # 只有重新解析分册 PDF 时才需要（pdfplumber）
 ```
 
+## 共享基座（toolkit）
+
+服务层 / MCP 的治理基线与 Python 共享实现接入 `h1s97x/toolkit`（固定版本 `data-sdk-v1.0.0`）：
+
+- 治理基线按 toolkit 仓库的 `docs/data-sdk/adoption.md` 接入：`contract/governance.json`、
+  `tools/check_governance.py`、`tools/kit_sync.py` 与 `contract/kit-pin.json` 由
+  `python tools/kit_sync.py sync --kit-ref data-sdk-v1.0.0` 同步并钉住（禁止手改）；
+  CI 运行 `python tools/check_governance.py --project altdatahub --metric-prefix altdatahub`
+  与 `python tools/kit_sync.py check`。
+- `vendor/toolkit-data-sdk/` 固定 vendor toolkit 的 Python 共享层（`toolkit-data-sdk` 1.0.0，
+  仅标准库，离线 / CI 不联网安装）；`service/retry.py`、`service/usage.py`、`service/metrics.py`
+  为委托 `data_sdk_kit` 的薄封装，`mcp/tools.json` 由 `tools/verify.py sync` 调用 toolkit 的
+  `load_registry` / `generate_tools_json` 生成。
+- TypeScript 依赖暂未切换：`@h1s97x/data-sdk` 尚未发布到 npm，当前仍保持零运行时依赖；
+  待 toolkit 发包后再接入共享重试 / 错误模型 / 注册表生成器（见 `sdks/typescript/README.md`）。
+
 ## 快速开始
 
 ```bash

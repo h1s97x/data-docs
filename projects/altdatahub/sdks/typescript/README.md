@@ -7,6 +7,8 @@
 - **类型是生成的**：`src/types.ts`（2700 行、51 个产品接口 + 12 个子结构）由 `tools/gen_code.py`
   从 `catalog/products.json` 产出，`gen_code.py --check` 在 CI 里守着；
 - **全程 `Promise`**：与 Python 版的唯一签名差异，因为 `fetch` 是异步的。
+- **共享基座待切换**：`@h1s97x/data-sdk` 尚未发布到 npm 制品库，当前 SDK 不引入该依赖
+  （保持零运行时依赖）；待 toolkit 发布 npm 包后再切换重试 / 错误模型 / 注册表生成器等共享实现。
 
 ## 安装与构建
 

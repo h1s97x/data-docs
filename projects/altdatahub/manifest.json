@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "altdatahub@1a2b7de",
+  "source": "altdatahub@7bd32c0",
   "generatedBy": "tools/verify.py export",
   "catalog": {
     "products": 51,
@@ -20,13 +20,13 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "d4a619f515d43170fa4f5740ac201ac3634be4ff59f6a07a6d12c3448ad7b6bd",
-      "bytes": 19574
+      "sha256": "f80395a282a2a402d8d997061cf8bc86d15b151b8a6ed7a304002e587ccf96cd",
+      "bytes": 20749
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "022f86ceb8303caf6e903d4682997d3a05e90cc5db920aabccc517b43b4553dc",
-      "bytes": 20454
+      "sha256": "f8bc1e6a645379cb047f0ff5b1ad31f7480da9e712eb44aa0aeb0c664c76aa74",
+      "bytes": 22493
     },
     {
       "path": "LICENSE",
@@ -60,13 +60,13 @@
     },
     {
       "path": "service/README.md",
-      "sha256": "41bee952fe921b92e5261f435661bb4f2dda27041305103c4037d8968b50c011",
-      "bytes": 14011
+      "sha256": "63dad83d5f11b3a0ae92cb5bd077df6a14e783acc50d9917d7f5c9fad545c3b3",
+      "bytes": 14194
     },
     {
       "path": "mcp/README.md",
-      "sha256": "aad51c254a1346791e4285511472e1d6b700e5357b6dd80d2ef9f58cb11567a8",
-      "bytes": 5810
+      "sha256": "828f813b76805758f8772333c92dbbdfb9e26909349227391422efbf3917fc94",
+      "bytes": 6066
     },
     {
       "path": "skills/altdatahub-service/SKILL.md",
@@ -80,8 +80,8 @@
     },
     {
       "path": "sdks/typescript/README.md",
-      "sha256": "0b553cac8ab13f3f8a90f4580326ac2000bc3759208ab3f4a2f00d4a0ebaa021",
-      "bytes": 4671
+      "sha256": "219c2423e1db6c3831d207520f1329b56ed076379048a2cead613a585f80fc71",
+      "bytes": 4916
     },
     {
       "path": "sdks/java/README.md",
@@ -130,7 +130,7 @@
     },
     {
       "path": "portal/version.json",
-      "sha256": "2be92538c25c6eab93bf0c5416324dad28d9c9bc40d40ff731c3924ba90c8ada",
+      "sha256": "b51de3016145e56c467fdb0dbd40eff034dd4ed7b0541d306b585c5a9699f87e",
       "bytes": 148
     }
   ]

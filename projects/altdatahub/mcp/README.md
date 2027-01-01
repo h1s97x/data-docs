@@ -30,15 +30,17 @@ altdatahub 的 tools 不是手写，而是注册表派生：
 
 1. `openapi/openapi.yaml` 的 `info.x-capabilities` 为注册表真源；
 2. `tools/gen_capabilities.sh` / `tools/gen_capabilities.mjs` 产出 `contract/capabilities.json`；
-3. `tools/verify.py sync` 生成 `service/capabilities.json`、`mcp/tools.json` 与
+3. `tools/verify.py sync` 调用 vendor 的 toolkit 注册表生成器（`data_sdk_kit.mcp.load_registry` +
+   `generate_tools_json`）生成 `mcp/tools.json`，同时生成 `service/capabilities.json` 与
    Skill 参考的生成块；
 4. `mcp/server.py` 读取 `mcp/tools.json` 组装 `tools/list` 与调用校验。
 
 同账号 `xyj-api` 的差异：其 `tools/gen_sdk_contract.*` 从 OpenAPI 同时产出
 `contract/sdk.json` 与 `contract/capabilities.json`，`mcp/server.py` 直接读取
-`capabilities.json`，**没有**独立的 `mcp/tools.json` 与 Skill 生成块。共享 kit
-（`data_sdk_kit/mcp` 与 `examples/altdatahub-tools.json`）正在统一这两条派生模式；
-本次只记录差异，不重构 altdatahub 的派生链路。
+`capabilities.json`，**没有**独立的 `mcp/tools.json` 与 Skill 生成块。共享 toolkit
+（`data_sdk_kit/mcp` 与 `examples/altdatahub-tools.json`）统一了这两条派生模式；
+altdatahub 已把 `mcp/tools.json` 的生成接入 toolkit 生成器（输出保持原有 5 个 tools，
+并保留注册表里的 `method` 字段），`mcp/server.py` 仍只读 `mcp/tools.json`。
 
 ## 诚实口径
 

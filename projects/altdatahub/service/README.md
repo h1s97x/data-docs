@@ -2,7 +2,9 @@
 
 把 `sdks/python/altdatahub/` SDK 包装成**长期运行的 HTTP 进程**，让调用方只发
 「能力名 / productCode / 业务参数」，不接触 8 个 `eds_*` 公共参数、服务号拼装
-或 EDS 网关地址。**纯标准库，无需 pip install**（同仓 SDK 核心也是零依赖）。
+或 EDS 网关地址。**纯标准库，无需 pip install**（同仓 SDK 与 `vendor/toolkit-data-sdk`
+共享层都是零第三方依赖；重试 / 用量 / 指标由 `service/retry.py`、`usage.py`、`metrics.py`
+薄封装委托，策略默认值读 `contract/governance.json`）。
 
 ## 诚实口径（先读）
 
