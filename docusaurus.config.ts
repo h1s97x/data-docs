@@ -5,8 +5,8 @@ import {themes as prismThemes} from 'prism-react-renderer';
 const baseUrl = process.env.DOCS_BASE_URL || '/data-docs/';
 
 const config: Config = {
-  title: 'whccb 开发者文档',
-  tagline: '项目目录 · API 中心 · SDK 中心 · 接入指南',
+  title: 'whccb 统一工作文档站',
+  tagline: '项目目录 · API 中心 · SDK 中心 · 六项目接入指南',
   favicon: 'img/favicon.ico',
   url: 'https://h1s97x.github.io',
   baseUrl,
@@ -35,7 +35,7 @@ const config: Config = {
   themeConfig: {
     image: 'img/og.png',
     navbar: {
-      title: 'whccb 开发者文档',
+      title: 'whccb 工作文档站',
       logo: {alt: 'whccb', src: 'img/logo.svg'},
       items: [
         {to: '/', label: '文档中心', position: 'left'},
@@ -46,10 +46,12 @@ const config: Config = {
           label: '产品文档',
           position: 'left',
           items: [
-            {to: '/docs/ocularis/', label: 'ocularis · 票据查验与 OCR'},
-            {to: '/docs/altdatahub/', label: 'altdatahub · 替代数据通'},
-            {to: '/docs/elecredit/', label: 'elecredit · 企业风控'},
-            {to: '/docs/xyj-api/', label: 'xyj-api · 上下游发票'},
+            {to: '/docs/invoice', label: 'invoice · 发票查验引擎'},
+            {to: '/docs/haina', label: 'haina · 海纳平台文档'},
+            {to: '/docs/ocularis', label: 'ocularis · 票据查验与 OCR'},
+            {to: '/docs/altdatahub', label: 'altdatahub · 替代数据通'},
+            {to: '/docs/elecredit', label: 'elecredit · 企业风控'},
+            {to: '/docs/xyj-api', label: 'xyj-api · 上下游发票'},
           ],
         },
         {type: 'search', position: 'right'},
@@ -65,11 +67,11 @@ const config: Config = {
           {label: 'SDK 中心', to: '/docs/sdk-center'},
         ]},
         {title: '资源', items: [
-          {label: '机器可读文档', href: '/capi/refs/services.md'},
+          {label: '机器可读文档', href: `pathname://${baseUrl}capi/refs/services.md`},
           {label: '平台规范', href: 'https://cnb.cool/h1s97x/whccb/ocularis/-/blob/main/STANDARD.md'},
         ]},
       ],
-      copyright: `© ${new Date().getFullYear()} h1s97x · whccb 开发者体系`,
+      copyright: `© ${new Date().getFullYear()} h1s97x · whccb 统一工作文档站`,
     },
     prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula},
     algolia: undefined,

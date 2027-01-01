@@ -1,8 +1,8 @@
 # =============================================================================
-# data-docs：xyj-api / altdatahub / elecredit 统一文档站（内容源）
+# data-docs：whccb 统一工作文档站（内容源）
 #
 # 三层分工：
-#   CNB 主仓（xyj-api / altdatahub / elecredit）
+#   CNB 主仓（xyj-api / altdatahub / elecredit / ocularis / OneFolio）
 #        │  main.push 推脱敏快照到本站 projects/<slug>/（各主仓 CI 负责）
 #        ▼
 #   CNB data-docs（本仓，内容源 + 校验 + 构建）
@@ -11,7 +11,7 @@
 #   GitHub h1s97x/data-docs（发布源）→ GitHub Actions 构建并发布 Pages
 #
 # 为什么 GitHub 侧再构建一次：让 Pages 基于「被发布的那份内容」构建，
-# 避免 CNB 构建产物与 GitHub 内容版本漂移（沿用 elecredit-docs 已验证模式）。
+# 避免 CNB 构建产物与 GitHub 内容版本漂移。
 # 凭据：GITHUB_USERNAME / GITHUB_TOKEN 来自 h1s97x/secret-env（imports 引用变量名）。
 # 脚本统一「单行 + 分号」：CNB 会折叠 script 换行，多行 if/fi 会被拼坏。
 # =============================================================================
@@ -54,9 +54,11 @@ main:
             python3 scripts/gen_nav_assets.py
             python3 scripts/gen_docusaurus_api.py
             python3 scripts/gen_capi_refs.py
+            python3 scripts/gen_nav_assets.py --check
             python3 scripts/gen_docusaurus_api.py --check
             python3 scripts/gen_capi_refs.py --check
             node scripts/check-snapshots.mjs
+            node scripts/check-config-coverage.mjs --doc docs/haina/onefolio/guide/configuration.md --surface artifacts/onefolio/config-surface.json
         - name: build site
           script: set -e; DOCS_BASE_URL=/data-docs/ DOCS_REPO_URL=https://github.com/h1s97x/data-docs DOCS_EDIT_LINK=https://github.com/h1s97x/data-docs/edit/main npm run build
     - name: sync-to-github
@@ -74,14 +76,5 @@ main:
   'api_trigger_bootstrap_pages':
     - <<: *bootstrap-github-pages
 
-  # 旧 docs 站的 GitHub Pages 加跳转提示（不删仓，保住外部旧链接）。
-  # 用 secret-env 的 PAT 经 GitHub Contents API 写 index.html；幂等（已有跳转则跳过）。
-  'api_trigger_archive_old_sites':
-    - name: archive old GitHub Pages (add redirect notice)
-      imports:
-        - https://cnb.cool/h1s97x/secret-env/-/blob/main/env.yml
-      stages:
-        - name: add redirect to old docs pages
-          image: node:22
-          script: |
-            node --input-type=module -e "const repos=['elecredit-docs','altdatahub-docs'];const target='https://h1s97x.github.io/data-docs/';const auth='Basic '+Buffer.from(process.env.GITHUB_USERNAME+':'+process.env.GITHUB_TOKEN).toString('base64');const h={Authorization:auth,'User-Agent':'cnb-docs-archive','Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};for(const repo of repos){const api='https://api.github.com/repos/h1s97x/'+repo+'/contents/index.html';const cur=await fetch(api,{headers:h});let sha='';let old='';if(cur.ok){const j=await cur.json();sha=j.sha;old=Buffer.from(j.content,'base64').toString('utf8')}if(old.includes('h1s97x.github.io/data-docs')){console.log(repo+': redirect already present');continue}const notice='<!DOCTYPE html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"0;url='+target+'\"><title>已归档</title></head><body><p>本站点已归档，文档已迁至 <a href=\"'+target+'\">Data Docs</a>。</p></body></html>';const body={message:'chore: 归档旧文档站，跳转到统一 data-docs',content:Buffer.from(notice).toString('base64'),branch:'main'};if(sha)body.sha=sha;const put=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},h),body:JSON.stringify(body)});console.log(repo+': PUT /contents/index.html ->',put.status);if(!put.ok)console.error((await put.text()).slice(0,300))}"
+  # 旧 docs 站（invoice-docs / haina-docs / elecredit-docs / altdatahub-docs）已并入本站并删除，
+  # 不再维护旧站跳转任务。

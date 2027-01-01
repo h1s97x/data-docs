@@ -1,7 +1,7 @@
 # data-docs（GitHub 发布源）的 Pages workflow
 #
 # 触发：CNB data-docs 推送后由 git-sync 落到本仓 main → 重建发布；也可手动触发。
-# 发布前闸：校验三个项目的脱敏快照 manifest/sha256/敏感串（pnpm check）。
+# 发布前闸：校验六个项目的脱敏快照 manifest/sha256/敏感串与 haina 配置面覆盖。
 # 站点事实源是 CNB data-docs，本仓只做发布，不直接编辑内容。
 
 name: Docs site
@@ -41,9 +41,11 @@ jobs:
           python3 scripts/gen_nav_assets.py
           python3 scripts/gen_docusaurus_api.py
           python3 scripts/gen_capi_refs.py
+          python3 scripts/gen_nav_assets.py --check
           python3 scripts/gen_docusaurus_api.py --check
           python3 scripts/gen_capi_refs.py --check
           node scripts/check-snapshots.mjs
+          node scripts/check-config-coverage.mjs --doc docs/haina/onefolio/guide/configuration.md --surface artifacts/onefolio/config-surface.json
 
       - name: 构建
         env:

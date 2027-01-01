@@ -1,6 +1,6 @@
 ---
 title: "release conventions"
-slug: /_legacy/release-conventions
+slug: /release-conventions
 sidebar_position: 1
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "architecture"
-slug: /_legacy/architecture
+slug: /architecture
 sidebar_position: 1
 ---
 

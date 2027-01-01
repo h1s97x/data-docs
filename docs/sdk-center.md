@@ -8,4 +8,8 @@ sidebar_position: 1
 
 多语言 SDK 矩阵与发版约定。
 
-- [发版约定](./release-conventions)
+- [invoice 客户端 SDK](/docs/invoice/guide/client-sdk)
+- [altdatahub SDK 指南](/docs/altdatahub/guides/sdks)
+- [elecredit Python SDK](/docs/elecredit/guide/python-sdk)
+- [xyj-api SDK 矩阵](/docs/xyj-api/sdks)
+- [发版约定](/docs/release-conventions)

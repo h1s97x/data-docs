@@ -8,6 +8,9 @@ sidebar_position: 1
 
 各项目 API 参考入口。
 
-- [ocularis API](./ocularis/api/)
-- [altdatahub API](./altdatahub/api/)
-- [elecredit API](./elecredit/api/)
+- [invoice API](/docs/invoice/api/verify)
+- [haina OneFolio API](/docs/haina/onefolio/api)
+- [altdatahub API](/docs/altdatahub/api)
+- [elecredit API](/docs/elecredit/api)
+- [ocularis 能力参考](/docs/ocularis/docs/reference/capabilities)
+- [xyj-api 协议](/docs/xyj-api/docs/protocol)
