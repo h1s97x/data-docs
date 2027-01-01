@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "product": "OneFolio",
+  "version": "merge-freeze-20270101",
+  "commit": "d1c1396aee576dda5197fc6a1e6c32c3c44d80f4",
+  "generatedAt": "2027-01-01T15:21:05.342Z",
+  "sources": [
+    ".env.example",
+    "docker-compose.yml"
+  ],
+  "keys": [
+    {
+      "name": "AGENT_ALLOWED_DOMAINS",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_ALLOWED_EXTENSIONS",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_API_TOKEN",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_API_URL",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_EXTRA_HEADERS",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_PROJECT_ID",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_REQUEST_METHOD",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AGENT_TIMEOUT",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "ALERT_EMAIL",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "APP_PORT",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "APP_URL",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "AUTH_MODE",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AUTH_OIDC_CLIENT_ID",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AUTH_OIDC_CLIENT_SECRET",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AUTH_OIDC_ISSUER",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "AUTH_SECRET",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "AUTH_URL",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "BOOTSTRAP_ADMIN_PASSWORD",
+      "required": false,
+      "source": "docker-compose.yml"
+    },
+    {
+      "name": "NEXT_PUBLIC_AUTH_MODE",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "OAUTH2_AUTH_HOST",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "OAUTH2_CLIENT_ID",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "OAUTH2_CLIENT_SECRET",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "OAUTH2_REDIRECT_URI",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "ONEFOLIO_IMAGE",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "PGRST_JWT_SECRET",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "POSTGRES_DB",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "POSTGRES_PASSWORD",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "POSTGRES_USER",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "S3_ACCESS_KEY_ID",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "S3_BUCKET",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "S3_ENDPOINT",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "S3_FORCE_PATH_STYLE",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "S3_REGION",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "S3_SECRET_ACCESS_KEY",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SETTINGS_ENCRYPTION_KEY",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SETUP_TOKEN",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SKIP_BOOTSTRAP_ADMIN",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SMTP_FROM",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SMTP_HOST",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SMTP_PASS",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SMTP_PORT",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SMTP_USER",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "STORAGE_DRIVER",
+      "required": false,
+      "source": ".env.example"
+    },
+    {
+      "name": "SUPABASE_SERVICE_ROLE_KEY",
+      "required": true,
+      "source": ".env.example"
+    },
+    {
+      "name": "SUPABASE_URL",
+      "required": true,
+      "source": ".env.example"
+    }
+  ]
+}
