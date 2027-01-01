@@ -21,6 +21,7 @@
 | 10 端点 + 签名协议 | ✅ 可用 | 签名 MD5(sn+ts+body+appKey)，Header 传输；真实响应验证 |
 | 契约驱动生成 | ✅ 可用 | `openapi/openapi.yaml`（含 `x-` 扩展）→ `sdk.json` → 7 语言端点/错误/司法枚举产物；CI 双重 `--check` 门禁 |
 | 错误契约（19 条） | ✅ 可用 | category / exitCode(1-4) / retryable 三元组，跨语言一致 |
+| 超时 / 重试 / 幂等 | ✅ 可用 | 7 语言统一契约 `contract/retry.json`：连接 10s / 请求 15s / graph+judicial 60s；默认 1 次尝试，显式开启夹紧 1..3；仅重试网络/超时/契约 retryable；退避 500ms×2 cap 8s + 0..20% 抖动，遵守 `Retry-After`（封顶 30s）；每次重试重新签名；幂等键仅本地缓存成功响应（上游无幂等协议，不发送） |
 | 能力服务 / MCP / Skill | ✅ 可用 | 独立 HTTP 服务 + AI 接入层；凭据只在服务端 |
 | 历史两步验证 | ⚠️ 已知 | 旧库曾发布不可用版本（`0.0.1`/`0.0.2`），可用版本从 `0.0.3` 起；详见 [`docs/publishing.md`](docs/publishing.md) |
 
@@ -31,7 +32,7 @@
 export ELECREDIT_APP_ID=<你的 App ID>
 export ELECREDIT_APP_KEY=<你的 App Key>
 
-# 2a. Python SDK（requests 缺失时自动回退标准库 urllib）
+# 2a. Python SDK（运行时依赖 typer/rich/dotenv/requests，详见 sdks/python/pyproject.toml；requests 缺失时核心回退 urllib）
 cd sdks/python
 python3 -c "
   from elecredit import ElecreditClient
@@ -72,7 +73,7 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 
 | 语言 | 目录 | 说明 |
 |---|---|---|
-| Python | [`sdks/python/`](sdks/python/README.md) | `elecredit`，核心零第三方依赖 + CLI |
+| Python | [`sdks/python/`](sdks/python/README.md) | `elecredit`，运行时依赖 typer/rich/dotenv/requests（未装 requests 时核心回退 urllib）+ CLI |
 | TypeScript | [`sdks/typescript/`](sdks/typescript/README.md) | `@h1s97x/elecredit` CLI + 可嵌入库 |
 | Java / Go / C# | `sdks/java/`、`sdks/go/`、`sdks/csharp/` | 各自 Maven / 标准库 / 零 NuGet |
 | Rust / C | `sdks/rust/`、`sdks/c/` | Rust 按需引入依赖；C 走系统库 |
@@ -83,7 +84,8 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 .
 ├── contract/
 │   ├── sdk.json             生成物（由 openapi/openapi.yaml 的 x- 扩展生成）
-│   ├── vectors.json         跨语言行为向量（错误 / 端点 / 司法 type）
+│   ├── vectors.json         跨语言行为向量（错误 / 端点 / 司法 type），7 语言消费者共同校验
+│   ├── retry.json           跨语言超时 / 重试 / 退避 / 幂等契约（唯一真源）
 │   ├── verify.py            契约一致性门禁
 │   └── generated.json       生成物 sha256 manifest
 ├── tools/gen_sdk_contract.sh OpenAPI → sdk.json（--check 门禁）
@@ -113,9 +115,15 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 ## 开发
 
 ```bash
+python contract/verify.py all                          # 契约一致性门禁（CI 也跑）
 python tools/gen_code.py --check                       # 生成物必须与契约一致（CI 也跑）
 (cd sdks/python && python -m ruff check elecredit/ tests/ && python -m pytest tests/ -q)
-(cd sdks/typescript && npm ci && npm run build && npm test -- --run)
+(cd sdks/typescript && npm ci && npm run verify && npm run lint && npm run format && npm run test:coverage)
+(cd sdks/java && mvn -B -q test)
+(cd sdks/go && go vet ./... && go test ./...)
+(cd sdks/csharp && dotnet run --project tests/Elecredit.Tests)
+(cd sdks/rust && cargo test)
+(cd sdks/c && make test)
 ```
 
 ## 发布

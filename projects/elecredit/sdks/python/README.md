@@ -64,6 +64,16 @@ internal = ElecreditClient(app_id="...", app_key="...",
 `tests/test_base_url.py` 对此逐字节锁住。两个实务前置条件：签名用毫秒时间戳，机器时钟不同步会吃
 `SYS002`；出口 IP 变化后需服务商加白，否则 `SYS006`。
 
+### 超时、重试与幂等
+
+- 默认超时 15s（连接超时 10s），`graph` 与 `judicial` 为 60s；
+- 默认只尝试 **1 次**（可能计费，不自动重复）；`ElecreditClient(..., max_attempts=3)` 显式开启，
+  夹紧 1..3（含首次），只重试网络/超时/契约 `retryable`；退避 500ms×2^(n-1) cap 8s + 0..20% 抖动，
+  遵守 `Retry-After`（秒/HTTP-date，封顶 30s）；每次重试重新生成 `sn`/`ts` 并重新签名；
+- 幂等键：`client.post(path, payload, idempotency_key="...")` / `client.query(..., idempotency_key=...)`；
+  上游没有幂等协议，key **不会发送**给上游，只在本地缓存**成功**响应（失败不缓存、不因 key 自动重试）。
+  跨语言规范唯一真源见 `contract/retry.json`。
+
 ### 端点口径：三端一致（10 端点）
 
 | 端口 | 对应物 |
@@ -254,6 +264,11 @@ tests/
 ├── test_judicial_params.py      D11 参数构造与校验
 ├── test_judicial_summary.py     D11 汇总视图 judicial_summary
 ├── test_judicial_all.py         D11 扇出 judicial_all
+├── test_retry.py                超时 / 重试 / 退避 / Retry-After / 幂等键
+├── test_contract_vectors.py     跨语言契约向量（contract/vectors.json）
+├── test_generated.py            生成物一致性
+├── test_redact.py               脱敏
+├── test_base_url.py             网关地址解析
 ├── test_cli.py                  Typer CLI：选项 → 客户端调用映射、错误分类 exit code
 ├── test_version.py              版本号一致性
 └── test_client_integration.py   生产集成测试（mark: integration，需真实凭据）
@@ -261,8 +276,10 @@ tests/
 
 ## 依赖
 
-- **运行时**：typer + rich + python-dotenv + requests（都是可选兜底，urllib 也能跑）
-- **零 pip install 模式**：仅用标准库
+- **运行时依赖**（见 `pyproject.toml`）：`typer` / `rich` / `python-dotenv` / `requests`。
+  CLI 需要 `typer` + `rich`，`.env` 自动加载需要 `python-dotenv`，HTTP 默认走 `requests`；
+- **回退**：未安装 `requests` 时，核心 SDK 自动回退标准库 `urllib`（直接 `sys.path` 引用 `elecredit` 也能跑）；
+- 这不是「零第三方依赖」的包，请按上面的运行时依赖安装（`pip install -e ".[dev]"`）。
 
 ## 生产验证
 

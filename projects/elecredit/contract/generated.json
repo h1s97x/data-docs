@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "generatedBy": "tools/gen_code.py",
-  "generatorSha256": "9b94d2a4ac677d8f726873b4cd180f4cd09296a80f5e9bd87f8f3006aa510408",
+  "generatorSha256": "5725ef5c63d5216652a88bf6d1a872a7919dd1eae7d219cab48af4f66a47fc26",
   "contract": {
     "version": 1,
     "endpoints": 10,
@@ -60,11 +60,11 @@
   "files": [
     {
       "path": "sdks/c/include/elecredit_generated.h",
-      "sha256": "f52617266053720e2e95363d3bed6e2d1dbf522034e43eadc01e48e5aa7e8354"
+      "sha256": "4d68b80cf44aab94bb7086fa1af66527109f27aca08ed15b67e38a0c86e02b92"
     },
     {
       "path": "sdks/c/src/elecredit_generated.c",
-      "sha256": "2734781c8a9fc44993063a8c8c1c12b1fbc9a4503a646eca81a9f5f7abdcda26"
+      "sha256": "bfb2c91e544249b06b5ef0bc9b017db31b5d39305a66e0e74427cee90933ed9f"
     },
     {
       "path": "sdks/csharp/src/Elecredit/Generated.cs",
@@ -76,7 +76,7 @@
     },
     {
       "path": "sdks/java/src/main/java/com/elecredit/Generated.java",
-      "sha256": "7e52e74ca0fb7971d95bb3d7b8acb68223dfc95e91d6af6215f80219ef5cc319"
+      "sha256": "2d56020a3b9d6c7f51e7097fff79d3fa2627d637afaf0eaff6d96fe660c2f53b"
     },
     {
       "path": "sdks/python/elecredit/endpoints_generated.py",

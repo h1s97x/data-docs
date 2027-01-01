@@ -120,7 +120,7 @@ P2-7（文档站闸门读主仓工件）**已作废**：`docs/site/` 已于 2026
 
 | 项 | 处置 | 验证 |
 |---|---|---|
-| 重试判据 | `client.py:_post` 由「码黑名单」改为查异常自带的 `retryable`：`SYS044 资源不存在`、`SYS005 余额不足`、全部认证类码不再重试；`999` / `SYS008` / 网络异常继续退避（2^n×100ms） | 新增 `tests/test_retry.py` 6 例 |
+| 重试判据 | `client.py:_post` 由「码黑名单」改为查异常自带的 `retryable`：`SYS044 资源不存在`、`SYS005 余额不足`、全部认证类码不再重试；`999` / `SYS008` / 网络异常继续退避（旧版 `2^n×100ms`，后于 8.1m 统一为 500ms×2^(n-1) cap 8s + 抖动） | 新增 `tests/test_retry.py` 6 例 |
 | 每次重新签名 | `sign_request()` 从循环外移进循环。原实现三次重试共用同一个 `request-sn` 与时间戳 → `SYS007 流水号重复` 的重试**必然再失败**，纯属白跑 3 次 | 同上，`test_retryable_code_is_retried_with_fresh_signature` 断言三个 sn 互不相同 |
 | 负向自检 | 把 `client.py` 回退到旧实现再跑新用例 | **2 例红**（SYS044 被重试、三次 sn 相同），恢复修复后 6 例全绿 |
 
@@ -128,7 +128,7 @@ P2-7（文档站闸门读主仓工件）**已作废**：`docs/site/` 已于 2026
 
 | 项 | 处置 | 验证 |
 |---|---|---|
-| 重试（S） | Go / C / Rust / C# 补标准重试：判据是异常自带的 `retryable`、最多 3 次（`MaxAttempts` / `max_attempts` / `with_max_attempts` 可配）、`2^n×100ms` 退避、**每次重新签名**；缺凭据分支同样输出 hint | Go `TestRetryFollowsContract` + `TestNonRetryableCodeIsNotRetried`；C 用 fork 假上游的 `test_retry`（断言 3 次请求、三个 sn 互异、SYS044 只发 1 次）；Rust `retry_follows_contract_and_refreshes_sn` + `non_retryable_code_is_not_retried`；C# 两组断言（同上语义） |
+| 重试（S） | Go / C / Rust / C# 补标准重试：判据是异常自带的 `retryable`、最多 3 次（`MaxAttempts` / `max_attempts` / `with_max_attempts` 可配）、旧版 `2^n×100ms` 退避（8.1m 已统一为 500ms×2^(n-1) cap 8s + 抖动，默认 1 次尝试）、**每次重新签名**；缺凭据分支同样输出 hint | Go `TestRetryFollowsContract` + `TestNonRetryableCodeIsNotRetried`；C 用 fork 假上游的 `test_retry`（断言 3 次请求、三个 sn 互异、SYS044 只发 1 次）；Rust `retry_follows_contract_and_refreshes_sn` + `non_retryable_code_is_not_retried`；C# 两组断言（同上语义） |
 | 脱敏（T） | 七门统一：`apiKey=` / `appKey:` / `token=` / `authorization:` / `cookie=` / `secret=` / `password=` 这类赋值替换为 `[REDACTED]`，CLI 在打印错误与 hint 前套一层。**顺带把 `app key` 加进规则** —— 凭据的字段名本身就叫 App Key，原 Node 规则漏掉它，等于最该打码的那个没打 | Node 4 例（新增 `tests/redact.test.ts`）、Python 8 例、Go 3 例、C `test_redact`、Rust 3 例、C# 6 条断言、Java `redactHidesSecretAssignments` |
 
 
@@ -170,6 +170,17 @@ P2-7（文档站闸门读主仓工件）**已作废**：`docs/site/` 已于 2026
 | 部署 | 新增 `service/compose.gateway.yml`：不发布端口、只加入 backend 网络，网关公共参数用 `${VAR:?}` 强制注入，不依赖 App ID / App Key | compose 文件与 `.env.example`、`service/README.md` 同步 |
 | 响应形状已按内网实测补充 | 2026-11-17 内网测试台确认三类主体壳：`data[].[产品码]Data`（scale）、`data[].resultData.[产品码]Data`（actual_controller）与 `data[].data`（股权穿透）；`_business_body()` 已据此收敛并补测试。机构名字段已固定为 `eds_operateorgname` | 原始网关信封截图仍未回传，当前依据能力服务输出与脱敏探针推定，拿到后做最终确认 |
 
+## 8.1m 已闭环（2027-01-01 7 语言重试/幂等统一 + 向量 + MCP 动态派生）
+
+| 项 | 处置 | 验证 |
+|---|---|---|
+| 统一契约 | 新增 `contract/retry.json`（超时 / 重试 / 退避 / `Retry-After` / 幂等），`contract/verify.py` 增 `retry` 检查并纳入 `all` | `python contract/verify.py all` 全绿 |
+| 7 语言实现 | Python / TS / Java / Go / C# / Rust / C：连接超时 10s、请求 15s、graph+judicial 60s；默认 1 次尝试、显式夹紧 1..3；仅重试网络/超时/契约 `retryable`；退避 500ms×2^(n-1) cap 8s + 0..20% 抖动；`Retry-After` 秒/HTTP-date 封顶 30s；**每次重试重新签名**；幂等键仅本地缓存成功响应（上游无幂等协议，不发送） | Python 231 passed / TS 111 passed / Java 26 tests / Go ok / C# ok / Rust 17 tests / C make test |
+| 语言支持补齐 | 为 Java / Go / C# / Rust / C 补 `contract/vectors.json` 消费测试（错误契约 / 端点 / 司法枚举），消费方 7 语言齐备；`.cnb.yml` 新增 5 条 SDK pipeline（push / PR / 每周全量） | 各语言测试全绿；YAML anchor 展开校验通过 |
+| MCP | `mcp/server.py` 从 `contract/capabilities.json` 动态派生 13 个 tools（11 能力 + `elecredit_query_full` + `elecredit_health`），`verify.py` 校验 `REQUIRED_MCP_FIELDS` | `mcp/tests` 27 tests 全绿 |
+| 覆盖率门槛 | Python 74 → 78（实测 82.71%；TS 门槛 52/37/45/54 → 55/40/46/56，实测 63.82/54.13/50.68/64.68） | 本地 `--cov-fail-under=78` 与 `npm run test:coverage` 通过 |
+| 文档口径 | `README.md` / `AGENTS.md` / `sdks/*/README.md` 修正「核心零第三方依赖」为真实运行时依赖（typer/rich/dotenv/requests，缺 requests 时回退 urllib），并统一重试/幂等/超时口径 | 全仓文档更新 |
+
 ## 8.2 仍待办
 
 | # | 问题 | 证据 | 建议 |
@@ -185,7 +196,7 @@ P2-7（文档站闸门读主仓工件）**已作废**：`docs/site/` 已于 2026
 | 0i | **GitHub 侧发布链路名不副实（缺陷 2）**：`sdk-publish.yml` 的 `TWINE_PASSWORD` 与 `sdks/typescript-publish.yml` 私有分支的 `NODE_AUTH_TOKEN` 都读 `secrets.CNB_TOKEN`，而 GitHub 上从未配置过这个 secret（实际有 `NPM_TOKEN` 与 `CNB_GIT_TOKEN`；前者是 npmjs.org 的 token，对 CNB 制品库无效）→ 推 tag 时 GitHub 那条必然失败 | Actions 日志：`需要仓库 secret CNB_TOKEN（CNB 访问令牌…）` → `Process completed with exit code 1` | 已修复：删除两个发布 workflow，发布统一收进 CNB（见 0h），GitHub 只留 CI（5 平台矩阵 + sdk CI）。若日后要公开发布到 npmjs.org / PyPI 官方源，再单独加一条 CNB 任务并把 token 配在 **CNB 侧**密钥仓库，而不是 GitHub |
 | A | `--format` 选项除 `json` 外无效：`output/*`（renderer/table/json）与 `cli/context.ts`、`cli/i18n.ts`、`contracts/envelope.ts`、`contracts/registry.ts`、`process/*` 仍未接线 | `register.ts` 只有 JSON 输出分支；这些模块除自身定义外无 import | **已处置（2026-09-30）**：查证这些模块是**另一个股票/基金数据项目的复制残留**（`cli/i18n.ts` 全是 `thscode`/复权因子/基金文案，`output/json.ts` 会把键 snake_case 化——与当前输出契约冲突），故**接线是错的方向**，改为删除：`output/{renderer,table,json}.ts`、`cli/{context,i18n}.ts`、`contracts/registry.ts`、`schemas/command-envelope.schema.json`。同时把「静默忽略」修掉：`--format` 传非 json 现在报 `ELECREDIT_UNSUPPORTED_FORMAT` + `exit 2`，新增 `tests/cli-format.test.ts`（3 用例）锁住。`contracts/envelope.ts` 当时保留为**预留**（见 B）；**2026-10-12 已删除** —— 复核发现它**连测试都不引用**，本行原文「仅测试引用」的表述有误 |
 | B | 错误信封未使用 `errorEnvelope`（`retryable` / `requestId` / `diagnostics` / `reportUrl` 字段不会输出） | `main.ts` 只手写 4 个字段 | **已处置（2026-10-12）：删除**。复核证据推翻了「预留」的前提：① `contracts/envelope.ts` **零引用**（连测试都没有，原文「仅测试引用」不实）；② `ResultMeta.adjust` 注释写着「价格复权模式（`qfq`/`hfq`）」——证券行情词汇，属**另一个股票/基金数据项目**的复制残留（同 2026-09-30 删掉的 `schemas/command-envelope.schema.json`）；③ 其信封形状（`meta.cliVersion`/`meta.schemaVersion`/`error.retryable`）与线上**已文档化**的契约 `{ok,error:{code,category,message,hint?}}` 冲突，接线反而是不必要的对外契约变更。**教训：判定「仅测试引用」也要实测 grep —— 当时没人查过**。详见 [03 §3.3](03-node-cli.md) 的「已删除的遗留模块（2026-10-12）」 |
-| C | `retry.ts` 的 `RETRYABLE_BUSINESS_CODES`（4001/5001…）与 `parseRetryAfter` 未被 `client.ts` 使用 | `client.ts` import 列表 | **已处置（2026-09-30）**：① `RETRYABLE_BUSINESS_CODES` 删除——业务码重试是从未实现的**策略**，保留空壳只会误导；② `parseRetryAfter` **接线**：client 遇到可重试状态码/业务码时优先按服务端 `Retry-After` 退避（`MAX_RETRY_AFTER_MS` 封顶 30s），无该头才退回指数退避 + 抖动；新增 `tests/retry-after.test.ts`（6 用例，含 `Retry-After: 2` → 睡 2s、缺头 → 2200ms） |
+| C | `retry.ts` 的 `RETRYABLE_BUSINESS_CODES`（4001/5001…）与 `parseRetryAfter` 未被 `client.ts` 使用 | `client.ts` import 列表 | **已处置（2026-09-30）**：① `RETRYABLE_BUSINESS_CODES` 删除——业务码重试是从未实现的**策略**，保留空壳只会误导；② `parseRetryAfter` **接线**：client 遇到可重试状态码/业务码时优先按服务端 `Retry-After` 退避（`MAX_RETRY_AFTER_MS` 封顶 30s），无该头才退回指数退避 + 抖动；新增 `tests/retry-after.test.ts`（6 用例，含 `Retry-After: 2` → 睡 2s、缺头 → 退避（后于 8.1m 统一为首次 550ms @ random=0.5）） |
 | D | `endpoints.py` 元组第 4 项（是否分页）无代码消费 | `endpoints.py` / `test_endpoints.py` | 用于文档生成或删除 |
 | E | `ELECREDIT_PROFILE` 只影响 keyring 的 profile 名，Python 侧无对应概念 | `config.ts` vs `credentials.py` | 统一或明确为 Node 专有 |
 | F | `package.json` 的 `skills@1.5.15` 依赖无任何 import | `search_content` | **已删除（2026-09-30）**：确认 `src/`、`tests/`、`scripts/` 零引用后从 `package.json` 移除，并用 `npm install --package-lock-only` 同步 `npm-shrinkwrap.json`；`npm ci` 干净通过（包数 157 → 156），43 个用例不受影响 |
@@ -208,5 +219,5 @@ P2-7（文档站闸门读主仓工件）**已作废**：`docs/site/` 已于 2026
 |----|------|
 | Node `compactJson` 剔除空字符串值、Python 保留 | 两者都保证「发送的 body = 参与签名的 body」，各自自洽；差异只体现在可选空参数上。保持现状，避免把空串发给上游 |
 | B06 用 `entityName`、D07/D14 用其他字段名 | 这是上游 API 本身的字段命名（税务端点就是 `entityName`），非缺陷 |
-| Node 每次重试重算签名、Python 只算一次 | 两者都能通过；Node 的实现对时钟漂移更健壮 |
+| 重试时的签名与默认次数 | 7 语言统一：每次尝试都重新生成 sn/ts 并签名（复用 `request-sn` 会触发 `SYS007`）；默认只尝试 1 次（计费安全），显式开启夹紧 1..3；见 8.1m |
 | `ExitCode = 5`（local-data）无对应场景 | 保留为契约位，无害 |

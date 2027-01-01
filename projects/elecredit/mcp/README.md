@@ -4,8 +4,9 @@
 [Model Context Protocol](https://modelcontextprotocol.io) 工具，让支持 MCP 的
 AI 客户端（Claude Desktop、CodeBuddy、Cursor、Cline 等）直接查询企业征信数据。
 
-**纯标准库、零 pip install**，提供两种 transport，共用同一套 9 个 tools 与同一个
-`handle_request()`：
+**纯标准库、零 pip install**，提供两种 transport，共用同一套 13 个 tools 与同一个
+`handle_request()`。工具清单在运行时从 `contract/capabilities.json` 动态派生
+（能力项 + `extraMcpTools`），新增端点只改契约一处：
 
 | transport | 入口 | 适用 |
 |---|---|---|
@@ -40,8 +41,15 @@ Streamable HTTP 是「常驻服务 + 一个 URL」，客户端只要能访问那
 | `elecredit_query_admin_punishment` | 行政处罚 | `company_name` |
 | `elecredit_query_tax` | 税务信用 | `company_name`, 可选 `tax_type` |
 | `elecredit_query_shareholding` | 股权穿透 | `company_name`, 可选 `level` / `ratio` |
+| `elecredit_query_bidding` | 招投标信息 | `company_name` |
+| `elecredit_query_actual_controller` | 疑似实际控制人 | `company_name` |
+| `elecredit_query_restricted_consumer` | 人员限制高消费（D14） | `person_name`, `id_no` |
+| `elecredit_query_judicial_comprehensive` | 董监高司法综合（P1040010） | `company_name`, `person_name` |
 | `elecredit_query_full` | 四模块聚合 | `company_name` |
 | `elecredit_health` | 健康检查（不鉴权） | 无 |
+
+入参按各工具的 `inputSchema` 校验：必填缺失、类型不符或出现未声明参数都会返回
+`isError: true` 的文本结果，不会触达上游。
 
 ## 1. stdio transport（本机）
 
@@ -189,5 +197,5 @@ printf '%s\n' \
 ## 测试
 
 ```bash
-python -m unittest discover -s mcp/tests -v      # stdio + Streamable HTTP，25 个用例
+python -m unittest discover -s mcp/tests -v      # stdio + Streamable HTTP，27 个用例
 ```

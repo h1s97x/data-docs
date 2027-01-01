@@ -58,9 +58,11 @@ ElecreditClient(
     app_id: str,
     app_key: str,
     base_url: str = "https://api.elecredit.com",
-    timeout: float = 15.0,        # 常规端点
-    graph_timeout: float = 60.0,  # 仅 graph 端点
-    max_attempts: int = 3,
+    timeout: float = 15.0,          # 常规端点
+    graph_timeout: float = 60.0,    # graph 端点
+    judicial_timeout: float = 60.0, # judicial 端点
+    connect_timeout: float = 10.0,  # 连接超时
+    max_attempts: int = 1,          # 默认 1 次（计费安全）；显式传入夹紧 1..3
 )
 ElecreditClient.from_env(base_url=DEFAULT_BASE_URL) -> ElecreditClient   # 类方法工厂
 ```
@@ -69,11 +71,11 @@ ElecreditClient.from_env(base_url=DEFAULT_BASE_URL) -> ElecreditClient   # 类�
 
 | 方法 | 说明 |
 |------|------|
-| `_post(path, body, *, timeout=None)` | 签名一次 → 循环最多 `max_attempts` 次调用 `_do_post`；`SYS005` 与 `SYS001/002/003/004/006` **立即抛出不重试**；其余 `sleep(2**attempt * 0.1)` 后退避 |
+| `_post(path, body, *, timeout=None, idempotency_key=None)` | 循环最多 `max_attempts` 次（默认 1，夹紧 1..3）：**每次尝试重新生成 sn/ts 并签名**；只重试网络/超时/契约 `retryable`；退避 `min(500×2^(n-1), 8000)` + 0..20% 抖动，遵守 `Retry-After`（封顶 30s）；`SYS005`/认证类/`SYS044` 立即抛出；幂等键仅本地缓存成功响应 |
 | `_do_post(path, signed, timeout)` | 组装 headers（`SignedRequest.as_headers(app_id)` + `Content-Type`），按 `_HAS_REQUESTS` 分派 |
 | `_post_requests(...)` | `requests.post`；`Timeout`→`UpstreamError("TIMEOUT")`；`ConnectionError`→`UpstreamError("NETWORK")` |
 | `_post_urllib(...)` | `urllib.request.urlopen(..., context=ssl.create_default_context())`；`HTTPError`→`classify_error`；`URLError`→`UpstreamError("NETWORK")`；`TimeoutError`→`UpstreamError("TIMEOUT")` |
-| `query(endpoint_key, **kwargs)` | 通用调用：查 `ENDPOINTS` → 选超时（graph 用 `graph_timeout`）→ 成功返回 `extract_result_data`，否则 `raise classify_error(...)` |
+| `query(endpoint_key, **kwargs)` | 通用调用：查 `ENDPOINTS` → 选超时（graph 用 `graph_timeout`、judicial 用 `judicial_timeout`）→ 支持 `idempotency_key` → 成功返回 `extract_result_data`，否则 `raise classify_error(...)` |
 | `fuzzy / deep / scale / tax / admin_punishment / judicial / xgbzxr / graph / bidding / actual_controller` | 10 个便捷方法，内部构造 body 后调 `query()`（与 Node CLI 命令、REST 契约一一对应；B04/P0020019 的字段是 `entInfo`，D11 是 `entityName`；实控人路径是大小写敏感的小写 `SaicinvWh`） |
 | `judicial_summary(entity_name)` | **D11 汇总视图**（非端点方法）：1 次调用返回 `{totalCount, totalPage, types: {12 类: {count, pages}}, meta, …}`。用于「这家公司各类诉讼有多少」；要明细再按 `type` 逐类型取。内部**不传分页参数**（曾试 `range=1` 压小返回体，但那会让上游按每页 1 条重算 `totalPage`，语义被改坏） |
 | `judicial_all(entity_name, *, types=None, max_pages=1, range=20, concurrency=1)` | **D11 多类型明细扇出**：先 1 次汇总，再对**计数非 0** 的类型各取首页（`max_pages` 按该类型总页数自动夹紧，防 `pageNo` 超界 `999`），跨类型按 `entryId` 去重后分桶。返回 `{summary, byType(恒定 12 键), records, fetched, errors, truncated, calls}`；`calls` 即实际计费调用次数。单类型失败只进 `errors`，不影响其它类型 |
@@ -182,7 +184,8 @@ RATE_LIMIT_CODES = _sys_codes_in("rate_limit")     # {"SYS008"}
 parse_response(raw_text) -> dict          # JSON 解析，空串 → {}
 is_success(envelope) -> bool              # code in ("", "000", "001")
 extract_result_data(envelope) -> Any      # envelope["resultData"]（外层，未解产品码）
-classify_error(code, msg, raw=None, *, http_status=None) -> ElecreditError
+parse_retry_after(value, now_ms=None) -> float | None  # 在 client.py；秒 / HTTP-date → 毫秒，封顶 30s
+classify_error(code, msg, raw=None, *, http_status=None, retry_after_ms=None) -> ElecreditError
 
 # 产品码解包（纯新增，不改上面任何函数的行为）
 detect_product_code(payload) -> str | None        # 探测 "[产品码]Data" 里的码，如 "P0030089"
@@ -305,6 +308,6 @@ fuzzy(ent_name="贵州茅台")            # 内部 _global_client().fuzzy(...)
 
 `pyproject` 注册 markers：`integration`（需真实凭据）、`slow`（>1s）。ruff 规则 `E,F,I,N,W,UP`，忽略 `E501`，line-length 100，target py310。
 
-**覆盖率门槛**（2026-10-12 加）：CI 跑 `pytest --cov=elecredit --cov-fail-under=74`。门槛由 55 抬高而来 —— P2-8 补上 `cli.py` 的测试后，`cli.py` 自身 0% → 97%、总覆盖率 55.78% → 76.53%，门槛得以跟着水位走。留约 2.5pt 余量吸收 Python 3.10 / 3.12 的统计差异。
+**覆盖率门槛**（2026-10-12 加）：CI 跑 `pytest --cov=elecredit --cov-fail-under=78`。门槛由 55 抬高而来 —— P2-8 补上 `cli.py` 的测试后，`cli.py` 自身 0% → 97%、总覆盖率 55.78% → 76.53%；2026-11 引入契约向量与重试用例后实测 82.71%，门槛适度提到 78，留约 4pt 余量吸收 Python 3.10 / 3.12 的统计差异。
 
 > 上表的用例数（9/13/14/…）是 2026-10-12 的实测值，会随迭代变化；`pyproject` 的覆盖率门槛才是硬约束，用例数只是快照。

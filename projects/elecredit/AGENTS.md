@@ -20,7 +20,7 @@
 | 子项目 | 路径 | 语言 | 覆盖 |
 |--------|------|------|------|
 | Node.js CLI | `sdks/typescript/` | TypeScript | 10 端点 + 动态命令注册 + 惰性认证 |
-| Python SDK + CLI | `sdks/python/elecredit/` | Python 3.10+ | 10 端点便捷方法 + Typer CLI（10 个子命令；SDK 只用标准库也能跑，CLI 需 `typer`） |
+| Python SDK + CLI | `sdks/python/elecredit/` | Python 3.10+ | 10 端点便捷方法 + Typer CLI（10 个子命令；运行时依赖 typer/rich/dotenv/requests，未装 requests 时核心回退 urllib） |
 | Agent Skill | `plugins/skills/elecredit-skill/`（本地克隆，不入库） | Markdown | 路由决策 + 签名黄金样本 + 错误分类（独立 skill 仓库，专家仓通过 submodule 引用） |
 | REST API 契约 | `openapi/openapi.yaml`（机器真源）· `docs/api/elecredit/*.md`（人读，被契约测试守护） | OpenAPI + Markdown | 10 端点参数/响应字段 |
 | 能力注册表 | `contract/capabilities.json` | JSON | 能力名→SDK 方法/计费产品码/入参映射的唯一真源；`service/capabilities.py` 启动时读取，勿在服务代码里复制 |
@@ -30,7 +30,7 @@
 | Rust SDK | `sdks/rust/` | Rust 1.85 | libcurl + serde_json：10 端点方法 + 错误契约 + `elecredit-rs` CLI（10 子命令） |
 | C# SDK | `sdks/csharp/` | .NET 8 | 零 NuGet：10 端点方法 + 错误契约 + `elecredit-cs` CLI（10 子命令） |
 | **能力服务** | `service/` | Python 3.12 标准库 | 可独立部署的 HTTP 服务：11 能力 + `full` 聚合；对外契约 `openapi/service.yaml`，部署见 `service/README.md`。主仓只发能力名 + 企业名，不接触签名/产品码/凭据 |
-| **MCP Server** | `mcp/` | Python 3.12 标准库 | 9 个 MCP tools；两种 transport 共用 `handle_request()`：`server.py` = stdio，`http_server.py` = Streamable HTTP 单端点 `/mcp`（可选容器 `mcp/Dockerfile`）。配置见 `mcp/README.md` |
+| **MCP Server** | `mcp/` | Python 3.12 标准库 | 13 个 MCP tools（从 `contract/capabilities.json` 动态派生）；两种 transport 共用 `handle_request()`：`server.py` = stdio，`http_server.py` = Streamable HTTP 单端点 `/mcp`（可选容器 `mcp/Dockerfile`）。配置见 `mcp/README.md` |
 | **能力服务 Skill** | `skills/elecredit-service/` | Markdown + 标准库脚本 | 面向已部署服务的 Agent Skill：先 `normalize` 补全全称再查询、错误分类、大结果落盘。与 `plugins/skills/elecredit-skill`（直连服务商、需 App Key 签名）**定位不同，不要混用** |
 
 **代码准入门槛**：**不进 CI 的代码不入库**。示例 / 演示工程只有两种形态 —— 进 CI（`typecheck` / `build` /
@@ -97,6 +97,18 @@ signature = hashlib.md5(signStr.encode("utf-8")).hexdigest()
 唯一真源：`sdks/typescript/src/infrastructure/elecredit/envelope.ts:ERROR_CONTRACT` 与
 `sdks/python/elecredit/envelope.py:ERROR_CONTRACT`（由 `sdks/typescript/tests/error-contract-consistency.test.ts` 双向校验）。
 
+## 超时 / 重试 / 幂等（7 语言统一）
+
+唯一真源 `contract/retry.json`（7 语言实现与单测共同遵守）：
+
+- 超时：连接 10s、普通请求 15s、`graph` / `judicial` 60s；
+- 重试：默认最多 **1 次尝试**（可能计费/有副作用，默认不自动重复）；显式开启后夹紧 **1..3**（含首次）；
+  仅重试网络/超时/契约 `retryable`；指数退避 `500ms × 2^(n-1)` cap 8s + 0..20% 抖动；
+  遵守 `Retry-After`（秒或 HTTP-date，封顶 30s）；
+- 签名：**每次尝试重新生成 `sn`/`ts` 并重新签名**（复用 `request-sn` 会触发 `SYS007 流水号重复`）；
+- 幂等：上游协议**没有**幂等头/参数，不得伪造发送；调用方可传幂等键（SDK 本地仅缓存**成功**响应，
+  失败不缓存、不因 key 自动重试）。
+
 ## 大数据纪律
 
 禁止把全量原始结果输出到对话。大结果（graph 深层穿透、分页全集）必须落盘，只报告路径、行数和摘要。
@@ -104,7 +116,7 @@ signature = hashlib.md5(signStr.encode("utf-8")).hexdigest()
 ## 执行验证
 
 ```bash
-# Python SDK 冒烟（核心零依赖）
+# Python SDK 冒烟（运行时依赖见 sdks/python/pyproject.toml；未装 requests 时核心回退 urllib）
 export ELECREDIT_APP_ID=... ELECREDIT_APP_KEY=...
 cd sdks/python
 python3 -c "from elecredit import ElecreditClient; print(ElecreditClient.from_env().fuzzy(ent_name='贵州茅台'))"
@@ -120,6 +132,8 @@ node dist/cli/main.js auth status    # 凭据来源检查（不需要真实凭�
 node dist/cli/main.js capabilities
 
 # CI（在 CNB 跑，GitHub Actions 侧已无 CI）
-#   push main / PR → 增量（ifModify 命中才跑）；每周一 09:00 全量（Python 3.10+3.12、Node 22+24、arm64）
-.cnb.yml      # ci-python-sdk / ci-typescript-cli / ci-openapi-contract 三条 pipeline
+#   push main / PR → 增量（ifModify 命中才跑）；每周一 09:00 全量
+#   （Python 3.10+3.12、Node 22+24、Java 17、Go 1.22、.NET 8、Rust 1.85、GCC 13，含 arm64 断言）
+.cnb.yml      # ci-python-sdk / ci-typescript-cli / ci-openapi-contract / ci-elecredit-service /
+              # ci-elecredit-mcp-skill / ci-java-sdk / ci-go-sdk / ci-csharp-sdk / ci-rust-sdk / ci-c-sdk
 ```

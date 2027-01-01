@@ -119,15 +119,15 @@
       │
 6. ElecreditClient.request[T]({ path, body, schema, timeoutMs })
       │
-7. for attempt in 0..maxAttempts-1:
-      ├─ attempt>0 → sleep(retryDelayMs(attempt, random))
-      ├─ signRequest(body, appKey, 'MD5')         → sn/ts/signature/bodyString
-      ├─ fetch(POST, headers{signature…}, bodyString, AbortSignal(timeout))
-      ├─ !resp.ok → 可重试状态码(429/502/503/504)则 continue，否则抛
+7. for attempt in 0..maxAttempts-1:            # 默认 1 次；显式开启后夹紧 1..3
+      ├─ attempt>0 → sleep(Retry-After 或 retryDelayMs(attempt, random))
+      ├─ signRequest(body, appKey, 'MD5')         → sn/ts/signature/bodyString（每次重签）
+      ├─ fetch(POST, headers{signature…}, bodyString, AbortSignal(timeout))  # 连接 10s / 默认 15s / graph·judicial 60s
+      ├─ !resp.ok → contractFor('', status).retryable 则退避重试，否则抛
       ├─ JSON 解析失败 → upstream 错误
       ├─ elecreditEnvelopeSchema.safeParse()       → 信封形状校验
       ├─ code ∈ {000, 001} → req.schema.safeParse(resultData) → 返回
-      └─ 否则 classifyError(env) → 可重试? continue : throw
+      └─ 否则 classifyError(env) → 契约 retryable 且还有尝试则退避重试，否则 throw
       │
 8. register.ts action 组装 { ok:true, bizCode, data, orderNo? } 输出 JSON
       │
@@ -136,7 +136,7 @@
 10. main.ts 顶层捕获 CliError → { ok:false, error:{code,category,message,hint} }，exit(err.exitCode)
 ```
 
-Python 侧生命周期基本一致，差异在于：签名在 `_post()` 之前**只算一次**（重试复用同一签名），而 Node 每次 attempt 都重新生成 sn/ts。
+Python 侧生命周期与 Node 对齐：**每次 attempt 都重新生成 sn/ts 并重新签名**（早期版本复用同一签名会触发 `SYS007`），默认同样只尝试 1 次。
 
 ## 2.5 签名与序列化
 
@@ -165,18 +165,21 @@ Python 侧生命周期基本一致，差异在于：签名在 `_post()` 之前**
 
 **成功判定**：`code` 为空 / `000` / `001`。其中 `000`、`001` **都计费**。
 
-**重试判定（Node `isRetryable`）**：
+**重试判定（7 语言统一契约 `contract/retry.json`）**：
 
 | 条件 | 是否重试 | 理由 |
 |------|---------|------|
-| `httpStatus >= 500` | ✅ | 上游异常 |
+| 网络异常 / 超时 | ✅（需显式开启重试） | 未拿到业务响应 |
+| 契约 `retryable=true`（`999` / `SYS008` / `SYS007` / 5xx / 429 等） | ✅（需显式开启重试） | 上游异常或限流，未计费或可换新 sn 重试 |
 | `code` 为 `000`/`001` | ❌ | 已计费，重试会重复扣费 |
-| `999`（服务异常） | ✅ | 未计费 |
-| `SYS008`（限流） | ✅ | 降速后可恢复 |
-| `SYS007`（流水号重复） | ✅ | 极少出现 |
-| `SYS001`~`SYS006` | ❌ | 认证域，重试无意义 |
+| `SYS044` / `SYS005` / `SYS001`~`SYS006` | ❌ | 契约 `retryable=false`（路径错、余额不足、认证域） |
 
-**Python 重试判定（client._post）**：`SYS005` 与 `SYS001/002/003/004/006` 立即抛出不重试；其余异常按 `sleep(2**attempt * 0.1)` 退避，最多 `max_attempts=3`。
+- **次数**：默认最多 **1 次尝试**（可能计费，默认不自动重复）；显式开启后夹紧 **1..3**（含首次）；
+- **退避**：`min(500ms × 2^(n-1), 8000ms) × (1 + 0.2 × random())`；服务端给出 `Retry-After`
+  （秒或 HTTP-date）时优先遵守，封顶 30s；
+- **每次重试重新签名**：重新生成 `sn`/`ts` 并重算 `signature`（复用 `request-sn` 会触发 `SYS007`）；
+- **幂等**：上游协议没有幂等头/参数，不得伪造发送；调用方传入的幂等键只在 SDK 本地缓存**成功**响应
+  （失败不缓存、不因 key 自动重试）。
 
 ## 2.7 退出码对照
 

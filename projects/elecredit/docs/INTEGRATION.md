@@ -69,7 +69,7 @@ python skills/elecredit-service/scripts/query.py \
   `openapi-generator` / `openapi-typescript` 生成任意语言客户端。
   建议长期抽成一个内部 `elecredit-client` 包，避免各项目复制代码。
 - **AI Agent / MCP 客户端**：起本仓 `mcp/` 的 Streamable HTTP 网关
-  （单端点 `POST /mcp`，9 个 tools，入站 `MCP_AUTH_TOKEN`），
+  （单端点 `POST /mcp`，13 个 tools，入站 `MCP_AUTH_TOKEN`），
   客户端只需 URL + Token，完全不用写请求代码。详见 [`mcp/README.md`](../mcp/README.md)。
 
 ## 3. 接口速查
@@ -87,6 +87,10 @@ python skills/elecredit-service/scripts/query.py \
 | 行政处罚 | `POST /v1/query/admin_punishment` | |
 | 税务信用 | `POST /v1/query/tax` | 可带 `tax_type` |
 | 股权穿透 | `POST /v1/query/shareholding` | 可带 `level` / `ratio` |
+| 招投标信息 | `POST /v1/query/bidding` | |
+| 疑似实际控制人 | `POST /v1/query/actual_controller` | |
+| 人员限制高消费 | `POST /v1/query/restricted_consumer` | 必填 `person_name` / `id_no` |
+| 董监高司法综合 | `POST /v1/query/judicial_comprehensive` | 必填 `company_name` / `person_name` |
 | 聚合查询 | `POST /v1/query/full` | 另有 `partial` / `modules` / `errors` / `warning` |
 
 字段细节见 [`service/README.md`](../service/README.md)，

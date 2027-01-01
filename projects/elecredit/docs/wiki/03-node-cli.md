@@ -109,8 +109,8 @@ CLI 选项 → API body 的映射：
 ```ts
 new ElecreditClient({
   baseUrl, appId, appKey, auth,
-  timeoutMs      = 10_000,   // 默认 10s
-  maxAttempts    = 3,
+  timeoutMs      = 15_000,   // 默认 15s（连接超时 10s）
+  maxAttempts    = 1,        // 默认 1 次尝试（计费安全）；显式传入夹紧 1..3
   fetch          = globalThis.fetch,
   sleep          = defaultSleep,
   random         = Math.random,
@@ -126,7 +126,7 @@ createElecreditClient(opts)   // 工厂函数
 | `req.path` | `string` | 端点路径 |
 | `req.body` | `Record<string, unknown>` | 业务体（不含签名字段） |
 | `req.schema` | `ZodType<T>` | 用于校验 `resultData` |
-| `req.timeoutMs` | `number?` | 覆盖默认（F09 传 60000） |
+| `req.timeoutMs` | `number?` | 覆盖默认（F09 / D11 传 60000） |
 
 返回 `ElecreditSuccess[T] = { data, bizCode, orderNo?, resultCode? }`。
 
@@ -155,8 +155,7 @@ createElecreditClient(opts)   // 工厂函数
 （`tests/error-contract-consistency.test.ts` 双向校验）。
 
 HTTP 非 2xx 走另一条路：`code` 为 `HTTP_<status>`，分类/退出码同样查表，
-但**可重试性用 `RETRYABLE_HTTP_STATUS_CODES`**（`{429, 502, 503, 504}`，比契约里的
-`HTTP_5XX` 窄 —— 500/501 不重试）。
+**可重试性用 `contractFor('', status).retryable`**（与契约表同一口径，不再有独立状态码集合）。
 
 ### 签名模块 — `infrastructure/elecredit/signature.ts`
 
@@ -204,15 +203,14 @@ ELECREDIT_SYS_RESOURCE_NOT_FOUND = 'SYS044'  // 资源不存在（多为路径�
 ### 重试模块 — `infrastructure/elecredit/retry.ts`
 
 ```ts
-retryDelayMs(attempt, random)   // base = min(1000 * 2**attempt, 8000); base + base*0.2*random()
+retryDelayMs(attempt, random)   // min(500 * 2**max(attempt-1, 0), 8000) * (1 + 0.2*random())
 parseRetryAfter(value, now, max=30_000)  // 支持秒数与 HTTP 日期两种格式
 defaultSleep(ms, signal?)       // node:timers/promises setTimeout
-RETRYABLE_HTTP_STATUS_CODES = {429, 502, 503, 504}
-RETRYABLE_BUSINESS_CODES    = {4001, 5001, 5002, 5003}   // 当前 client 未使用
+RETRY_BASE_MS = 500 / RETRY_FACTOR = 2 / RETRY_MAX_MS = 8000 / RETRY_JITTER_RATIO = 0.2
 MAX_RETRY_AFTER_MS = 30_000
 ```
 
-示例延迟（random=0.5）：1100 / 2200 / 4400 / 8800 ms。
+示例延迟（random=0.5）：首次退避 550ms，其后 1100 / 2200 / 4400 ms（上限 8s）；服务端给 `Retry-After` 时优先采用并封顶 30s。默认 `maxAttempts=1`（不重试），显式开启后夹紧 1..3。
 
 ### 错误契约 — `contracts/errors.ts`
 
@@ -339,7 +337,7 @@ elecredit
 |------|------|
 | `tsconfig.json` | target ES2022 / module NodeNext / `strict` + `noUncheckedIndexedAccess` + `exactOptionalPropertyTypes` + `verbatimModuleSyntax`；rootDir `src` → outDir `dist`；产出 d.ts 与 sourceMap；`removeComments` |
 | `package.json` | `bin.elecredit-ts → dist/cli/main.js`；`files: ["dist"]`；`postinstall` 空操作（避免 keyring 原生模块安装副作用）；`exports["."]` = `types` + `import` + `default`，`default` 供 CJS 消费方兜底（Node ≥ 22.12 的 `require(esm)`） |
-| `vitest.config.ts` | `include: ['tests/**/*.test.ts']`，timeout 15s；11 个测试文件、86 个用例 |
+| `vitest.config.ts` | `include: ['tests/**/*.test.ts']`，timeout 15s；16 个测试文件、111 个用例；覆盖率门槛 55/40/46/56 |
 | `eslint.config.js` | `@eslint/js` recommended + `typescript-eslint` recommended |
 | `prettier.config.mjs` | 单引号、尾逗号、printWidth 100 |
 | `scripts/check-license.mjs` | `prepublishOnly` 前置：缺少 LICENSE 则写 `LICENSE_APPROVAL_REQUIRED` 并置 exitCode 1 |

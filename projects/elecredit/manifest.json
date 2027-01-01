@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "source": "elecredit@1fb1412",
+  "source": "elecredit@c868211",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
-  "generatorSha256": "9b94d2a4ac677d8f726873b4cd180f4cd09296a80f5e9bd87f8f3006aa510408",
+  "generatorSha256": "5725ef5c63d5216652a88bf6d1a872a7919dd1eae7d219cab48af4f66a47fc26",
   "vectorsVersion": null,
   "redactions": [
     "\\b(?:10|172|192)\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\b",
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "b8f4782e1066d93c9b388c8929ec2a5884a2bdaa336042a5fc51170c55195b4c",
-      "bytes": 7148
+      "sha256": "7da51e1b63f1a0f61edff8cc66ccc7c157abefa6a46b4ede6cbe2ac0cb635dfb",
+      "bytes": 8154
     },
     {
       "path": "docs/README.md",
@@ -28,8 +28,8 @@
     },
     {
       "path": "docs/INTEGRATION.md",
-      "sha256": "0eaf0450046cf9833772b143d11bd009776e0d5c60ae6733c2cca9fff1406785",
-      "bytes": 6305
+      "sha256": "5f74aef654c03f2f56c0d6fd512d73cfca579b2cdaba7478a32d70a588bced01",
+      "bytes": 6626
     },
     {
       "path": "docs/publishing.md",
@@ -38,13 +38,13 @@
     },
     {
       "path": "docs/signature.md",
-      "sha256": "921151dfe2e21241d9471df4bcdea4fa31967679fb249abf980a5ddd05e48cee",
-      "bytes": 3530
+      "sha256": "fcbe14811abfdecade536ce8ca41e5982533fa221fd39b2a6f54b4f8156d8fb5",
+      "bytes": 4047
     },
     {
       "path": "docs/troubleshooting.md",
-      "sha256": "31a8aa167dbbc354014d00f90879d5a8343ae66e39248fcbb997c0277a67074c",
-      "bytes": 7255
+      "sha256": "3dd16f263937f61f938fe37210747df1646d683eac64686074db87296131950e",
+      "bytes": 7944
     },
     {
       "path": "docs/api/elecredit/README.md",
@@ -63,23 +63,23 @@
     },
     {
       "path": "docs/wiki/02-architecture.md",
-      "sha256": "fd212dcb7c9740487b2cbf42f1694a8dbe47fa258a3d66618c9bd48be4822334",
-      "bytes": 12353
+      "sha256": "ba945f91e7841c29b02e1174a6dd315dc9739adf018fdc885efab39002208fd9",
+      "bytes": 13105
     },
     {
       "path": "docs/wiki/03-node-cli.md",
-      "sha256": "84822802bc72234b2594c59b9f58a2d5e3649311309c7bc19a39369fee9eb7a3",
-      "bytes": 20493
+      "sha256": "2aa623ebd3123867734b73c7efa84be8c37b6ca3413b50b1b9a11f8f767a2798",
+      "bytes": 20718
     },
     {
       "path": "docs/wiki/04-python-sdk.md",
-      "sha256": "48ef08e7bad2d0d22e97cd76ea069d643dc341f5e8d996c2f54873aeb01e3e15",
-      "bytes": 20771
+      "sha256": "581c3f4a179c574ad376133892502978e5d308ed47f1b0a0ba841357bbda53d7",
+      "bytes": 21361
     },
     {
       "path": "docs/wiki/05-endpoints.md",
-      "sha256": "e67183e5cc87996e95c5a9ffb23925263f863a7870ec7704278552acb48c4981",
-      "bytes": 2848
+      "sha256": "dd27506189e0519a4be6287222bed642e66f604649a53961282515b82e5232b7",
+      "bytes": 3155
     },
     {
       "path": "docs/wiki/06-dependencies.md",
@@ -93,8 +93,8 @@
     },
     {
       "path": "docs/wiki/08-known-issues.md",
-      "sha256": "fddbf7991a18d92f64b4cbb36b9989541c80b175ed0b1af05e7676960504f5b7",
-      "bytes": 57034
+      "sha256": "6073937ed4e0c6ed46fce71dc62a4b7cb724a0bb3109215a614a0e886589ec8e",
+      "bytes": 59122
     },
     {
       "path": "openapi/openapi.yaml",
@@ -118,18 +118,18 @@
     },
     {
       "path": "contract/generated.json",
-      "sha256": "cbf4d0b26492e80a4c7861f014323f2d44fa9dde0cf1d87bca6a1f6adb702649",
+      "sha256": "ee0315e746e1c402fd88403e6f4f83c9a88f86a21b35c1740a7beb1e78e27269",
       "bytes": 2537
     },
     {
       "path": "sdks/python/README.md",
-      "sha256": "7398ca7a66fcaa01f77a0eb3486637ba482874af2b9bedcaafd0571342b0bf44",
-      "bytes": 11836
+      "sha256": "74b3021dc7047a6e0f2bc025f849ddeb92f946f9bf839595f2e02447615d7739",
+      "bytes": 13267
     },
     {
       "path": "sdks/typescript/README.md",
-      "sha256": "e7c4141ce80f39877a0fc9572c66decb5b3c6b76a116e319b70bde84ff07c901",
-      "bytes": 15818
+      "sha256": "62abb5e5464c517ff6b0d74d3e107a9b7d9a2a5ebe98df9b6fc562ee95a0eb2c",
+      "bytes": 16513
     },
     {
       "path": "service/README.md",
@@ -138,8 +138,8 @@
     },
     {
       "path": "mcp/README.md",
-      "sha256": "d969b4f039fa28d703b72ce1126312f488f91366456543402f3dc15635ec45ca",
-      "bytes": 8185
+      "sha256": "b5ca7c2bfc7a9f00f06398734ac6754479a4aad9d437c14167cc3bfc09224720",
+      "bytes": 8852
     },
     {
       "path": "skills/elecredit-service/SKILL.md",
@@ -148,8 +148,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "e39a60dbb1eb59a339f1e9fe0a1925c1798dbc95a1d08cf7094a457d4e69c630",
-      "bytes": 8263
+      "sha256": "2c6d5a90c1b27c66ed7b1a1fbc449810f365d2a56d55e46475d06d886712649f",
+      "bytes": 9434
     }
   ]
 }

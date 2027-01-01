@@ -166,6 +166,15 @@ elecredit-ts litigation xgbzxr --pers-name 许家印 --id-no 110101195804261234 
 elecredit-ts enterprise graph --ent-info 贵州茅台 --level 2 --down --format json
 ```
 
+## 超时、重试与幂等
+
+- 默认超时 15s（连接超时 10s），`graph` 与 `judicial` 为 60s；
+- 默认只尝试 **1 次**（可能计费，不自动重复）；构造时 `maxAttempts` 显式开启，夹紧 1..3（含首次）；
+  只重试网络/超时/契约 `retryable`；退避 500ms×2^(n-1) cap 8s + 0..20% 抖动，
+  遵守 `Retry-After`（秒/HTTP-date，封顶 30s）；每次尝试重新生成 `sn`/`ts` 并重新签名；
+- 幂等键：`client.request({ …, idempotencyKey: 'key-1' })`；上游没有幂等协议，key 不会发送，
+  只在本地缓存**成功**响应（失败不缓存、不因 key 自动重试）。规范唯一真源见 `contract/retry.json`。
+
 ## 凭据命令
 
 ```bash
@@ -268,7 +277,7 @@ sdks/typescript/
 npm run verify      # typecheck + build + smoke（CI 同样命令）
 npm run typecheck   # tsc --noEmit
 npm run build       # tsc 输出到 dist/
-npm run test        # 构建 + vitest run（10 个测试文件 / 64 个用例）
+npm run test        # 构建 + vitest run（16 个测试文件 / 111 个用例）
 npm run smoke:live  # 构建 + 对着真实 API 跑 10 端点冒烟（需要凭据）
 npm run lint        # eslint
 npm run format      # prettier --check

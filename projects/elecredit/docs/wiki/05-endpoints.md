@@ -41,7 +41,8 @@
 | A07 分页 | `--page-no` / `--range` | `page_no` / `range` |
 | `pageNo` 类型 | integer 选项 → 转字符串 | 直接字符串 |
 | 空字符串过滤 | `queryFor` 丢弃空串 | 只丢弃 `None` |
-| 默认超时 | 10s（graph 60s） | 15s（graph 60s） |
-| 重试退避 | `min(1000·2ⁿ, 8000)` + 20% jitter | `2ⁿ × 0.1`s |
-| 重试次数 | 3 | 3 |
-| 签名 | 每次 attempt 重算 | 一次签名复用 |
+| 默认超时 | 15s（连接 10s，graph/judicial 60s） | 15s（连接 10s，graph/judicial 60s） |
+| 重试退避 | `500ms×2^(n-1)` cap 8s + 0..20% jitter；优先 `Retry-After`（封顶 30s） | 同左（统一契约 `contract/retry.json`） |
+| 重试次数 | 默认 1 次尝试，显式开启夹紧 1..3（含首次） | 同左 |
+| 签名 | 每次 attempt 重新生成 sn/ts 并签名 | 同左 |
+| 幂等键 | `idempotencyKey`（仅本地缓存成功响应，不发送上游） | `idempotency_key`（同左） |
