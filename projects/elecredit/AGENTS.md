@@ -32,7 +32,7 @@
 | **能力服务** | `service/` | Python 3.12 标准库 | 可独立部署的 HTTP 服务：11 能力 + `full` 聚合；对外契约 `openapi/service.yaml`，部署见 `service/README.md`。主仓只发能力名 + 企业名，不接触签名/产品码/凭据 |
 | **MCP Server** | `mcp/` | Python 3.12 标准库 | 13 个 MCP tools（从 `contract/capabilities.json` 动态派生）；两种 transport 共用 `handle_request()`：`server.py` = stdio，`http_server.py` = Streamable HTTP 单端点 `/mcp`（可选容器 `mcp/Dockerfile`）。配置见 `mcp/README.md` |
 | **能力服务 Skill** | `skills/elecredit-service/` | Markdown + 标准库脚本 | 面向已部署服务的 Agent Skill：先 `normalize` 补全全称再查询、错误分类、大结果落盘。与 `plugins/skills/elecredit-skill`（直连服务商、需 App Key 签名）**定位不同，不要混用** |
-| **共享基座 toolkit** | `vendor/toolkit-data-sdk/`（Python 固定 vendor）· `contract/{governance,kit-pin}.json` · `tools/{kit_sync,check_governance}.py` | Python 3.12 共享层 | 来源 `h1s97x/toolkit` tag `data-sdk-v1.0.0`。治理基线与校验脚本由 `tools/kit_sync.py` 同步（禁止手改）；Python vendor 与 toolkit 源文件亦不手改。`service/{retry,usage,metrics}.py` 与 `mcp/server.py` 委托 toolkit；TS 侧 `sdks/typescript/` 已切到 `@h1s97x/data-sdk@0.1.0`（CNB npm 制品库，精确版本，`npm run check:toolkit` 防漂移） |
+| **共享基座 toolkit** | `vendor/toolkit-data-sdk/`（Python 固定 vendor）· `contract/{governance,kit-pin}.json` · `tools/{kit_sync,check_governance}.py` | Python 3.12 共享层 | 来源 `h1s97x/toolkit` tag `data-sdk-v1.0.0`。治理基线与校验脚本由 `tools/kit_sync.py` 同步（禁止手改）；Python vendor 与 toolkit 源文件亦不手改。`service/{retry,usage,metrics}.py` 与 `mcp/server.py` 委托 toolkit；TS 侧 `sdks/typescript/` 已切到 `@h1s97x/data-sdk@0.1.0`（公网 npmjs，精确版本，`npm run check:toolkit` 防漂移） |
 
 **代码准入门槛**：**不进 CI 的代码不入库**。示例 / 演示工程只有两种形态 —— 进 CI（`typecheck` / `build` /
 冒烟），或者放独立仓库（本仓只留链接）。接口测试与 Mock 一律走 Apifox + `openapi/openapi.yaml`，
