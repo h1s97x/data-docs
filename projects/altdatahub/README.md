@@ -59,7 +59,7 @@ pip install -e ".[extract]"     # 只有重新解析分册 PDF 时才需要（pd
   仅标准库，离线 / CI 不联网安装）；`service/retry.py`、`service/usage.py`、`service/metrics.py`
   为委托 `data_sdk_kit` 的薄封装，`mcp/tools.json` 由 `tools/verify.py sync` 调用 toolkit 的
   `load_registry` / `generate_tools_json` 生成。
-- TypeScript 已切到 CNB npm 制品库发布版 `@h1s97x/data-sdk@0.1.0`（精确版本锁死，`.npmrc` 配
+- TypeScript 已切到公网 npmjs 发布版 `@h1s97x/data-sdk@0.1.0`（精确版本锁死，`.npmrc` 配
   `@h1s97x` scope，CI 用 `npm run check:toolkit` 防漂移；见 `sdks/typescript/README.md`）。
 
 ## 快速开始

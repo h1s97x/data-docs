@@ -7,8 +7,8 @@
 - **类型是生成的**：`src/types.ts`（2700 行、51 个产品接口 + 12 个子结构）由 `tools/gen_code.py`
   从 `catalog/products.json` 产出，`gen_code.py --check` 在 CI 里守着；
 - **全程 `Promise`**：与 Python 版的唯一签名差异，因为 `fetch` 是异步的。
-- **共享基座**：运行时依赖 `@h1s97x/data-sdk@0.1.0`（CNB npm 制品库发布版，精确版本锁死；
-  `.npmrc` 将 `@h1s97x` scope 指向 `https://npm.cnb.cool/h1s97x/npm/-/packages/`），
+- **共享基座**：运行时依赖 `@h1s97x/data-sdk@0.1.0`（公网 npmjs 发布版，精确版本锁死；
+  `.npmrc` 将 `@h1s97x` scope 指向 `https://registry.npmjs.org/`），
   超时常量与 `Retry-After` 解析委托 toolkit 共享实现，`npm run check:toolkit` 在 CI 防版本漂移。
 
 ## 安装与构建
