@@ -2,7 +2,7 @@
   "name": "data-docs",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "pnpm@9.0.0",
+  "packageManager": "npm@10.9.8",
   "description": "whccb 开发者体系统一文档站（Docusaurus）",
   "scripts": {
     "dev": "docusaurus start --port 5173",
