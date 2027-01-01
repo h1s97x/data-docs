@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "elecredit@3063155",
+  "source": "elecredit@b982cc3",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "5725ef5c63d5216652a88bf6d1a872a7919dd1eae7d219cab48af4f66a47fc26",
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "52b69967e4691b63a6727078eac0d7bac9ca8b55cf006cd16707beffa1e6474d",
-      "bytes": 9227
+      "sha256": "c03fb6940d0d058df76e2744df396697c9681ee69f7690c069a91bbdb687c895",
+      "bytes": 9244
     },
     {
       "path": "docs/README.md",
@@ -148,8 +148,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "5604cabec0d10f06a25f5fc353ac38f0104dda9808d5ef728e1643b6fcbddfa8",
-      "bytes": 10225
+      "sha256": "506345746147f0b8877676c61fcbfee58ddeb5bb182727f55838c6a916b94c26",
+      "bytes": 10250
     }
   ]
 }
