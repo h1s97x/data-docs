@@ -11,6 +11,7 @@
 | 协议 SDK（签名 / 信封 / 验签 / 3 端点） | ✅ 可用 | 签名有黄金样本回归；验签范围由真实响应实测反推 |
 | 响应验签范围 | ⚠️ 已知局限 | 实测 `data` 恒为空数组；`code/success` 不在签名范围内，SDK 增加解析层一致性校验/告警；建议上游升级签名范围与算法（`docs/protocol.md` §3.1） |
 | 重试 / 超时 / 幂等 | ✅ 已对齐 | 连接 10s / 普通 15s / 报告 60s；只读查询默认 3 次尝试，429/5xx 指数退避 + 抖动并遵守 `Retry-After`；报告申请默认 1 次尝试（上游无幂等键） |
+| 共享 toolkit 基座 | ✅ 已接入 | 治理基线（`contract/governance.json`、`tools/check_governance.py`、`tools/kit_sync.py`、`contract/kit-pin.json`）钉在 `h1s97x/toolkit@data-sdk-v1.0.0`；Python 共享层固定 vendor 在 `vendor/toolkit-data-sdk/`，`service/{retry,usage,metrics}` 与 `mcp/server.py` 委托 toolkit；TS `@h1s97x/data-sdk` 待 toolkit 发包后切换（当前 TS SDK 仍零运行时依赖） |
 | 契约驱动生成 | ✅ 可用 | `openapi/openapi.yaml`（含 `x-` 扩展）→ `sdk.json` → `tools/gen_code.py` → 11 份产物；双重 `--check` 门禁 |
 | 能力服务 `service/` | ✅ 可用 | Token/ACL/限流/缓存/降级；凭据只在服务端；离线单测覆盖 |
 | MCP Server `mcp/` | ✅ 可用 | stdio + Streamable HTTP 双 transport，工具定义从能力注册表派生 |
@@ -69,9 +70,14 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
 │   ├── sdk.json             生成物（由 OpenAPI 生成，gen_code.py 的输入）
 │   ├── capabilities.json    生成物（由 OpenAPI 生成，service/MCP/Skill 注册表）
 │   ├── vectors.json         跨语言签名/验签/信封四组向量
+│   ├── governance.json      toolkit 权威治理契约（kit_sync 同步，禁止手改）
+│   ├── kit-pin.json         toolkit 版本/ref/文件 sha256 pin
 │   └── generated.json       生成物 sha256 manifest
+├── tools/kit_sync.py        同步/校验 toolkit 治理基线（--check 门禁）
+├── tools/check_governance.py toolkit 权威治理校验脚本
 ├── tools/gen_sdk_contract.sh OpenAPI → sdk.json / capabilities.json（--check 门禁）
 ├── tools/gen_code.py        从 contract/sdk.json 生成 11 份产物（--check 门禁）
+├── vendor/toolkit-data-sdk/ toolkit Python 共享层固定 vendor（data-sdk-v1.0.0）
 ├── sdks/                    8 种语言 SDK（python / typescript / java / go / csharp / rust / c / cpp）
 ├── service/                 能力服务（默认 127.0.0.1:8804）
 ├── mcp/                     MCP stdio + Streamable HTTP（默认 8805）
@@ -102,6 +108,8 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
 python -m pip install -e "./sdks/python[dev]"
 (cd sdks/python && python -m ruff check xyj_api/ tests/ && python -m pytest tests/ -q)
 python tools/gen_code.py --check       # 生成物必须与契约一致（CI 也跑）
+python tools/check_governance.py --project xyj-api --metric-prefix xyj
+python tools/kit_sync.py check         # toolkit 治理基线未漂移
 python contract/verify.py all
 python contract/verify.py export   # 脱敏门户数据 → contract/snapshot/portal/（不入库）
 python -m unittest discover -s service/tests -q

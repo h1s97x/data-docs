@@ -51,7 +51,8 @@ AI 侧只需 `XYJ_SERVICE_TOKEN`；网关凭据不出服务进程。
 ## 4. 响应与错误语义（重要）
 
 - **上游业务失败仍返回 HTTP 200**，必须读 body 的 `success`，不能只看状态码；
-- 失败信封：`code` / `category` / `retryable` / `degrade_reason` / `hint` / `msg`；
+- 失败信封：`code` / `category` / `retryable` / `exitCode` / `degrade_reason` / `hint` / `msg`
+  （`exitCode` 按共享治理映射：validation/configuration/contract=2、auth=3、upstream/transport=4）；
 - **重试与否一律跟随 `retryable`**：`configuration` / `validation` / `contract` 不重试，
   `upstream` 按字段决定；HTTP 401/403 重新签发 Token，429 稍后重试；
 - `report_apply` 有费用/副作用，上游无幂等键，服务端固定 1 次尝试且不缓存结果，调用方不要自动重放；
@@ -72,4 +73,7 @@ AI 侧只需 `XYJ_SERVICE_TOKEN`；网关凭据不出服务进程。
 
 - `contract/capabilities.json` 是能力/路由/MCP tool/Skill 命令的唯一真源；
 - `openapi/openapi.yaml`（上游协议）和 `openapi/service.yaml`（能力服务）定位不同，勿混；
-- 改完跑 `python contract/verify.py all`；Apifox 只是视图，不要反向导出覆盖。
+- 治理基线（`contract/governance.json`、`tools/check_governance.py`、`contract/kit-pin.json`）由
+  `tools/kit_sync.py` 从 `h1s97x/toolkit` 钉版本同步，禁止手改；
+- 改完跑 `python contract/verify.py all`、`python tools/check_governance.py --project xyj-api --metric-prefix xyj`、
+  `python tools/kit_sync.py check`；Apifox 只是视图，不要反向导出覆盖。

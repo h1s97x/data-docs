@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "xyj-api@18f2d13",
+  "source": "xyj-api@b72b8d0",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "cb504a7ad95718ad3cbbddd3be0f575d42b815dad8c77872274fbbb34cc18fd8",
@@ -13,18 +13,18 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "0d0dcbf22e889f940c6ee1c65c40c33873b90987767bfcfc004f405ebd29f181",
-      "bytes": 6682
+      "sha256": "31b20cfe17d9dfa4f405d5245af5268d3c1264e389f002829640a5288d2168fa",
+      "bytes": 7682
     },
     {
       "path": "docs/architecture.md",
-      "sha256": "57cfca450236317ff8303f1cc7db5e40119e318c08d6b6746de05eb784e8c47b",
-      "bytes": 3656
+      "sha256": "d7444659d6f37c1aba17b05b4ffd700e7afc9a58e765e88eceb7029d9d822024",
+      "bytes": 4664
     },
     {
       "path": "docs/INTEGRATION.md",
-      "sha256": "f2677e23857cebef3e184c202bfd8f88459dfc8897fbae8809adbe400c3f7136",
-      "bytes": 3584
+      "sha256": "c4ebc6b3e4adb902f546a374978b6ffe2274198e9fbd921b927b54f26c97f1f8",
+      "bytes": 4004
     },
     {
       "path": "docs/protocol.md",
@@ -68,8 +68,8 @@
     },
     {
       "path": "openapi/service.yaml",
-      "sha256": "d3b176ceb22b2e8754f457390314d7398a00c76257566dad40bc2e37e35181fc",
-      "bytes": 6497
+      "sha256": "6e222d04007169865d2215c79b5966f1fb089b60758e4d7ddd89c1f7396f8b5e",
+      "bytes": 6621
     },
     {
       "path": "openapi/README.md",
@@ -103,13 +103,13 @@
     },
     {
       "path": "service/README.md",
-      "sha256": "8c5d90056114318f2ddfd85502bf1bb55d87fece07e89096ac3914af5771ec6a",
-      "bytes": 5377
+      "sha256": "59cb953e416fe1c11daf5e80fd27b0b1b58dbe29a272fabf9702984fb6419eaf",
+      "bytes": 6037
     },
     {
       "path": "mcp/README.md",
-      "sha256": "a4479de3f7636d9396af85a7b97c8e0412596b705b8ad76a54259e6fd4bd493c",
-      "bytes": 1892
+      "sha256": "6100ad17f416a88db214f160d4f6504a4bad6a3411e05c4aa9b3492e4d218a13",
+      "bytes": 2145
     },
     {
       "path": "skills/xyj-service/SKILL.md",

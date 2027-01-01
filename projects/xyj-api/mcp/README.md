@@ -2,6 +2,8 @@
 
 让 AI 客户端（CodeBuddy / Claude Desktop / 其它 MCP 客户端）调用 xyj 能力。两种 transport
 共享同一个 JSON-RPC 核心，**工具定义来自 `contract/capabilities.json`**，服务层凭据对 AI 完全不可见。
+协议核心与参数校验委托固定 vendor 的 toolkit（`vendor/toolkit-data-sdk` 的 `data_sdk_kit.mcp.McpServer`
++ `load_registry("contract/capabilities.json")`），本模块保留 `call_service`（75s 超时）与 5 个工具的既有行为。
 
 ## 工具
 

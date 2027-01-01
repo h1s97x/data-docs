@@ -77,9 +77,13 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
 - 限流按 `caller + capability` 计算，429 带 `Retry-After`；日/月配额超限也走 429，
   但 `retryable=false`。
 - `GET /v1/usage` 与 `GET /v1/metrics` 只含 caller / capability / 计数，不含企业名、税号或凭据。
-- 有界重试默认关闭；只重试传输失败与上游 5xx。签名、验签、参数、鉴权、限流与额度类错误不重试。
+- 重试 / 用量 / 指标委托固定 vendor 的 toolkit（`vendor/toolkit-data-sdk`，`data_sdk_kit`），
+  策略从同步的 `contract/governance.json`（project=`xyj-api`）读取：有界重试默认关闭，只重试传输失败
+  与上游 5xx，指数退避 + 抖动并遵守 `Retry-After`；签名、验签、参数、鉴权、限流与额度类错误不重试。
   `report_apply` 上游无幂等键，固定 1 次尝试，不受 `SERVICE_RETRY_MAX_ATTEMPTS` 影响，且不写入结果缓存。
 - 按能力熔断，打开后返回 `degrade_reason=上游熔断中`，冷却后自动恢复。
+- 用量按 `caller / capability / product_code` 分桶（本服务传 `product_code=capability`，现有行不变）；
+  指标保持既有格式：`MetricsRenderer("xyj", include_product_code=False, breaker_label="capability")`。
 - 平台接入点 `SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` /
   `SERVICE_METRICS_BACKEND` 当前只实现 `local` / `stdout`。
 
@@ -89,7 +93,9 @@ curl -X POST http://127.0.0.1:8804/v1/query/upstream \
 ## 响应语义（重要）
 
 - **上游业务失败仍返回 HTTP 200**，必须通过 body 的 `success` 判定，不能只看状态码；
-- 失败信封含 `category` / `retryable` / `degrade_reason` / `hint` / `msg`：
+- 失败信封含 `category` / `retryable` / `exitCode` / `degrade_reason` / `hint` / `msg`
+  （`exitCode` 按 toolkit 治理映射：`validation`/`configuration`/`contract`=2、`auth`=3、
+  `upstream`/`transport`=4；SDK 的 `UpstreamError` 遗留 5 保持兼容）：
   - `configuration`：服务端未配 `XYJ_*`，不重试；
   - `validation`：参数问题，不重试；
   - `upstream`：网络/网关问题，按 `retryable` 决定是否退避重试；

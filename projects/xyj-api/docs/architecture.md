@@ -57,6 +57,18 @@ C++ 不生成产物：header-only 薄封装复用生成的 C 库（同 altdatahu
 4. 跑全语言回归 + `bash tools/gen_sdk_contract.sh --check` + `python tools/gen_code.py --check`
 5. 提交时契约与生成物必须在同一批
 
+## 共享 toolkit 基座
+
+- 治理基线由 `tools/kit_sync.py` 从 `h1s97x/toolkit@data-sdk-v1.0.0` 同步：`contract/governance.json`、
+  `tools/check_governance.py`、`contract/kit-pin.json`；CI 分别跑 `check_governance.py` 与 `kit_sync.py check` 防漂移。
+- Python 共享层（`toolkit-data-sdk` / `data_sdk_kit`，纯标准库）以固定版本 vendor 在
+  `vendor/toolkit-data-sdk/`，避免 CI 联网；`service/retry.py`、`service/usage.py`、`service/metrics.py`
+  保持原模块与调用签名，内部委托 toolkit（`project="xyj-api"`，metrics 保持
+  `include_product_code=False, breaker_label="capability"`）；`service/capabilities.py` 与 `service/server.py`
+  用 toolkit 统一错误模型补 `exitCode`；`mcp/server.py` 使用 toolkit `McpServer` + `load_registry("contract/capabilities.json")`。
+- TS 侧 `@h1s97x/data-sdk` 尚未发布到 npm / CNB 制品库，本仓 TS SDK 暂不改依赖，待 toolkit 发包后按
+  `toolkit/docs/data-sdk/adoption.md` 切换。
+
 ## 手写层边界
 
 生成器只产出**数据定义**（模型/端点/错误表）。协议逻辑仍是手写的：

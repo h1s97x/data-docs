@@ -168,7 +168,7 @@ components:
         _compacted: {type: boolean, description: 结果被有界投影压缩}
     Fail:
       type: object
-      required: [success, code, category, retryable, degrade_reason, msg]
+      required: [success, code, category, retryable, exitCode, degrade_reason, msg]
       properties:
         success: {type: boolean, enum: [false]}
         code: {type: string}
@@ -176,6 +176,7 @@ components:
           type: string
           enum: [configuration, validation, contract, upstream, auth, internal]
         retryable: {type: boolean, description: 是否可退避重试；一律以此字段为准}
+        exitCode: {type: integer, enum: [1, 2, 3, 4], description: 共享 toolkit 治理错误模型的退出码}
         degrade_reason: {type: string}
         hint: {type: string}
         msg: {type: string}
