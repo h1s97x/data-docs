@@ -32,6 +32,7 @@
 | **能力服务** | `service/` | Python 3.12 标准库 | 可独立部署的 HTTP 服务：11 能力 + `full` 聚合；对外契约 `openapi/service.yaml`，部署见 `service/README.md`。主仓只发能力名 + 企业名，不接触签名/产品码/凭据 |
 | **MCP Server** | `mcp/` | Python 3.12 标准库 | 13 个 MCP tools（从 `contract/capabilities.json` 动态派生）；两种 transport 共用 `handle_request()`：`server.py` = stdio，`http_server.py` = Streamable HTTP 单端点 `/mcp`（可选容器 `mcp/Dockerfile`）。配置见 `mcp/README.md` |
 | **能力服务 Skill** | `skills/elecredit-service/` | Markdown + 标准库脚本 | 面向已部署服务的 Agent Skill：先 `normalize` 补全全称再查询、错误分类、大结果落盘。与 `plugins/skills/elecredit-skill`（直连服务商、需 App Key 签名）**定位不同，不要混用** |
+| **共享基座 toolkit** | `vendor/toolkit-data-sdk/`（Python 固定 vendor）· `contract/{governance,kit-pin}.json` · `tools/{kit_sync,check_governance}.py` | Python 3.12 共享层 | 来源 `h1s97x/toolkit` tag `data-sdk-v1.0.0`。治理基线与校验脚本由 `tools/kit_sync.py` 同步（禁止手改）；Python vendor 与 toolkit 源文件亦不手改。`service/{retry,usage,metrics}.py` 与 `mcp/server.py` 委托 toolkit；TS 侧 `@h1s97x/data-sdk` 尚未发布 npm，`sdks/typescript/` 依赖先不动，待 toolkit 发包后切换 |
 
 **代码准入门槛**：**不进 CI 的代码不入库**。示例 / 演示工程只有两种形态 —— 进 CI（`typecheck` / `build` /
 冒烟），或者放独立仓库（本仓只留链接）。接口测试与 Mock 一律走 Apifox + `openapi/openapi.yaml`，
@@ -125,6 +126,8 @@ elecredit-py fuzzy --ent-name 贵州茅台
 python -m elecredit.signature        # 签名自测试（exit 0 = 通过）
 python3 -m pytest tests/ -q          # 单元测试
 python -m unittest discover -s service/tests -v   # 能力服务单测（零依赖）
+python tools/kit_sync.py check       # 共享基座版本钉/治理基线一致性
+python tools/check_governance.py --project elecredit --metric-prefix elecredit
 docker build -f service/Dockerfile -t elecredit-service .   # 服务镜像（上下文=仓库根）
 # Node CLI
 cd sdks/typescript && npm ci && npm run verify
@@ -135,5 +138,6 @@ node dist/cli/main.js capabilities
 #   push main / PR → 增量（ifModify 命中才跑）；每周一 09:00 全量
 #   （Python 3.10+3.12、Node 22+24、Java 17、Go 1.22、.NET 8、Rust 1.85、GCC 13，含 arm64 断言）
 .cnb.yml      # ci-python-sdk / ci-typescript-cli / ci-openapi-contract / ci-elecredit-service /
-              # ci-elecredit-mcp-skill / ci-java-sdk / ci-go-sdk / ci-csharp-sdk / ci-rust-sdk / ci-c-sdk
+              # ci-elecredit-mcp-skill / ci-java-sdk / ci-go-sdk / ci-csharp-sdk / ci-rust-sdk / ci-c-sdk /
+              # ci-governance-baseline（kit_sync check + check_governance）
 ```

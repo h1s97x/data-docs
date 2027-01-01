@@ -6,7 +6,9 @@ AI 客户端（Claude Desktop、CodeBuddy、Cursor、Cline 等）直接查询企
 
 **纯标准库、零 pip install**，提供两种 transport，共用同一套 13 个 tools 与同一个
 `handle_request()`。工具清单在运行时从 `contract/capabilities.json` 动态派生
-（能力项 + `extraMcpTools`），新增端点只改契约一处：
+（能力项 + `extraMcpTools`），新增端点只改契约一处；派生逻辑委托固定 vendor 的
+`vendor/toolkit-data-sdk/`（`data_sdk_kit.mcp` 的 `McpServer` + `load_registry`）。
+MCP 容器镜像会同时复制 `contract/capabilities.json` 与该 vendor 目录。
 
 | transport | 入口 | 适用 |
 |---|---|---|

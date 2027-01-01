@@ -23,6 +23,7 @@
 | 错误契约（19 条） | ✅ 可用 | category / exitCode(1-4) / retryable 三元组，跨语言一致 |
 | 超时 / 重试 / 幂等 | ✅ 可用 | 7 语言统一契约 `contract/retry.json`：连接 10s / 请求 15s / graph+judicial 60s；默认 1 次尝试，显式开启夹紧 1..3；仅重试网络/超时/契约 retryable；退避 500ms×2 cap 8s + 0..20% 抖动，遵守 `Retry-After`（封顶 30s）；每次重试重新签名；幂等键仅本地缓存成功响应（上游无幂等协议，不发送） |
 | 能力服务 / MCP / Skill | ✅ 可用 | 独立 HTTP 服务 + AI 接入层；凭据只在服务端 |
+| 共享基座 toolkit | ✅ 已接入 | 治理基线（`contract/governance.json`、`tools/check_governance.py`、`contract/kit-pin.json`）钉住 `h1s97x/toolkit` 的 `data-sdk-v1.0.0`；Python 层固定 vendor 在 `vendor/toolkit-data-sdk/`，`service/{retry,usage,metrics}.py` 与 `mcp/server.py` 委托 toolkit；TS 侧 `@h1s97x/data-sdk` 尚未发布 npm，`sdks/typescript/` 依赖先不动，待 toolkit 发包后切换 |
 | 历史两步验证 | ⚠️ 已知 | 旧库曾发布不可用版本（`0.0.1`/`0.0.2`），可用版本从 `0.0.3` 起；详见 [`docs/publishing.md`](docs/publishing.md) |
 
 ## 快速开始
@@ -86,10 +87,15 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 │   ├── sdk.json             生成物（由 openapi/openapi.yaml 的 x- 扩展生成）
 │   ├── vectors.json         跨语言行为向量（错误 / 端点 / 司法 type），7 语言消费者共同校验
 │   ├── retry.json           跨语言超时 / 重试 / 退避 / 幂等契约（唯一真源）
+│   ├── governance.json      共享基座治理契约（由 kit_sync 同步，禁止手改）
+│   ├── kit-pin.json         共享基座版本钉（h1s97x/toolkit data-sdk-v1.0.0）
 │   ├── verify.py            契约一致性门禁
 │   └── generated.json       生成物 sha256 manifest
 ├── tools/gen_sdk_contract.sh OpenAPI → sdk.json（--check 门禁）
 ├── tools/gen_code.py        生成 11 份产物（--check 门禁）
+├── tools/kit_sync.py        同步 / 校验共享基座治理基线
+├── tools/check_governance.py 校验治理基线与项目字段
+├── vendor/toolkit-data-sdk/ toolkit Python 共享层固定 vendor（不手改）
 ├── sdks/                    7 种语言 SDK + CLI（无 C++）
 ├── service/ mcp/ skills/    能力服务 / AI 接入 / Agent Skill
 ├── openapi/                 上游协议 / 能力服务契约
@@ -117,6 +123,8 @@ curl -X POST https://api.elecredit.com/mohu/wh \
 ```bash
 python contract/verify.py all                          # 契约一致性门禁（CI 也跑）
 python tools/gen_code.py --check                       # 生成物必须与契约一致（CI 也跑）
+python tools/kit_sync.py check                         # 共享基座版本钉与哈希（CI 也跑）
+python tools/check_governance.py --project elecredit --metric-prefix elecredit  # 治理基线（CI 也跑）
 (cd sdks/python && python -m ruff check elecredit/ tests/ && python -m pytest tests/ -q)
 (cd sdks/typescript && npm ci && npm run verify && npm run lint && npm run format && npm run test:coverage)
 (cd sdks/java && mvn -B -q test)

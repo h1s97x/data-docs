@@ -181,6 +181,15 @@ P2-7（文档站闸门读主仓工件）**已作废**：`docs/site/` 已于 2026
 | 覆盖率门槛 | Python 74 → 78（实测 82.71%；TS 门槛 52/37/45/54 → 55/40/46/56，实测 63.82/54.13/50.68/64.68） | 本地 `--cov-fail-under=78` 与 `npm run test:coverage` 通过 |
 | 文档口径 | `README.md` / `AGENTS.md` / `sdks/*/README.md` 修正「核心零第三方依赖」为真实运行时依赖（typer/rich/dotenv/requests，缺 requests 时回退 urllib），并统一重试/幂等/超时口径 | 全仓文档更新 |
 
+## 8.1n 已接入（2027-01-01 共享基座 toolkit `data-sdk-v1.0.0`）
+
+| 项 | 处置 | 验证 |
+|---|---|---|
+| 治理基线 | 复制 `tools/kit_sync.py` 并 `sync --kit-ref data-sdk-v1.0.0`：同步 `contract/governance.json`、`tools/check_governance.py`，生成 `contract/kit-pin.json`；CI main.push / PR / weekly 增加 `ci-governance-baseline`（`check_governance.py --project elecredit --metric-prefix elecredit` + `kit_sync.py check`） | `kit_sync.py check`、`check_governance.py` 本地通过；YAML `safe_load` 通过 |
+| Python vendor | toolkit `python/` 子包固定 vendor 至 `vendor/toolkit-data-sdk/`（来源 tag `data-sdk-v1.0.0`、commit `d32b8ad1`，含 sha256 清单 README），`service/__init__.py` 与 `mcp/__init__.py` 注入 `sys.path`；两个 Dockerfile 复制该目录，MCP Dockerfile 补复制 `contract/capabilities.json` | `service/tests` 88 例、`mcp/tests` 27 例通过 |
+| 委托 toolkit | `service/retry.py` → `data_sdk_kit.retry`（超时 10/15/60、默认 1 次、显式夹紧 1..3、计费无幂等键最多 1 次、退避 500ms cap 8s + 向上 0..20% 抖动、`Retry-After` 封顶 30s 与 `contract/retry.json` 对齐；breaker 预检沿用 `capability` 字段）；`service/usage.py` → `data_sdk_kit.usage`；`service/metrics.py` → `data_sdk_kit.metrics.MetricsRenderer`；`mcp/server.py` → `data_sdk_kit.mcp.McpServer` + `load_registry("contract/capabilities.json", prefix="elecredit", ...)` 合并 `extraMcpTools`，保持 13 tools 与旧截断摘要字段 | 上述单测 + `contract/verify.py all` 全通过 |
+| 遗留 | ① `h1s97x/toolkit` 的 CNB 源仓未同步（当前来源为 GitHub）；② `@h1s97x/data-sdk` 未发布 npm 制品，`sdks/typescript/` 依赖未切换，待 toolkit 发包后替换 | 文档已记录（README / AGENTS / wiki 06） |
+
 ## 8.2 仍待办
 
 | # | 问题 | 证据 | 建议 |

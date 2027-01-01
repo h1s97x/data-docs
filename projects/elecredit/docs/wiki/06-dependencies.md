@@ -147,6 +147,7 @@ credentials.py ──► python-dotenv（try/except ImportError，可选）
 | `ci-python-sdk` | `pip install -e ".[dev]"` → `ruff check` → `pytest --cov-fail-under=74` → `python -m elecredit.signature` | `sdks/python/**` |
 | `ci-typescript-cli` | 架构断言 → `npm ci --ignore-scripts` → `npm run verify` → `lint && format` → `test:coverage` → `npm pack --dry-run` | `sdks/typescript/**` + 契约一致性命中的 docs / README / AGENTS.md |
 | `ci-openapi-contract` | `spectral-cli@6 lint openapi/openapi.yaml`（0 errors 通过） | `openapi/**`、`.spectral.yml` |
+| `ci-governance-baseline` | `python tools/check_governance.py --project elecredit --metric-prefix elecredit` + `python tools/kit_sync.py check` | `contract/**`、`tools/kit_sync.py`、`tools/check_governance.py`、`.cnb.yml` |
 
 事件分档：
 
@@ -177,3 +178,15 @@ arm64 那一条用 `EXPECT_ARCH=arm64` 做架构断言，顺带覆盖原生依�
 `tomli`，dev 依赖带 `tomli>=2; python_version < '3.11'`。
 步骤：`pip install -e ".[dev]"` → `ruff check`（便宜的先跑）→ `pytest tests/ -q` →
 `python -m elecredit.signature`。
+
+## 6.8 共享基座 — toolkit（`data-sdk-v1.0.0`）
+
+| 项 | 位置 | 说明 |
+|---|---|---|
+| 治理契约 | `contract/governance.json` | 由 `tools/kit_sync.py` 从 `h1s97x/toolkit` 同步（v2），禁止手改 |
+| 校验脚本 | `tools/check_governance.py`、`tools/kit_sync.py` | 同样由同步流程维护；CI `ci-governance-baseline` 跑 `check` 与 `--project elecredit --metric-prefix elecredit` |
+| 版本钉 | `contract/kit-pin.json` | 记录 `h1s97x/toolkit`、tag `data-sdk-v1.0.0`、文件哈希；`kit_sync check` 据此防漂移 |
+| Python 共享层 | `vendor/toolkit-data-sdk/` | 从 toolkit 的 `python/` 子包固定 vendor（模块 `data_sdk_kit`，见该目录 `README.md` 的 sha256 清单）；不手改，不依赖 CNB CI 联网安装 GitHub 依赖 |
+| 委托点 | `service/retry.py`、`service/usage.py`、`service/metrics.py`、`mcp/server.py` | 薄封装委托 toolkit：重试/熔断/退避/Retry-After 经 `data_sdk_kit.retry`（参数按 `contract/retry.json` 对齐 elecredit 规范），用量/指标使用 `data_sdk_kit.usage` / `MetricsRenderer`，MCP 用 `McpServer` + `load_registry("contract/capabilities.json", prefix="elecredit", ...)` 派生 13 tools |
+| TypeScript | `sdks/typescript/` | **`@h1s97x/data-sdk` 尚未发布到 npm，暂不动 TS 依赖**；待 toolkit 发包后切换 |
+| 容器 | `service/Dockerfile`、`mcp/Dockerfile` | 两者均 `COPY vendor/toolkit-data-sdk/`；MCP 容器另需复制 `contract/capabilities.json`（注册表真源） |

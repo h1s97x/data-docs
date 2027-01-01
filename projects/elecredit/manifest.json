@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "elecredit@c868211",
+  "source": "elecredit@3063155",
   "generatedBy": "tools/export_docs.py",
   "contractVersion": 1,
   "generatorSha256": "5725ef5c63d5216652a88bf6d1a872a7919dd1eae7d219cab48af4f66a47fc26",
@@ -13,8 +13,8 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "7da51e1b63f1a0f61edff8cc66ccc7c157abefa6a46b4ede6cbe2ac0cb635dfb",
-      "bytes": 8154
+      "sha256": "52b69967e4691b63a6727078eac0d7bac9ca8b55cf006cd16707beffa1e6474d",
+      "bytes": 9227
     },
     {
       "path": "docs/README.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "docs/wiki/06-dependencies.md",
-      "sha256": "cf3d32bff8dff240799dbc4f0e50fb26e7481f6fdd453bbfb919633981e1b9be",
-      "bytes": 10111
+      "sha256": "2fcf095cd31f704654e2092194ad0e6c698eb571fd7d2f6555c6d2ca2570ab9c",
+      "bytes": 11843
     },
     {
       "path": "docs/wiki/07-runbook.md",
@@ -93,8 +93,8 @@
     },
     {
       "path": "docs/wiki/08-known-issues.md",
-      "sha256": "6073937ed4e0c6ed46fce71dc62a4b7cb724a0bb3109215a614a0e886589ec8e",
-      "bytes": 59122
+      "sha256": "13d894e1b6958f8b32b79cdf9c7515bd3e9e15cc4f7fc9b9c1c68c5cddbd8000",
+      "bytes": 60942
     },
     {
       "path": "openapi/openapi.yaml",
@@ -133,13 +133,13 @@
     },
     {
       "path": "service/README.md",
-      "sha256": "45a746a96be87af17c300096d19117b66e222bbbad137aae8d678007e58c6504",
-      "bytes": 17941
+      "sha256": "114a654d2262205d1af0e579c8f6265c17aebe3fc357762a14f49352611ee186",
+      "bytes": 18215
     },
     {
       "path": "mcp/README.md",
-      "sha256": "b5ca7c2bfc7a9f00f06398734ac6754479a4aad9d437c14167cc3bfc09224720",
-      "bytes": 8852
+      "sha256": "4cb6b0a91516701d5aa9bde297173a44d3f4fe2f511f7d5869ded82b93962ab8",
+      "bytes": 9060
     },
     {
       "path": "skills/elecredit-service/SKILL.md",
@@ -148,8 +148,8 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "2c6d5a90c1b27c66ed7b1a1fbc449810f365d2a56d55e46475d06d886712649f",
-      "bytes": 9434
+      "sha256": "5604cabec0d10f06a25f5fc353ac38f0104dda9808d5ef728e1643b6fcbddfa8",
+      "bytes": 10225
     }
   ]
 }

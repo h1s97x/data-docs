@@ -7,6 +7,9 @@
 把本仓库的 `sdks/python` SDK 包装成**可独立部署的长期运行 HTTP 服务**。
 主仓（DueAgent）只发「能力名 + 企业名」，不接触服务商端点、产品码、
 参数名、MD5 签名或 App ID / App Key。
+重试/熔断（`service/retry.py`）、用量（`service/usage.py`）与 Prometheus 指标
+（`service/metrics.py`）是固定 vendor `vendor/toolkit-data-sdk/`（`data_sdk_kit`）的薄封装；
+镜像构建上下文为仓库根，Dockerfile 会复制该 vendor 目录。
 
 ## 为什么需要它
 
