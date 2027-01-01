@@ -1,4 +1,4 @@
-# 传输契约：已接入的部分与仍未知的部分
+# 传输契约：已确认口径、文档态契约与已知边界
 
 > 状态：**已接入，且已完成全量在线验证**：2026-11-16 S0101（HTTP 200 / 1 行），
 > 2026-11-17 其余 50 个产品也逐条验证，51 个 `productCode` 经能力服务
@@ -6,6 +6,48 @@
 > 错误码字段名与 `data[].data` 展平均已由真实响应确认，业务参数
 > `entName` / `idNum` / `idType` / `queryReason` 平铺可用；默认 `izxzx{productCode}`
 > 服务号模板全量可用。本文只写「有证据的」和「明确没有证据的」两类。
+
+## OpenAPI 契约形态：文档态契约，非直接可执行
+
+`openapi/openapi.yaml`（由 `tools/gen_code.py` 生成）显式声明
+`info.x-contract-mode: documentation-only` 与 `info.x-gateway`
+（`path` / `method` / `serviceCodeField` / `authField`），**故意不声明 `servers` 与
+`securitySchemes`**。
+
+- 51 个 path `/products/{code}` 只是逻辑接口标识，不是可请求的 URL；真实入口一律
+  `POST /edsservice/api/gateway`，服务号写在请求体 `eds_transcode`。
+- 鉴权靠请求体 `eds_account` 授权串，不使用标准 HTTP 认证头；仅补 `servers` 与
+  `securitySchemes` 仍无法被通用 OpenAPI 工具直接调用，反而会误导。
+- 因此保留 `x-*` 扩展（`x-gateway-path` / `x-service-code` / `x-error-codes` /
+  `x-capabilities`），真实调用请使用各语言 SDK 或能力服务。
+
+## 请求参数强类型与校验范围
+
+- 公共 8 个 `eds_*` 参数在各语言 `EdsConfig` 中强类型承载（环境变量名、默认值、
+  正数校验与 `repr`/日志脱敏一致）。
+- 常用业务参数：OpenAPI 的每个产品 Request 通过 `allOf` 复用
+  `EdsCommonRequestParams`（`entName` / `idNum` / `idType` / `queryReason` /
+  `page` / `pageSize` / `productParameter`）。Python SDK（`params.py`）、TypeScript SDK
+  （`params.ts`）与能力服务（`service/capabilities.py`）在本地校验：前四个必须为字符串，
+  `page`/`pageSize` 必须是字符串或整数，`productParameter` 必须是 4 位年份字符串，
+  且 `S0206` / `S1201` 必须提供 `productParameter`。
+- 其余产品特有业务参数保持平铺透传（网关侧校验）；Java/Go/C#/Rust/C 只做 `EdsConfig`
+  强类型与 `eds_` 前缀拒绝，业务参数不做逐字段校验，差异已写入各语言 README。
+- 成本评估：逐产品生成严格请求类型需为 51 个产品维护请求参数清单，当前分册只给出
+  产品级查询参数，其余业务参数并无机器可读真源；因此选择「公共 8 项 + 常用参数校验 +
+  OpenAPI 公共 Schema + 其余透传」的做法，避免生成未经证实的必填约束。
+
+## 统一超时与重试语义
+
+- 超时：连接超时 10s、普通请求总超时 15s、长耗时请求 60s；各语言默认值一致并可配置
+  （`EDS_CONNECT_TIMEOUT` / `EDS_TIMEOUT`）。
+- SDK 传输层**不自动重试**，抛出的错误带 `retryable` 与可选 `retry_after`；
+  服务层默认最多 3 次尝试，只重试网络错误、超时与契约标记 `retryable` 的错误；
+  指数退避加抖动（0.5s 起、上限 8s、25% 向下抖动），并遵守 `Retry-After`
+  （超过 60s 时停止重试）。
+- 契约中标记为不可重试的错误码 `1000` / `2000` / `3000` 永不重试；分页防重复计费的
+  `2000` 仍不自动重试同一请求；有计费或副作用且未提供合法幂等键的请求不自动重试
+  （最多 1 次尝试）。
 
 ## 验证样本（2026-11-16 / 11-17）
 
@@ -69,7 +111,7 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 | `1000` | 请求参数无效，请重新确认！ | validation | ❌ | 核对服务号与业务参数名 |
 | `2000` | 数据量返回超出阈值，请使用分页参数查询！ | validation | ❌ | 加 page / 调小 pageSize，别重试同一请求 |
 | `3000` | 该账户无查询此接口权限！ | authentication | ❌ | 核对 `eds_account` 与服务号是否开通 |
-| `9999` | 系统错误！ | upstream | ✅ | 有界退避（3 次、2^n×500ms） |
+| `9999` | 系统错误！ | upstream | ✅ | 有界退避（最多 3 次尝试、指数退避+抖动、遵守 `Retry-After`） |
 
 两条口径：
 
@@ -86,8 +128,10 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 
 - 限流从全局改为按 `caller + capability`；Token 可设 `perMinute` / `perDay` /
   `monthlyCap` / `allowedProducts`。429 响应带 `Retry-After`，不改变 `success=false` 信封。
-- 重试只覆盖传输失败、HTTP 5xx 与 `code=9999`；**不重试** `1000` / `2000` /
+- 重试只覆盖传输失败、超时、HTTP 5xx 与 `code=9999`；**不重试** `1000` / `2000` /
   `3000` / 429 / validation / authentication。`code=2000` 仍要求分页，不自动重发同一请求。
+  默认最多 3 次尝试，指数退避加抖动并遵守 `Retry-After`；有计费或副作用且无合法
+  幂等键时不自动重试。
 - 按 `productCode` 熔断；打开后返回 `degrade_reason=上游熔断中`，不是空数据。
 - 用量与指标只记 caller / capability / productCode / 计数，不含企业名、证件号或凭据。
 - `SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` / `SERVICE_METRICS_BACKEND` 只是平台接入点，
@@ -108,7 +152,6 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 各语言客户端同样先把展平结果写回 `data`，避免把主体外壳当数据行、业务字段静默为 `None`。
 
 ## 仍未确认（1 项）
-
 | # | 未知 | 当前处置 | 怎么确认 |
 |---|---|---|---|
 | 1 | **`eds_validday` 的类型注释被截断**（截图里「注意：数字…」） | 按示例代码传**数字** `0`；51 个产品的真实请求均以数字发出且网关未报参数错误 | 补一张完整截图或原文；若要求字符串，改 `build_payload` 一处 |
@@ -117,8 +160,8 @@ httpPost.setEntity(new StringEntity(requestJson, Charset.forName("UTF-8")));
 网关 URL；但尚未取得官方书面清单，因此模板仍保留 `EDS_SERVICE_CODE_PATTERN` 可覆盖，
 拿到清单后应改为显式映射表（缺映射即失败，不再拼字符串）。
 
-另外一项未验证：**`page`/`pageSize` 示例传的是 `"demo"` 字符串，真实调用是否要求数字**
-（当前原样透传，不做类型转换）。
+另外一项未验证：**网关是否要求 `page`/`pageSize` 为数字**（分册示例传的是 `"demo"`
+字符串；当前 OpenAPI 放宽为字符串或数字，Python/TS/service 校验为「字符串或整数」后原样透传）。
 
 ### 待接入项的骨架（2026-11-17）
 

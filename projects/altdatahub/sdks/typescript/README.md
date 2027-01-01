@@ -81,7 +81,7 @@ await client.enterpriseBasic(PRODUCT_CODES.S0101, {
 | `EDS_SCENE` | 来源系统简称（大写英文字母） |
 | `EDS_ORG_ID` / `EDS_ORG_ID_NAME` | 查询机构编号 / 机构名 |
 | `EDS_VALID_DAY` | 选填，数据有效期（0=每次查最新），默认 0 |
-| `EDS_TIMEOUT` | 选填，**秒**（内部换算成毫秒），默认 30 |
+| `EDS_TIMEOUT` | 选填，**秒**（内部换算成毫秒），默认 15（连接超时由 Node fetch/undici 默认 10s） |
 | `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx{product_code}` |
 
 ## 与 Python 版的对应关系
@@ -97,8 +97,13 @@ await client.enterpriseBasic(PRODUCT_CODES.S0101, {
 错误分类、重试语义、错误码判定、「先判错再取数据行」的链路顺序与 Python 版逐条一致 ——
 那边的 4 个业务码（1000/2000/3000/9999）与可重试性在这里用同一张表。
 
-## 未确认项
+## 契约口径与已知边界
 
-响应信封（`data[].data`）与错误码字段名（`code` / `msg`）已确认；仍待确认服务号清单、
-`eds_validday` 类型原文 —— 与 Python 版共享同一批未知，
-详见 [`docs/api/transport.md`](../../docs/api/transport.md)。
+- 响应信封（`data[].data`）与错误码字段名（`code` / `msg`）已由真实响应确认；
+  服务号模板 `izxzx{product_code}` 已全量验证（官方清单与 `eds_validday` 类型原文仍待确认，
+  详见 [`docs/api/transport.md`](../../docs/api/transport.md)）。
+- 8 个 `eds_*` 公共参数由 `EdsConfig` 强类型承载；常用业务参数（`entName` / `idNum` /
+  `idType` / `queryReason` / `page` / `pageSize` / `productParameter`）在本地校验，
+  S0206 / S1201 必传 `productParameter`；其余产品参数保持平铺透传。
+- 传输层不自动重试：失败抛带 `retryable` / `retryAfter` 的 `TransportError`；
+  统一超时口径为连接 10s（Node fetch/undici 默认）、普通请求 15s、长耗时 60s。

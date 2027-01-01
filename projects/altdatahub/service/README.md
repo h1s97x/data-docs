@@ -154,6 +154,9 @@ docker run --rm --env-file /tmp/ah-probe.env \
 `category` / `retryable` / `degrade_reason` / `hint` / `note`，便于下游如实降级。
 
 业务参数**不许以 `eds_` 开头**（会覆盖服务端公共参数），服务层会先拒绝。
+常用业务参数由 `params.py` 校验：`entName` / `idNum` / `idType` / `queryReason` 必须为字符串，
+`page` / `pageSize` 必须为字符串或整数，`productParameter` 必须为 4 位年份字符串且
+`S0206` / `S1201` 必传；其余产品特有参数原样透传。
 参数名只允许标识符字符，值必须是标量（网关要求平铺），最多 40 个 / 8000 字符；
 `productCode` 由 `catalog` 白名单校验，`category` 由 10 个大类 key 白名单校验。
 缺 `EDS_*` 时按 `credentials.ENV_MAP`（SDK 真源）列出**变量名**，不回显取值。
@@ -211,8 +214,10 @@ python service/issue_token.py --revoke analyst
   但 `retryable=false`。
 - `GET /v1/usage` 返回脱敏计数（`usage` scope）；`GET /v1/metrics` 返回嵌入 JSON 的
   Prometheus 文本（`metrics` scope），都不含业务字段明文。
-- 有界重试最多 3 次、指数退避加抖动；只重试传输失败、HTTP 5xx 与 `code=9999`。
-  `1000` / `2000` / `3000` / 429 / validation / authentication 不重试。
+- 有界重试默认最多 3 次尝试、指数退避加抖动并遵守 `Retry-After`；只重试网络错误、超时、
+  契约标记 `retryable` 的错误（含 HTTP 5xx 与 `code=9999`）。`1000` / `2000` / `3000` /
+  429 / validation / authentication 不重试；有计费或副作用且无合法幂等键时不自动重试。
+  `POST /v1/query/{productCode}` 支持可选 `Idempotency-Key` 请求头（格式非法返回 HTTP 400）。
 - 按 `productCode` 熔断：连续失败达阈值后返回 `degrade_reason=上游熔断中`，冷却后自动恢复。
 - 平台接入点：`SERVICE_AUTH_BACKEND` / `SERVICE_QUOTA_BACKEND` / `SERVICE_METRICS_BACKEND`
   当前只实现 `local` / `stdout`；对外云时由平台 IAM / Gateway / 采集系统替换。
@@ -237,6 +242,9 @@ python service/issue_token.py --revoke analyst
 51 个产品的行为验证已通过；拿到官方清单后只填 `overrides`，不改代码。
 `eds_validday` / 分页参数类型原文未到时，分别用 `EDS_DIRECT_VALID_DAY_TYPE` 与
 `EDS_DIRECT_PAGE_PARAM_TYPE` 保留默认口径，不做类型猜测。
+
+超时默认与各语言 SDK 统一：连接 10s、普通请求 15s、长耗时 60s
+（`EDS_CONNECT_TIMEOUT` / `EDS_TIMEOUT`）。
 
 ## 测试
 

@@ -24,6 +24,22 @@
 **离线三件套完全可用**：AI 可以先 `categories` → `catalog` → `schema` 搞清
 「查什么、有哪些字段、怎么组参数」，再决定要不要发在线查询。
 
+## 能力派生链路（与 xyj-api 的差异记录）
+
+altdatahub 的 tools 不是手写，而是注册表派生：
+
+1. `openapi/openapi.yaml` 的 `info.x-capabilities` 为注册表真源；
+2. `tools/gen_capabilities.sh` / `tools/gen_capabilities.mjs` 产出 `contract/capabilities.json`；
+3. `tools/verify.py sync` 生成 `service/capabilities.json`、`mcp/tools.json` 与
+   Skill 参考的生成块；
+4. `mcp/server.py` 读取 `mcp/tools.json` 组装 `tools/list` 与调用校验。
+
+同账号 `xyj-api` 的差异：其 `tools/gen_sdk_contract.*` 从 OpenAPI 同时产出
+`contract/sdk.json` 与 `contract/capabilities.json`，`mcp/server.py` 直接读取
+`capabilities.json`，**没有**独立的 `mcp/tools.json` 与 Skill 生成块。共享 kit
+（`data_sdk_kit/mcp` 与 `examples/altdatahub-tools.json`）正在统一这两条派生模式；
+本次只记录差异，不重构 altdatahub 的派生链路。
+
 ## 诚实口径
 
 EDS 网关**已完成全量在线验证**（2026-11-16 S0101；2026-11-17 其余 50 个产品）：
@@ -33,6 +49,10 @@ EDS 网关**已完成全量在线验证**（2026-11-16 S0101；2026-11-17 其余
 `altdatahub_query` 在未配置 `EDS_*` 时返回 `isError=true` 的**文本结果**，
 内容含 `degrade_reason: 未配置 EDS 网关公共参数` 与 `note`，模型应如实告知
 用户「数据源未接入」，**不能把降级当空数据，更不能编造记录**。
+调用 `altdatahub_query` 时常用业务参数沿用能力服务校验（`entName` / `idNum` / `idType` /
+`queryReason` 为字符串，`page` / `pageSize` 为字符串或整数，`productParameter` 为 4 位年份，
+`S0206` / `S1201` 必传）；服务端默认最多 3 次尝试，失败结果里的 `retryable` / `retry_after`
+照实转述。
 
 ## 1. stdio（本机）
 

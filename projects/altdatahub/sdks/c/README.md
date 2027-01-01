@@ -8,8 +8,12 @@
 - 10 个大类方法、`productCode` 枚举、错误契约、报文组装与响应解包
 - 与 Python / TypeScript / Java / Go / C# / Rust 读**同一份**
   [`contract/vectors.json`](../../contract/vectors.json)
-- 传输契约已在 S0101 完成真实在线查询验证；其余产品的服务号清单仍待确认，
+- 传输契约与响应信封（`data[].data`）已完成全量在线验证；服务号模板
+  `izxzx{product_code}` 已全量可用（官方清单与 `eds_validday` 类型原文仍待补），
   见仓库根 [`docs/api/transport.md`](../../docs/api/transport.md)
+- 默认超时与各语言一致：连接 10s、普通请求 15s（`EDS_CONNECT_TIMEOUT` / `EDS_TIMEOUT`）；
+  传输层不自动重试，错误带 `retryable` 与 `retry_after`；8 个 `eds_*` 由 `ad_config`
+  强类型承载，业务参数平铺透传并拒绝 `eds_` 前缀
 
 ## 构建与测试
 

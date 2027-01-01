@@ -54,7 +54,8 @@ var live = client.EnterpriseBasic[S0101BasicProfile]("S0101",
 | `EDS_SCENE` | 来源系统简称（大写英文字母） |
 | `EDS_ORG_ID` / `EDS_ORG_ID_NAME` | 查询机构编号 / 机构名 |
 | `EDS_VALID_DAY` | 选填，数据有效期（0=每次查最新），默认 0 |
-| `EDS_TIMEOUT` | 选填，**秒**，默认 30 |
+| `EDS_TIMEOUT` | 选填，**秒**，默认 15（普通请求总超时） |
+| `EDS_CONNECT_TIMEOUT` | 选填，**秒**，默认 10（连接超时） |
 | `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx{product_code}` |
 
 ## 异常
@@ -82,8 +83,12 @@ var live = client.EnterpriseBasic[S0101BasicProfile]("S0101",
 错误码表、重试语义、「先判错再取数据行」的链路顺序与其他语言逐条一致 ——
 由 `contract/vectors.json` 里同一批断言守着（`ContractVectorTests`）。
 
-## 未确认项
+## 契约口径与已知边界
 
-响应信封（`data[].data`）与错误码字段名（`code` / `msg`）已确认；仍待确认服务号清单、
-`eds_validday` 类型原文 —— 与 Python 版共享同一批未知，
-详见 [`docs/api/transport.md`](../../docs/api/transport.md)。
+- 响应信封（`data[].data`）与错误码字段名（`code` / `msg`）已由真实响应确认；
+  服务号模板 `izxzx{product_code}` 已全量验证（官方清单与 `eds_validday` 类型原文仍待确认，
+  详见 [`docs/api/transport.md`](../../docs/api/transport.md)）。
+- 8 个 `eds_*` 公共参数由 `EdsConfig` 强类型承载，业务参数保持平铺透传（拒绝 `eds_` 前缀）；
+  常用业务参数的运行时校验在 Python / TypeScript / 能力服务实现，C# 侧按文档边界透传。
+- 传输层不自动重试：失败抛带 `Retryable` / `RetryAfter` 的 `TransportException`；
+  超时口径为连接 10s、普通请求 15s、长耗时 60s。

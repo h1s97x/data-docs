@@ -25,8 +25,8 @@ altdatahub-service/
 
 **EDS 网关已完成全量在线验证**（2026-11-16 S0101；2026-11-17 其余 50 个产品）：
 51 个 `productCode` 经能力服务查询均返回 HTTP 200（部分 0 行为正常空结果），响应信封、
-错误码字段名与服务号模板 `izxzx{product_code}` 已确认；仍有 1 项（`eds_validday` 类型原文）
-未确认，见 `docs/api/transport.md`。
+错误码字段名与服务号模板 `izxzx{product_code}` 已确认；仅 `eds_validday` 类型原文仍待补，
+见 `docs/api/transport.md`。
 `query` 能力在服务端未配置 `EDS_*` 公共参数时返回
 `success=false` + `degrade_reason=未配置 EDS 网关公共参数`。
 
@@ -81,7 +81,7 @@ python -c "import os; print('OK' if os.getenv('ALTDATAHUB_SERVICE_URL') and os.g
 - `success=true`：按用户语言整理；`row_count` 与 `rows` 一并说明
 - `success=true` 但 `row_count=0`：说「未查询到相关记录」，**不是接口故障**
 - `success=false`：转述 `error` / `degrade_reason` / `hint`，按错误分类给建议
-- 任何响应都带 `note`：51 个 `productCode` 已全量验证（部分 0 行为正常空结果），不要把空数据当结论；未确认的类型原文见 `docs/api/transport.md`
+- 任何响应都带 `note`：51 个 `productCode` 已全量验证（部分 0 行为正常空结果），不要把空数据当结论；仅 `eds_validday` 类型原文待补，见 `docs/api/transport.md`
 - 严禁把目录里的**字段定义**（例如 S0101 有 `legalRep` 字段）当成查到的**真实数据**
 
 ## 错误分类
@@ -118,4 +118,4 @@ python -c "import os; print('OK' if os.getenv('ALTDATAHUB_SERVICE_URL') and os.g
 | 能力矩阵与错误码 | `references/catalog.md` |
 | 执行脚本 | `scripts/query.py` |
 | 服务契约 | 仓库 `openapi/service.yaml` |
-| 服务号待确认清单 | 仓库 `docs/api/transport.md` |
+| 传输契约与已知边界 | 仓库 `docs/api/transport.md` |

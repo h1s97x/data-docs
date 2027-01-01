@@ -6,6 +6,33 @@
 
 ## [Unreleased]
 
+### 规范对齐（2027-01-01）
+
+- **OpenAPI 契约形态**：`tools/gen_code.py` 生成 `openapi/openapi.yaml` 时显式标注
+  `info.x-contract-mode: documentation-only`、`info.x-gateway`（path / method /
+  serviceCodeField / authField）与文档态说明；保留 `x-*` 扩展，故意不声明 `servers` /
+  `securitySchemes`（逻辑 path 与单入口 gateway 不匹配，补上反而误导）。
+- **请求参数强类型化**：OpenAPI 每个产品 Request 通过 `allOf` 复用新增
+  `EdsCommonRequestParams`；Python 新增 `params.py`、TypeScript 新增 `params.ts`，
+  与能力服务共同校验常用业务参数（`entName` / `idNum` / `idType` / `queryReason` 必须为字符串、
+  `page` / `pageSize` 为字符串或整数、`productParameter` 为 4 位年份且 `S0206` / `S1201` 必传）；
+  其余产品参数保持透传，Java/Go/C#/Rust/C 仅 `EdsConfig` 强类型与 `eds_` 前缀拒绝。
+- **统一超时与重试语义**：连接超时 10s、普通请求 15s、长耗时 60s（8 语言默认与
+  `EdsConfig` 同步，新增 `EDS_CONNECT_TIMEOUT`，TypeScript 连接超时沿用 Node fetch/undici 默认）；
+  SDK 传输层不自动重试，错误新增 `retry_after`；服务层 `service/retry.py` 对齐统一规范：
+  默认最多 3 次尝试、指数退避加抖动、遵守 `Retry-After`、只重试网络/超时/契约标记
+  `retryable` 的错误、`1000`/`2000`/`3000` 永不重试、有计费或副作用且无合法幂等键时
+  最多 1 次尝试；`POST /v1/query/{productCode}` 支持可选 `Idempotency-Key`（非法返回 400）。
+- **清理过时口径**：更新 README / AGENTS / service / MCP / Skill / 各语言 README 与
+  `docs/api/transport.md`，明确仅 Python（CNB PyPI）与 TypeScript（CNB npm / npmjs）有发布包，
+  Java/Go/C#/Rust/C/C++ 为源码形态；记录 altdatahub 与 xyj-api 的能力注册表派生链路差异
+  （altdatahub 多一层 `mcp/tools.json` 与 Skill 生成块，xyj-api MCP 直接读 capabilities）。
+- `mcp/tools.json`、`service/capabilities.json` 仍由 `tools/verify.py sync --write` 派生，
+  未手改；`contract/governance.json` 与 `tools/check_governance.py` 未改动。
+- 验证：Python pytest 覆盖率门禁、service/mcp/skill unittest、`verify.py all`、
+  `gen_code.py --check`、`gen_capabilities.sh --check`、TypeScript/Java/Go/C#/Rust/C/C++
+  本地可运行项与 CI；C#（本机无 dotnet）与 Rust rustfmt 受环境限制的具体说明见 PR。
+
 ### 云产品化规范收尾（2026-12-08）
 
 - 新增 `docs/roadmap.md`，并在 `AGENTS.md` / `README.md` / `docs/architecture.md` / `todo.md` 加入口；

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source": "altdatahub@655a9cf",
+  "source": "altdatahub@1a2b7de",
   "generatedBy": "tools/verify.py export",
   "catalog": {
     "products": 51,
@@ -13,20 +13,20 @@
   "sdkVersion": "0.1.0",
   "capabilitiesVersion": 1,
   "versionedDocsPath": "/v0.1.0/",
-  "generatorSha256": "a69ed5c49c78e2e03b4dc21320d48c9f1b37d545f7f9ccfd5d35604ea5702961",
+  "generatorSha256": "80e1db9b6116dbe8e0f3624196c0050f171bf5bce46691d97f273b2233bbe706",
   "redactions": [
     "\\b80\\.37\\.0\\.103\\b -> <EDS_HOST>"
   ],
   "files": [
     {
       "path": "README.md",
-      "sha256": "f0e5c8b1cae8775be06d2ad140ded98a3a1e4100539a38b9b0763d022793f69d",
-      "bytes": 18521
+      "sha256": "d4a619f515d43170fa4f5740ac201ac3634be4ff59f6a07a6d12c3448ad7b6bd",
+      "bytes": 19574
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "85499360b2a2a47b29cf79dc33771ae0066fdb5b1514dd3aef42d2e85cb7d41c",
-      "bytes": 17965
+      "sha256": "022f86ceb8303caf6e903d4682997d3a05e90cc5db920aabccc517b43b4553dc",
+      "bytes": 20454
     },
     {
       "path": "LICENSE",
@@ -40,8 +40,8 @@
     },
     {
       "path": "docs/api/transport.md",
-      "sha256": "9c4504221a163d68afd68c2818aa54f5ed0c7944f874c8052893548d0ec7f01a",
-      "bytes": 8819
+      "sha256": "cbf3afbb2c1507873c4170af33603c3ad51e57fdec1e767afe81bc1acd152482",
+      "bytes": 12019
     },
     {
       "path": "catalog/PRODUCTS.md",
@@ -60,58 +60,58 @@
     },
     {
       "path": "service/README.md",
-      "sha256": "0d392ae6a4e3440c50ba147eba62f737cf9ef6e207f6b0e5c27ec3166a7a2009",
-      "bytes": 13334
+      "sha256": "41bee952fe921b92e5261f435661bb4f2dda27041305103c4037d8968b50c011",
+      "bytes": 14011
     },
     {
       "path": "mcp/README.md",
-      "sha256": "458c664cb1461ccbf4e60663025ef52b3b5a36b9900d359c34b0245587eb0ffa",
-      "bytes": 4545
+      "sha256": "aad51c254a1346791e4285511472e1d6b700e5357b6dd80d2ef9f58cb11567a8",
+      "bytes": 5810
     },
     {
       "path": "skills/altdatahub-service/SKILL.md",
-      "sha256": "79e0c99dedd4af194e62d5d0f6a97de80c8b6f47e3cadf59f474ebf702590157",
-      "bytes": 5838
+      "sha256": "c9611029bf34bf45832950cd2610933710b37b3ceb1b3ca9e3dc8a47cefcab4d",
+      "bytes": 5843
     },
     {
       "path": "skills/altdatahub-service/references/catalog.md",
-      "sha256": "790c9df7e3669a197f0d610245ba633d5ba44e17a70d453527f29a33d400e678",
-      "bytes": 4682
+      "sha256": "d9c435c6d63f729c624ddf7db78659ae201af0f158c4aedb7ab5ae741d23eac8",
+      "bytes": 4794
     },
     {
       "path": "sdks/typescript/README.md",
-      "sha256": "a738be510564e6232d38278eb1b295652b792961890e12104e2671f13a529ff3",
-      "bytes": 4096
+      "sha256": "0b553cac8ab13f3f8a90f4580326ac2000bc3759208ab3f4a2f00d4a0ebaa021",
+      "bytes": 4671
     },
     {
       "path": "sdks/java/README.md",
-      "sha256": "ef75234733db06eb6904cb97db395081bc484f2c9f25af194ddd8452ff212d1b",
-      "bytes": 4553
+      "sha256": "90c0eefc4338405a70678550a6451151898eabfc038389c03f1e4ae619f21bb2",
+      "bytes": 5144
     },
     {
       "path": "sdks/go/README.md",
-      "sha256": "d3f8fe6eeac79ce9e8a142ef15f7d0081e32a88a4919f128c5fe3d12917fd5aa",
-      "bytes": 4080
+      "sha256": "0ad684f3aa453b1039e63e8d2a23c268d879751d21246ca2c35ad190257e88b9",
+      "bytes": 4630
     },
     {
       "path": "sdks/csharp/README.md",
-      "sha256": "17b30c5ef216fca89a1d7536eba7e2b7a3f2e38e69b06ee34066f03b19f4446e",
-      "bytes": 4193
+      "sha256": "2e2911f9eb179084a37d3adeec750f8a053a1107789f6eabff90eda652687236",
+      "bytes": 4746
     },
     {
       "path": "sdks/rust/README.md",
-      "sha256": "1b07173cd557e62c9c2a8034a6b9cbf4f7ffe42fcb02ec8a21c1c5e1402bce53",
-      "bytes": 4358
+      "sha256": "466e3087be10e85d0946cbdde6b9075616980d85ba8d80b8c5be166fc54c3420",
+      "bytes": 4918
     },
     {
       "path": "sdks/c/README.md",
-      "sha256": "364f34be4c62163431aec1b0a94339659be9e174963029d859f5e502ed573376",
-      "bytes": 4356
+      "sha256": "1b587d27ec64c925e76d95409d8c520fe0e809187f23b11b67af6bcab4897dde",
+      "bytes": 4725
     },
     {
       "path": "sdks/cpp/README.md",
-      "sha256": "a83526697fba1670f4ae1928449e37f3b3ed8656a5d141c88261c9e451f5050a",
-      "bytes": 4475
+      "sha256": "a5ac37a316cc4eaeb7f69a48468f6c39dd5e3edca6783811c21d39b2ebcf433b",
+      "bytes": 4647
     },
     {
       "path": "portal/capabilities.json",
@@ -130,7 +130,7 @@
     },
     {
       "path": "portal/version.json",
-      "sha256": "bfc063488a9fe99f17f70ea2cc4a0dcd4175ee0ae81f141fd382488c4bb9617f",
+      "sha256": "2be92538c25c6eab93bf0c5416324dad28d9c9bc40d40ff731c3924ba90c8ada",
       "bytes": 148
     }
   ]

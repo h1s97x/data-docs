@@ -24,9 +24,14 @@
 [`docs/api/transport.md`](docs/api/transport.md)。**没有签名环节** —— 示例代码里鉴权只靠
 `eds_account` 授权串，本 SDK 不发明签名字段。
 
-## 安装
+## 安装与发布形态
 
-本包发布在 **CNB PyPI 制品库 `h1s97x/pypi`**（不是 PyPI 官方源）：
+**仅 Python 与 TypeScript 有发布包**：
+- Python 发布在 **CNB PyPI 制品库 `h1s97x/pypi`**（不是 PyPI 官方源）；
+- TypeScript 发布在 **CNB npm / npmjs**（包名 `@h1s97x/altdatahub`，见 `sdks/typescript/README.md`）。
+
+**Java / Go / C# / Rust / C / C++ 仅提供源码形态**，未发布到 Maven Central / NuGet /
+crates.io / pkg 等仓库，请在仓库内按各语言目录引用或构建。
 
 ```bash
 pip install --index-url https://pypi.cnb.cool/h1s97x/pypi/-/packages/simple altdatahub
@@ -74,8 +79,14 @@ client.enterprise_basic(PRODUCT_CODES.S0101, entName="贵州茅台", page="1", p
 | `EDS_SCENE` | 来源系统简称（大写英文字母，全行统一） |
 | `EDS_ORG_ID` / `EDS_ORG_ID_NAME` | 查询机构编号 / 机构名 |
 | `EDS_VALID_DAY` | 选填，数据有效期（0=每次查最新，N=N 天内复用），默认 0 |
-| `EDS_TIMEOUT` | 选填，秒，默认 30 |
+| `EDS_TIMEOUT` | 选填，秒，普通请求总超时，默认 15 |
+| `EDS_CONNECT_TIMEOUT` | 选填，秒，连接超时，默认 10 |
 | `EDS_SERVICE_CODE_PATTERN` | 选填，服务号模板，默认 `izxzx{product_code}` |
+
+请求参数、超时与重试口径详见 [`docs/api/transport.md`](docs/api/transport.md)：
+公共 8 个 `eds_*` 与常用业务参数（`entName` / `idNum` / `idType` / `queryReason` /
+`page` / `pageSize` / `productParameter`）强类型并有本地校验，其余产品特有参数透传；
+SDK 不自动重试、抛带 `retryable` 的错误，服务层默认最多 3 次尝试。
 
 ## 10 个大类 → 51 个产品
 
@@ -98,6 +109,8 @@ client.enterprise_basic(PRODUCT_CODES.S0101, entName="贵州茅台", page="1", p
 
 8 种语言统一在 `sdks/` 下，模型/端点/错误表由 `contract/catalog` + `tools/gen_code.py` 生成，
 CI `--check` 门禁保证一致。各语言 README 有完整用法，下面给最小示例。
+**发布形态：仅 Python（CNB PyPI）与 TypeScript（CNB npm / npmjs）有发布包；
+Java / Go / C# / Rust / C / C++ 为源码形态，未发布到公共制品库。**
 
 ### TypeScript SDK
 
@@ -268,8 +281,8 @@ tools/
   gen_code.py            products.json → 模型 / OpenAPI / 速查表
 docs/
   catalog.md             解析细节、踩过的坑、易误判事实、升版流程
-  api/transport.md       传输契约待补清单
-openapi/openapi.yaml     51 个逻辑接口 + 51 对请求/响应 schema（生成；真实端点见 x-gateway-path）
+  api/transport.md       传输契约、文档态 OpenAPI 与超时/重试口径
+openapi/openapi.yaml     51 个逻辑接口 + 51 对请求/响应 schema（生成；文档态契约，真实入口见 x-gateway）
 .spectral.yml            OpenAPI 契约校验规则（CI 跑，0 errors）
 contract/vectors.json    跨语言契约向量（报文形状 / 错误码判定 / 信封解包，各语言跑同一份）
 sdks/typescript/         TypeScript SDK（零运行时依赖；types.ts 由本生成器产出）

@@ -38,11 +38,11 @@
 
 `docs/api/transport.md` 已确认响应信封（`data[].data` 两层）与错误码字段名（`code` / `msg`），
 51 个产品已全量在线验证（部分 0 行为正常空结果），服务号模板 `izxzx<productCode>`
-全量可用。仍有 1 项未确认：
+全量可用。仍有 1 项未取得原文：
 
 1. `eds_validday` 的类型注释被截断（当前按示例代码传数字 `0`）
 
-另外 1 项未验证：`page`/`pageSize` 是否要求数字（当前原样透传）。
+另外 1 项未验证：网关是否要求 `page`/`pageSize` 为数字（当前校验为字符串或整数后透传）。
 
 **服务端没配 `EDS_*` 时**，`query` 返回：
 
@@ -54,7 +54,7 @@
   "retryable": false,
   "degrade_reason": "未配置 EDS 网关公共参数",
   "hint": "在服务端 .env 配置 EDS_BASE_URL / EDS_ACCOUNT / …",
-  "note": "EDS 网关已完成 S0101 真实查询；其余产品服务号待确认…"
+  "note": "EDS 网关已完成全量在线验证（51 个 productCode HTTP 200）；见 docs/api/transport.md。请勿把空数据当作「确无记录」。"
 }
 ```
 
