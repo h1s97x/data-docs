@@ -59,8 +59,8 @@ pip install -e ".[extract]"     # 只有重新解析分册 PDF 时才需要（pd
   仅标准库，离线 / CI 不联网安装）；`service/retry.py`、`service/usage.py`、`service/metrics.py`
   为委托 `data_sdk_kit` 的薄封装，`mcp/tools.json` 由 `tools/verify.py sync` 调用 toolkit 的
   `load_registry` / `generate_tools_json` 生成。
-- TypeScript 依赖暂未切换：`@h1s97x/data-sdk` 尚未发布到 npm，当前仍保持零运行时依赖；
-  待 toolkit 发包后再接入共享重试 / 错误模型 / 注册表生成器（见 `sdks/typescript/README.md`）。
+- TypeScript 已切到 CNB npm 制品库发布版 `@h1s97x/data-sdk@0.1.0`（精确版本锁死，`.npmrc` 配
+  `@h1s97x` scope，CI 用 `npm run check:toolkit` 防漂移；见 `sdks/typescript/README.md`）。
 
 ## 快速开始
 
@@ -130,7 +130,7 @@ Java / Go / C# / Rust / C / C++ 为源码形态，未发布到公共制品库。
 
 ### TypeScript SDK
 
-`sdks/typescript/`，零运行时依赖（`fetch` + `node:test`）：
+`sdks/typescript/`，运行时依赖 `@h1s97x/data-sdk@0.1.0`（`fetch` + `node:test`）：
 
 ```bash
 cd sdks/typescript && npm ci && npm test
@@ -301,7 +301,7 @@ docs/
 openapi/openapi.yaml     51 个逻辑接口 + 51 对请求/响应 schema（生成；文档态契约，真实入口见 x-gateway）
 .spectral.yml            OpenAPI 契约校验规则（CI 跑，0 errors）
 contract/vectors.json    跨语言契约向量（报文形状 / 错误码判定 / 信封解包，各语言跑同一份）
-sdks/typescript/         TypeScript SDK（零运行时依赖；types.ts 由本生成器产出）
+sdks/typescript/         TypeScript SDK（运行时依赖 @h1s97x/data-sdk；types.ts 由本生成器产出）
 sdks/java/               Java SDK（仅 jackson-databind；Types.java 由本生成器产出）
 sdks/go/                 Go SDK（标准库零依赖；types_gen.go 由本生成器产出）
 sdks/csharp/             C# SDK（.NET 8 零 NuGet；Types.cs 由本生成器产出）

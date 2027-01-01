@@ -3,12 +3,13 @@
 封装中国人民银行征信中心「**金融信用信息基础数据库替代数据通**」产品的第三方 TypeScript SDK
 （**非官方**，与征信中心无隶属关系）。
 
-- **零运行时依赖**：`fetch`（Node 18+ 内置）+ `node:test`，开发依赖只有 `typescript`、`@types/node`；
+- **运行时仅依赖共享基座**：`@h1s97x/data-sdk@0.1.0`（另用 `fetch`（Node 18+ 内置）+ `node:test`，开发依赖只有 `typescript`、`@types/node`）；
 - **类型是生成的**：`src/types.ts`（2700 行、51 个产品接口 + 12 个子结构）由 `tools/gen_code.py`
   从 `catalog/products.json` 产出，`gen_code.py --check` 在 CI 里守着；
 - **全程 `Promise`**：与 Python 版的唯一签名差异，因为 `fetch` 是异步的。
-- **共享基座待切换**：`@h1s97x/data-sdk` 尚未发布到 npm 制品库，当前 SDK 不引入该依赖
-  （保持零运行时依赖）；待 toolkit 发布 npm 包后再切换重试 / 错误模型 / 注册表生成器等共享实现。
+- **共享基座**：运行时依赖 `@h1s97x/data-sdk@0.1.0`（CNB npm 制品库发布版，精确版本锁死；
+  `.npmrc` 将 `@h1s97x` scope 指向 `https://npm.cnb.cool/h1s97x/npm/-/packages/`），
+  超时常量与 `Retry-After` 解析委托 toolkit 共享实现，`npm run check:toolkit` 在 CI 防版本漂移。
 
 ## 安装与构建
 
